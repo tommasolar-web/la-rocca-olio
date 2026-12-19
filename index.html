@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LA ROCCA OLIO | Sapori in tavola</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:#111310;
+color:#f5f1e8;
+}
+nav{
+position:fixed;
+top:0;
+width:100%;
+z-index:100;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:22px 6%;
+background:rgba(17,19,16,.85);
+backdrop-filter:blur(20px);
+}
+.logo{
+color:#c53b35;
+font-family:Georgia,serif;
+font-size:26px;
+font-style:italic;
+font-weight:bold;
+}
+nav a{
+color:#eee;
+text-decoration:none;
+margin-left:20px;
+font-size:13px;
+}
+.hero{
+min-height:100svh;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-wrap:wrap;
+gap:50px;
+padding:130px 8% 80px;
+background:radial-gradient(ellipse at 75% 45%,#485038,#111310 65%);
+}
+.hero-text{
+flex:1;
+min-width:260px;
+max-width:650px;
+}
+.eyebrow{
+letter-spacing:5px;
+font-size:11px;
+color:#b5b69a;
+margin-bottom:25px;
+}
+h1{
+font-family:Georgia,serif;
+font-weight:normal;
+font-size:clamp(60px,9vw,125px);
+line-height:.95;
+letter-spacing:-4px;
+}
+.hero p{
+color:#c3c4b8;
+font-size:18px;
+line-height:1.7;
+margin:28px 0;
+}
+.btn{
+display:inline-block;
+padding:17px 30px;
+border:1px solid #b5b69a;
+border-radius:50px;
+color:inherit;
+text-decoration:none;
+transition:.3s;
+}
+.btn:hover{
+background:#eee9dc;
+color:#111;
+}
+.scene{
+width:280px;
+height:440px;
+display:flex;
+align-items:center;
+justify-content:center;
+perspective:1000px;
+}
+.bottle{
+position:relative;
+width:150px;
+height:330px;
+border-radius:30px 30px 16px 16px;
+background:linear-gradient(90deg,#10170c,#53623a 25%,#29351a 55%,#11190d);
+box-shadow:25px 35px 70px #0008,inset 5px 0 15px #ffffff18;
+animation:float 5s ease-in-out infinite;
+transform-style:preserve-3d;
+}
+.cap{
+position:absolute;
+top:-58px;
+left:48px;
+width:54px;
+height:65px;
+border-radius:5px;
+background:linear-gradient(90deg,#080808,#444,#080808);
+}
+.label{
+position:absolute;
+top:90px;
+left:0;
+width:100%;
+padding:30px 8px;
+background:#e8e2ce;
+color:#252b1e;
+text-align:center;
+}
+.label strong{
+font-family:Georgia,serif;
+font-style:italic;
+color:#a52525;
+font-size:22px;
+}
+.label p{
+font-size:11px;
+color:#333;
+margin:18px 0;
+}
+@keyframes float{
+0%,100%{transform:translateY(0) rotateY(-15deg) rotateZ(-5deg)}
+50%{transform:translateY(-22px) rotateY(15deg) rotateZ(5deg)}
+}
+section.content{
+padding:100px 8%;
+}
+.light{
+background:#f1ede3;
+color:#252a20;
+}
+h2{
+font-family:Georgia,serif;
+font-weight:normal;
+font-size:clamp(36px,6vw,65px);
+margin-bottom:25px;
+}
+.intro{
+max-width:750px;
+line-height:1.9;
+font-size:18px;
+}
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:22px;
+margin-top:45px;
+}
+.product{
+min-height:260px;
+padding:35px;
+border-radius:6px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+transition:transform .4s,box-shadow .4s;
+}
+.product:hover{
+transform:translateY(-10px) rotateX(3deg);
+box-shadow:0 20px 35px #0002;
+}
+.product span{
+font-size:12px;
+letter-spacing:3px;
+}
+.product h3{
+font-family:Georgia,serif;
+font-size:32px;
+font-weight:normal;
+}
+.green{background:#39462e;color:white}
+.beige{background:#d9ccb5;color:#29271e}
+.red{background:#873a30;color:white}
+.black{background:#222620;color:white}
+.contact{
+background:#20281b;
+text-align:center;
+}
+.contact p{
+line-height:2;
+color:#d0d0c3;
+}
+.contact a{color:inherit}
+footer{
+padding:30px;
+text-align:center;
+font-size:12px;
+color:#aaa;
+}
+.reveal{
+opacity:0;
+transform:translateY(35px);
+transition:opacity .8s,transform .8s;
+}
+.reveal.visible{
+opacity:1;
+transform:translateY(0);
+}
+@media(max-width:700px){
+nav{padding:18px 5%}
+nav a{margin-left:10px;font-size:11px}
+.logo{font-size:19px}
+.hero{padding-top:120px;text-align:center;gap:15px}
+.scene{height:400px}
+section.content{padding:65px 6%}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.bottle{animation:none}
+.reveal{opacity:1;transform:none}
+*{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">La Rocca Olio</div>
+<div>
+<a href="#azienda">Azienda</a>
+<a href="#prodotti">Prodotti</a>
+<a href="#contatti">Contatti</a>
+</div>
+</nav>
+
+<header class="hero">
+<div class="hero-text">
+<div class="eyebrow">TOSCANA · ITALIA</div>
+<h1>Sapori<br>in tavola.</h1>
+<p>Tradizione, passione e ricerca del gusto.
+Scopri il mondo delle specialità La Rocca.</p>
+<a class="btn" href="#prodotti">Esplora i prodotti →</a>
+</div>
+
+<div class="scene">
+<div class="bottle">
+<div class="cap"></div>
+<div class="label">
+<strong>La Rocca</strong>
+<p>OLIO EXTRA VERGINE<br>DI OLIVA</p>
+500 ml
+</div>
+</div>
+</div>
+</header>
+
+<section class="content light" id="azienda">
+<div class="reveal">
+<div class="eyebrow" style="color:#626d50">LA NOSTRA IDENTITÀ</div>
+<h2>Il gusto prende forma.</h2>
+<p class="intro">
+Nel cuore della Toscana, La Rocca propone una selezione
+di oli, condimenti aromatizzati, sali, spezie e specialità
+alimentari pensate per portare creatività e gusto in tavola.
+</p>
+</div>
+</section>
+
+<section class="content light" id="prodotti">
+<div class="reveal">
+<h2>Le nostre collezioni.</h2>
+<div class="products">
+<div class="product green">
+<span>01 / COLLEZIONE</span>
+<h3>Oli e condimenti aromatizzati</h3>
+</div>
+<div class="product beige">
+<span>02 / COLLEZIONE</span>
+<h3>Sali e spezie</h3>
+</div>
+<div class="product red">
+<span>03 / COLLEZIONE</span>
+<h3>Specialità alimentari</h3>
+</div>
+<div class="product black">
+<span>04 / COLLEZIONE</span>
+<h3>Confezioni regalo</h3>
+</div>
+</div>
+</div>
+</section>
+
+<section class="content contact" id="contatti">
+<div class="reveal">
+<h2>Entriamo in contatto.</h2>
+<p>LA ROCCA OLIO<br>
+Via Roma 394, 50028<br>
+Barberino Tavarnelle (FI), Italia<br>
+<a href="tel:+393470871236">+39 347 0871236</a><br>
+<a href="mailto:romano.larocca@gmail.com">
+romano.larocca@gmail.com</a></p>
+<br>
+<a class="btn" href="mailto:romano.larocca@gmail.com">
+Contattaci
+</a>
+</div>
+</section>
+
+<footer>
+© LA ROCCA OLIO · Sapori in tavola
+</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+}
+});
+},{threshold:0.1});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+observer.observe(el);
+});
+</script>
+
+</body>
+</html>
