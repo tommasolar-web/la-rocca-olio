@@ -203,7 +203,7 @@ dialog.zoom{width:min(1086px,97vw)}
 #azienda .wrap{max-width:710px}
 #azienda h2>span{display:block}
 .top .wrap{gap:16px}
-.actions,.nav{gap:18px}
+.actions,.nav{gap:clamp(12px,1.8vw,18px)}
 .nav a{font-size:.94rem}
 .actions .btn{padding-inline:16px}
 }
@@ -440,6 +440,20 @@ dialog{max-height:94svh;width:min(93vw,480px)}
  .oil-heading .oil-links{gap:0 16px}
  .oil-heading .oil-links a{font-size:.875rem;min-height:40px}
 }
+@supports not (aspect-ratio:1/1){
+ #lattine-100 .oil-stage{height:clamp(175px,24vw,365px)}
+}
+@media(min-width:701px) and (max-width:780px){
+ .top .wrap{gap:12px}
+ .actions .btn{padding-inline:13px}
+ .language{gap:5px}
+ .brand{gap:9px}
+}
+@media(min-width:961px) and (max-width:1120px){
+ .top .wrap{gap:16px}
+ .actions,.nav{gap:20px}
+ .actions .btn{padding-inline:19px}
+}
 /* Consegne dirette */
 #consegne{position:relative;isolation:isolate;overflow:hidden;margin:clamp(38px,5.3vw,80px) 0 0;background:radial-gradient(ellipse at 75% 35%,#405239 0%,transparent 60%),linear-gradient(115deg,#182c20,#263c2d);color:#fffdf2;border-radius:6px;display:grid;grid-template-columns:41% 59%;align-items:center;scroll-margin-top:16px}
 .delivery-copy{padding:42px 0 70px clamp(36px,4.4vw,82px);position:relative;z-index:1}
@@ -500,6 +514,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <nav class="nav" id="nav" aria-label="Menu">
 <a href="#azienda"><span data-en="About us" data-de="Über uns">L’azienda</span></a>
 <a href="#prodotti"><span data-en="Products" data-de="Produkte">Prodotti</span></a>
+<a href="#lattine-100"><span data-en="Tins" data-de="Dosen">Lattine</span></a>
 <a href="#confezioni"><span data-en="Sets" data-de="Sets">Confezioni</span></a>
 <a href="#contatti" class="onlyMobile"><span data-en="Contact us" data-de="Kontakt">Contatti</span></a>
 </nav>
@@ -947,7 +962,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article id="latta-extravergine" style="--tint:#e1e2c7;--height:81.7%;--bottom:9.31%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/latta-100-extravergine.webp" srcset="foto/latta-100-extravergine-piccola.webp 516w, foto/latta-100-extravergine.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<img alt="" src="foto/latta-100-extravergine-piccola.webp" data-full="foto/latta-100-extravergine.webp" width="1254" height="1254" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Extra virgin olive oil" data-de="Natives Olivenöl extra">Extravergine</span></span>
@@ -957,7 +972,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article id="latta-peperoncino" style="--tint:#f3d9cd;--height:82.47%;--bottom:8.5%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/latta-100-peperoncino.webp" srcset="foto/latta-100-peperoncino-piccola.webp 516w, foto/latta-100-peperoncino.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<img alt="" src="foto/latta-100-peperoncino-piccola.webp" data-full="foto/latta-100-peperoncino.webp" width="1254" height="1254" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Chilli" data-de="Chili">Peperoncino</span></span>
@@ -967,7 +982,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article id="latta-basilico" style="--tint:#dce5c5;--height:83.31%;--bottom:7.94%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/latta-100-basilico.webp" srcset="foto/latta-100-basilico-piccola.webp 516w, foto/latta-100-basilico.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<img alt="" src="foto/latta-100-basilico-piccola.webp" data-full="foto/latta-100-basilico.webp" width="1254" height="1254" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Basil" data-de="Basilikum">Basilico</span></span>
@@ -977,7 +992,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article id="latta-limone" style="--tint:#f6e8ba;--height:82.54%;--bottom:8.44%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/latta-100-limone.webp" srcset="foto/latta-100-limone-piccola.webp 516w, foto/latta-100-limone.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<img alt="" src="foto/latta-100-limone-piccola.webp" data-full="foto/latta-100-limone.webp" width="1254" height="1254" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Lemon" data-de="Zitrone">Limone</span></span>
@@ -987,7 +1002,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article id="latta-aglio" style="--tint:#eddcea;--height:82.33%;--bottom:8.84%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/latta-100-aglio.webp" srcset="foto/latta-100-aglio-piccola.webp 516w, foto/latta-100-aglio.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<img alt="" src="foto/latta-100-aglio-piccola.webp" data-full="foto/latta-100-aglio.webp" width="1254" height="1254" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Garlic" data-de="Knoblauch">Aglio</span></span>
@@ -997,7 +1012,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article id="latta-aglio-e-peperoncino" style="--tint:#e3e7c5;--height:81.72%;--bottom:9.27%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/latta-100-aglio-e-peperoncino.webp" srcset="foto/latta-100-aglio-e-peperoncino-piccola.webp 516w, foto/latta-100-aglio-e-peperoncino.webp 1278w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1278" height="1230" loading="lazy" decoding="async">
+<img alt="" src="foto/latta-100-aglio-e-peperoncino-piccola.webp" data-full="foto/latta-100-aglio-e-peperoncino.webp" width="1278" height="1230" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Garlic and chilli" data-de="Knoblauch und Chili">Aglio e peperoncino</span></span>
@@ -1007,7 +1022,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article id="latta-tartufo-nero" style="--tint:#e6d6c3;--height:81.91%;--bottom:8.85%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/latta-100-tartufo-nero.webp" srcset="foto/latta-100-tartufo-nero-piccola.webp 516w, foto/latta-100-tartufo-nero.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<img alt="" src="foto/latta-100-tartufo-nero-piccola.webp" data-full="foto/latta-100-tartufo-nero.webp" width="1254" height="1254" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Black truffle" data-de="Schwarzer Trüffel">Tartufo nero</span></span>
@@ -1017,7 +1032,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article id="latta-tartufo-bianco" style="--tint:#f2e3ca;--height:81.7%;--bottom:8.92%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/latta-100-tartufo-bianco.webp" srcset="foto/latta-100-tartufo-bianco-piccola.webp 516w, foto/latta-100-tartufo-bianco.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<img alt="" src="foto/latta-100-tartufo-bianco-piccola.webp" data-full="foto/latta-100-tartufo-bianco.webp" width="1254" height="1254" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="White truffle" data-de="Weißer Trüffel">Tartufo bianco</span></span>
@@ -1027,7 +1042,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article id="latta-fungo-porcino" style="--tint:#d6e5f1;--height:81.84%;--bottom:9.11%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/latta-100-fungo-porcino.webp" srcset="foto/latta-100-fungo-porcino-piccola.webp 516w, foto/latta-100-fungo-porcino.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<img alt="" src="foto/latta-100-fungo-porcino-piccola.webp" data-full="foto/latta-100-fungo-porcino.webp" width="1254" height="1254" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Porcini mushroom" data-de="Steinpilz">Fungo porcino</span></span>
@@ -1398,7 +1413,7 @@ function fill(item){
  photo.alt=full;
  photo.setAttribute('width',original.getAttribute('width'));
  photo.setAttribute('height',original.getAttribute('height'));
- photo.src=original.src;
+ photo.src=original.dataset.full || original.src;
  const parts=$('#components');parts.textContent='';
  item.querySelectorAll('li').forEach(el=>{
   const li=document.createElement('li');li.textContent=el.textContent;parts.appendChild(li)
@@ -1428,7 +1443,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft')moveBy(-1)
 });
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), hero=$('.hero'),flask=$('.flask'),heroArea=$('.scene');
-const sections=all('main>section[id]'),links=all('.nav a');
+const sections=all('main>section[id], #lattine-100'),links=all('.nav a');
 let wait=false,lastId='';
 function refresh(){
  wait=false;
