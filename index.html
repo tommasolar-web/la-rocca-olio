@@ -135,6 +135,8 @@ summary:hover,.go:hover{color:#865225}
 .gift li{display:inline}
 .gift li+li:before{content:' · ';color:#7b815d}
 #trio .contents{display:none}
+.gift .volume{display:block;color:#54613c;font-size:.95rem;font-weight:500;line-height:1.45;margin:8px auto 0}
+.gift .measure{white-space:nowrap}
 .open-gift:focus-visible .plus,.round:hover{color:white;background:var(--ink)}
 @media(hover:hover) and (pointer:fine){
 .open-gift:hover .box{transform:translateY(-3%) rotateY(-5deg) rotateZ(-2deg) scale(1.055)}
@@ -436,14 +438,14 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <button data-filter="all" aria-pressed="true"><span data-en="All" data-de="Alle">Tutte</span></button>
 <button data-filter="trio" aria-pressed="false">Confe 3</button>
 <button data-filter="duo" aria-pressed="false">Specialità d’Autore</button>
-<button data-filter="formati" aria-pressed="false"><span data-en="Small bottles and tins" data-de="Kleine Flaschen und Dosen">Bottigliette e lattine</span></button>
+<button data-filter="formati" aria-pressed="false"><span data-en="Sets" data-de="Sets">Confezioni</span></button>
 </div></div>
 <div id="results" aria-live="polite">
 <section class="family" id="trio" aria-labelledby="confe3">
 <header class="family-head">
 <svg class="symbol" viewBox="0 0 52 44" aria-hidden="true"><use href="#oil" x="1"/><use href="#oil" x="19"/><use href="#oil" x="37"/></svg>
 <h3 id="confe3">Confe 3</h3>
-<p><span data-en="Three bottles of oil" data-de="Drei Flaschen Öl">Tre bottiglie di olio</span></p>
+<p><span data-en="Three 100 ml bottles of oil" data-de="Drei Flaschen Öl à 100 ml">Tre bottiglie di olio da 100 ml ciascuna</span></p>
 </header>
 <div class="grid"><article id="confe-3-tartufo-limone-porcino" class="gift" style="--tint:#e4d7c1" data-line="Confe 3">
     <button class="open-gift" aria-haspopup="dialog">
@@ -452,8 +454,9 @@ dialog{max-height:94svh;width:min(93vw,480px)}
         <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
       </span>
       <span class="product-title"><span class="sr">Confe 3 · </span><span data-en="Black truffle, lemon and porcini" data-de="Schwarzer Trüffel, Zitrone und Steinpilz">Tartufo nero, limone e fungo porcino</span></span>
+      <span class="volume">3 × 100 ml</span>
     </button>
-    <ul class="contents"><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span></li><li><span data-en="Porcini mushroom oil" data-de="Steinpilzöl">Olio al fungo porcino</span></li></ul>
+    <ul class="contents"><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span> <span class="measure">(100 ml)</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span> <span class="measure">(100 ml)</span></li><li><span data-en="Porcini mushroom oil" data-de="Steinpilzöl">Olio al fungo porcino</span> <span class="measure">(100 ml)</span></li></ul>
   </article>
 <article id="confe-3-peperoncino-aglio-basilico" class="gift" style="--tint:#d3dac3" data-line="Confe 3">
     <button class="open-gift" aria-haspopup="dialog">
@@ -462,8 +465,9 @@ dialog{max-height:94svh;width:min(93vw,480px)}
         <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
       </span>
       <span class="product-title"><span class="sr">Confe 3 · </span><span data-en="Chilli, garlic and basil" data-de="Chili, Knoblauch und Basilikum">Peperoncino, aglio e basilico</span></span>
+      <span class="volume">3 × 100 ml</span>
     </button>
-    <ul class="contents"><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span></li><li><span data-en="Garlic oil" data-de="Knoblauchöl">Olio all’aglio</span></li><li><span data-en="Basil oil" data-de="Basilikumöl">Olio al basilico</span></li></ul>
+    <ul class="contents"><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span> <span class="measure">(100 ml)</span></li><li><span data-en="Garlic oil" data-de="Knoblauchöl">Olio all’aglio</span> <span class="measure">(100 ml)</span></li><li><span data-en="Basil oil" data-de="Basilikumöl">Olio al basilico</span> <span class="measure">(100 ml)</span></li></ul>
   </article>
 <article id="confe-3-peperoncino-extravergine-limone" class="gift" style="--tint:#e9d8b0" data-line="Confe 3">
     <button class="open-gift" aria-haspopup="dialog">
@@ -472,15 +476,16 @@ dialog{max-height:94svh;width:min(93vw,480px)}
         <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
       </span>
       <span class="product-title"><span class="sr">Confe 3 · </span><span data-en="Chilli, extra virgin olive oil and lemon" data-de="Chili, natives Olivenöl extra und Zitrone">Peperoncino, extravergine e limone</span></span>
+      <span class="volume">3 × 100 ml</span>
     </button>
-    <ul class="contents"><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span></li><li><span data-en="100% Italian extra virgin olive oil" data-de="100 % italienisches natives Olivenöl extra">Olio extra vergine di oliva 100% italiano</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span></li></ul>
+    <ul class="contents"><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span> <span class="measure">(100 ml)</span></li><li><span data-en="100% Italian extra virgin olive oil" data-de="100 % italienisches natives Olivenöl extra">Olio extra vergine di oliva 100% italiano</span> <span class="measure">(100 ml)</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span> <span class="measure">(100 ml)</span></li></ul>
   </article></div>
 </section>
 <section class="family" id="duo" aria-labelledby="special">
 <header class="family-head">
 <svg class="symbol" viewBox="0 0 52 44" aria-hidden="true"><use href="#mill" x="1"/><use href="#oil" x="19"/><use href="#mill" x="37"/></svg>
 <h3 id="special">Specialità d’Autore</h3>
-<p><span data-en="One bottle of oil and two grinders" data-de="Eine Flasche Öl und zwei Gewürzmühlen">Una bottiglia di olio e due macinini</span></p>
+<p><span data-en="One 100 ml bottle of oil and two grinders" data-de="Eine Flasche Öl mit 100 ml und zwei Gewürzmühlen">Una bottiglia di olio da 100 ml e due macinini</span></p>
 </header>
 <div class="grid"><article id="tartufo-nero" class="gift" style="--tint:#d8c6b3" data-line="Specialità d’Autore">
     <button class="open-gift" aria-haspopup="dialog">
@@ -490,7 +495,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
       </span>
       <span class="product-title"><span class="sr">Specialità d’Autore · </span><span data-en="Black truffle" data-de="Schwarzer Trüffel">Tartufo nero</span></span>
     </button>
-    <ul class="contents"><li><span data-en="Black truffle salt" data-de="Salz mit schwarzem Trüffel">Sale al tartufo nero</span></li><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span></li><li><span data-en="Truffle seasoning for spaghetti" data-de="Trüffel-Gewürzmischung für Spaghetti">Spaghettata tartufata</span></li></ul>
+    <ul class="contents"><li><span data-en="Black truffle salt" data-de="Salz mit schwarzem Trüffel">Sale al tartufo nero</span></li><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span> <span class="measure">(100 ml)</span></li><li><span data-en="Truffle seasoning for spaghetti" data-de="Trüffel-Gewürzmischung für Spaghetti">Spaghettata tartufata</span></li></ul>
   </article>
 <article id="peperoncino" class="gift" style="--tint:#e9c6b8" data-line="Specialità d’Autore">
     <button class="open-gift" aria-haspopup="dialog">
@@ -500,7 +505,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
       </span>
       <span class="product-title"><span class="sr">Specialità d’Autore · </span><span data-en="Chilli" data-de="Chili">Peperoncino</span></span>
     </button>
-    <ul class="contents"><li><span data-en="Chilli salt" data-de="Chilisalz">Sale al peperoncino</span></li><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span></li><li><span data-en="Crushed chilli" data-de="Chiliflocken">Peperoncino frantumato</span></li></ul>
+    <ul class="contents"><li><span data-en="Chilli salt" data-de="Chilisalz">Sale al peperoncino</span></li><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span> <span class="measure">(100 ml)</span></li><li><span data-en="Crushed chilli" data-de="Chiliflocken">Peperoncino frantumato</span></li></ul>
   </article>
 <article id="pizza" class="gift" style="--tint:#e6d1bc" data-line="Specialità d’Autore">
     <button class="open-gift" aria-haspopup="dialog">
@@ -510,7 +515,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
       </span>
       <span class="product-title"><span class="sr">Specialità d’Autore · </span><span data-en="Pizza" data-de="Pizza">Pizza</span></span>
     </button>
-    <ul class="contents"><li><span data-en="Bruschetta seasoning" data-de="Gewürzmischung für Bruschetta">Preparato bruschetta</span></li><li><span data-en="Pizza oil" data-de="Pizzaöl">Olio alla pizza</span></li><li><span data-en="Caprese seasoning" data-de="Gewürzmischung für Caprese">Preparato caprese</span></li></ul>
+    <ul class="contents"><li><span data-en="Bruschetta seasoning" data-de="Gewürzmischung für Bruschetta">Preparato bruschetta</span></li><li><span data-en="Pizza oil" data-de="Pizzaöl">Olio alla pizza</span> <span class="measure">(100 ml)</span></li><li><span data-en="Caprese seasoning" data-de="Gewürzmischung für Caprese">Preparato caprese</span></li></ul>
   </article>
 <article id="limone" class="gift" style="--tint:#eee0ae" data-line="Specialità d’Autore">
     <button class="open-gift" aria-haspopup="dialog">
@@ -520,7 +525,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
       </span>
       <span class="product-title"><span class="sr">Specialità d’Autore · </span><span data-en="Lemon" data-de="Zitrone">Limone</span></span>
     </button>
-    <ul class="contents"><li><span data-en="Lemon salt" data-de="Zitronensalz">Sale al limone</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span></li><li><span data-en="Lemon seasoning for spaghetti" data-de="Zitronen-Gewürzmischung für Spaghetti">Spaghettata al limone</span></li></ul>
+    <ul class="contents"><li><span data-en="Lemon salt" data-de="Zitronensalz">Sale al limone</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span> <span class="measure">(100 ml)</span></li><li><span data-en="Lemon seasoning for spaghetti" data-de="Zitronen-Gewürzmischung für Spaghetti">Spaghettata al limone</span></li></ul>
   </article>
 <article id="aglio-e-peperoncino" class="gift" style="--tint:#d6dec8" data-line="Specialità d’Autore">
     <button class="open-gift" aria-haspopup="dialog">
@@ -530,7 +535,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
       </span>
       <span class="product-title"><span class="sr">Specialità d’Autore · </span><span data-en="Garlic and chilli" data-de="Knoblauch und Chili">Aglio e peperoncino</span></span>
     </button>
-    <ul class="contents"><li><span data-en="Garlic granules" data-de="Knoblauchgranulat">Aglio in granuli</span></li><li><span data-en="Garlic and chilli oil" data-de="Knoblauch-Chili-Öl">Olio all’aglio e peperoncino</span></li><li><span data-en="Garlic and chilli seasoning" data-de="Knoblauch-Chili-Gewürzmischung">Aglio e peperoncino</span></li></ul>
+    <ul class="contents"><li><span data-en="Garlic granules" data-de="Knoblauchgranulat">Aglio in granuli</span></li><li><span data-en="Garlic and chilli oil" data-de="Knoblauch-Chili-Öl">Olio all’aglio e peperoncino</span> <span class="measure">(100 ml)</span></li><li><span data-en="Garlic and chilli seasoning" data-de="Knoblauch-Chili-Gewürzmischung">Aglio e peperoncino</span></li></ul>
   </article>
 <article id="mediterraneo" class="gift" style="--tint:#cbdadf" data-line="Specialità d’Autore">
     <button class="open-gift" aria-haspopup="dialog">
@@ -540,13 +545,13 @@ dialog{max-height:94svh;width:min(93vw,480px)}
       </span>
       <span class="product-title"><span class="sr">Specialità d’Autore · </span><span data-en="Mediterranean" data-de="Mediterran">Mediterraneo</span></span>
     </button>
-    <ul class="contents"><li><span data-en="Mediterranean salt" data-de="Mediterranes Salz">Sale mediterraneo</span></li><li><span data-en="100% Italian extra virgin olive oil" data-de="100 % italienisches natives Olivenöl extra">Olio extra vergine di oliva 100% italiano</span></li><li><span data-en="Black pepper" data-de="Schwarzer Pfeffer">Pepe nero</span></li></ul>
+    <ul class="contents"><li><span data-en="Mediterranean salt" data-de="Mediterranes Salz">Sale mediterraneo</span></li><li><span data-en="100% Italian extra virgin olive oil" data-de="100 % italienisches natives Olivenöl extra">Olio extra vergine di oliva 100% italiano</span> <span class="measure">(100 ml)</span></li><li><span data-en="Black pepper" data-de="Schwarzer Pfeffer">Pepe nero</span></li></ul>
   </article></div>
 </section>
 <section class="family" id="formati" aria-labelledby="formatsHeading">
 <header class="family-head">
 <svg class="symbol" viewBox="0 0 52 44" aria-hidden="true"><use href="#oil" x="1"/><use href="#oil" x="18"/><rect x="36" y="12" width="15" height="28" rx="1"/><path d="M36 15h15M36 37h15M40 11V9h6v2"/></svg>
-<h3 id="formatsHeading"><span data-en="Small bottles and tins" data-de="Kleine Flaschen und Dosen">Bottigliette e lattine</span></h3>
+<h3 id="formatsHeading"><span data-en="Sets" data-de="Sets">Confezioni</span></h3>
 </header>
 <div class="grid"><article id="confe-6-x-20ml" class="gift wide-set" style="--tint:#e2d4b8;--size:78%">
     <button class="open-gift" aria-haspopup="dialog">
@@ -591,10 +596,10 @@ dialog{max-height:94svh;width:min(93vw,480px)}
         <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
       </span>
       <span class="product-title">Set Latta 3</span>
-      <span class="pack-description sr"><span data-en="3 tins of oil" data-de="3 Dosen Öl">3 lattine di olio</span></span>
+      <span class="pack-description volume"><span data-en="3 tins of 100 ml each" data-de="3 Dosen à 100 ml">3 lattine da 100 ml ciascuna</span></span>
     </button>
     <p class="flavours"><span data-en="Black truffle · Lemon · Garlic and chilli" data-de="Schwarzer Trüffel · Zitrone · Knoblauch und Chili">Tartufo nero · Limone · Aglio e peperoncino</span></p>
-    <ul class="contents" hidden><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span></li><li><span data-en="Garlic and chilli oil" data-de="Knoblauch-Chili-Öl">Olio all’aglio e peperoncino</span></li></ul>
+    <ul class="contents" hidden><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span> <span class="measure">(100 ml)</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span> <span class="measure">(100 ml)</span></li><li><span data-en="Garlic and chilli oil" data-de="Knoblauch-Chili-Öl">Olio all’aglio e peperoncino</span> <span class="measure">(100 ml)</span></li></ul>
   </article></div>
 </section>
 </div>
@@ -745,6 +750,6 @@ heroArea.addEventListener('pointermove',e=>{
 heroArea.addEventListener('pointerleave',()=>flask.style.removeProperty('--spin'));
 refresh()
 </script>
-<script defer src="bottiglia.js"></script>
+<script defer src="bottiglia.js?v=tartufo-3"></script>
 </body>
 </html>

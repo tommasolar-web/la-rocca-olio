@@ -1,12 +1,15 @@
-/* The two front views occupy opposite halves of a surface of revolution.
-   The profile and both textures share the original 548 × 1404 coordinate space. */
+/* Each turn projects the current and following labels onto the round bottle.
+   All three photographs share a 548 × 1404 coordinate space. */
 function bottleRenderer(canvas, photos) {
   const width = canvas.width = 548, height = canvas.height = 1404;
   const ctx = canvas.getContext('2d', {alpha:false});
-  const tex = photos.map(photo => {
-    ctx.drawImage(photo, 0, 0, width, height);
-    return new Uint32Array(ctx.getImageData(0, 0, width, height).data.buffer);
+  const stills = photos.map((photo,i) => {
+    // Align the cap and shoulders of the truffle photograph to the common silhouette.
+    if(i===2) ctx.drawImage(photo,6,4,photo.width-8,photo.height-4,0,0,width,height);
+    else ctx.drawImage(photo,0,0,width,height);
+    return ctx.getImageData(0,0,width,height);
   });
+  const tex = stills.map(still=>new Uint32Array(still.data.buffer));
   const image = ctx.createImageData(width, height);
   const out = new Uint32Array(image.data.buffer);
   // From the neck, over the fluted shoulder, down the label and around the heel.
@@ -34,14 +37,13 @@ function bottleRenderer(canvas, photos) {
     lookup.set(r,cols);
   }
   return function render(t, side) {
+    const next=(side+1)%photos.length;
     if(t<=0 || t>=1) {
-      ctx.drawImage(photos[t<=0 ? side : 1-side], 0, 0, width, height);
+      ctx.putImageData(stills[t<=0 ? side : next],0,0);
       return;
     }
     const a=t*Math.PI, s=Math.sin(a), c=Math.cos(a);
-    out.set(tex[side]);
-    // Match the neck and base exposure of the two product photographs.
-    if(t>.5) out.set(tex[1-side]);
+    out.set(tex[t>.5 ? next : side]);
     for (const [radius,cols] of lookup) {
       for (const col of cols) {
         const {x,z} = col;
@@ -50,7 +52,7 @@ function bottleRenderer(canvas, photos) {
         // Ease the foreshortening of the photographed edges as they come into view.
         const arc = u + .73*s*(Math.asin(u)*2/Math.PI-u);
         col.src = 272+Math.floor((radius-4*s)*arc);
-        col.face = tex[front?side:1-side];
+        col.face = tex[front?side:next];
         col.curve = 13*(x*x-arc*arc);
       }
     }
@@ -88,27 +90,31 @@ function bottleRenderer(canvas, photos) {
 
 (async function showOils() {
   const area=document.querySelector('.flask'), trigger=area.closest('button');
-  const first=area.querySelector('img'), second=new Image();
-  second.src='foto/olio-al-peperoncino.webp';
+  const first=area.querySelector('img');
+  const oils=[
+    {image:first, it:'Olio extra vergine di oliva', en:'Extra virgin olive oil', de:'Natives Olivenöl extra'},
+    {image:new Image(), it:'Olio al peperoncino', en:'Chilli oil', de:'Chiliöl'},
+    {image:new Image(), it:'Olio al tartufo nero', en:'Black truffle oil', de:'Öl mit schwarzem Trüffel'}
+  ];
+  oils[1].image.src='foto/olio-al-peperoncino.webp';
+  oils[2].image.src='foto/olio-al-tartufo-nero.webp';
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const canvas=document.createElement('canvas');
   canvas.setAttribute('aria-hidden','true');
   let render;
   try {
-    await Promise.all([first.decode(),second.decode()]);
-    render=bottleRenderer(canvas,[first,second]);
+    await Promise.all(oils.map(oil=>oil.image.decode()));
+    render=bottleRenderer(canvas,oils.map(oil=>oil.image));
     render(0,0);
   } catch { return; } // The original image remains in place if a photo is unavailable.
   area.append(canvas);
   trigger.disabled=false;
-  const labels={
-    it:['Olio extra vergine di oliva. Gira la bottiglia per vedere il peperoncino','Olio al peperoncino. Torna all’extravergine'],
-    en:['Extra virgin olive oil. Turn the bottle to see chilli oil','Chilli oil. Return to extra virgin olive oil'],
-    de:['Natives Olivenöl extra. Flasche zum Chiliöl drehen','Chiliöl. Zurück zum nativen Olivenöl extra']
-  };
+  const action={it:'Gira la bottiglia',en:'Turn the bottle',de:'Flasche drehen'};
+  first.setAttribute('aria-hidden','true');
   let side=0, busy=false, frame=0, timer=0, visible=false, started=false;
   function describe() {
-    const text=labels[document.documentElement.lang][side];
+    const lang=document.documentElement.lang;
+    const text=oils[side][lang]+'. '+action[lang]+' · '+oils[(side+1)%oils.length][lang];
     trigger.setAttribute('aria-label',text);
     trigger.title=text;
   }
@@ -130,7 +136,7 @@ function bottleRenderer(canvas, photos) {
       render(u*u*(3-2*u),side);
       if(u<1) {frame=requestAnimationFrame(draw); return;}
       busy=false;
-      side=1-side;
+      side=(side+1)%oils.length;
       describe();
       if(side && !motion.matches) timer=setTimeout(turn,3250);
     }
