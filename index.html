@@ -362,8 +362,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 .oil-stage{display:block;position:relative;overflow:hidden;isolation:isolate;border-radius:5px;height:clamp(210px,19.5vw,314px);background:radial-gradient(ellipse at 48% 48%,#fffef9 0%,#fffef9aa 40%,transparent 90%),var(--tint)}
 .oil-stage:before{content:'';position:absolute;left:16%;right:10%;height:7%;bottom:4%;background:radial-gradient(ellipse,#44342450,transparent 70%)}
 .oil-stage img{position:absolute;height:90%;width:auto;max-width:none;bottom:calc(7% - var(--base));left:50%;mix-blend-mode:multiply;transform:translateX(-50%);transition:transform .35s ease}
-#tonda-250 .oil-stage img{height:68%;bottom:calc(7% - var(--base) * .8);transform:translateX(-50%) scaleX(.90)}
-#tonda-250 .open-oil:hover .oil-stage img{transform:translate(-50%,-2%) scale(1.035) scaleX(.90)}
+#tonda-250 .oil-stage img{height:73.8%;bottom:4.6%}
 #tonda-250 .oil-stage:before{left:23%;right:17%}
 .oil-stage .plus{width:28px;height:28px;right:6px;top:6px;bottom:auto}
 .oil-stage .plus svg{width:17px;height:17px}
@@ -375,7 +374,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 }
 #detail.oil-detail:not(.zoom) .enlarge{min-width:0}
 #detail.oil-detail:not(.zoom) #large{width:100%;height:min(68svh,610px);object-fit:contain}
-#detail.small-oil:not(.zoom) #large{transform:scale(.8)}
+#detail.small-oil:not(.zoom) #large{transform:scale(.82)}
 #detail.oil-detail.zoom{width:min(600px,97vw)}
 #detail.oil-detail.zoom #large{min-width:0}
 @media(max-width:1199px){
@@ -394,7 +393,61 @@ dialog{max-height:94svh;width:min(93vw,480px)}
  #detail.oil-detail:not(.zoom) #large{height:clamp(220px,41svh,385px)}
 }
 @media(max-width:370px){.oil-heading h2{font-size:1.75rem}.oil-heading{column-gap:8px}.oil-stage .plus{width:28px;height:28px;right:5px;top:5px}}
+#compare{display:flex;align-items:center;gap:10px;align-self:flex-start;min-height:44px;margin:-12px 0 15px;color:#465739;font-size:1rem;text-align:left;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#848d60}
+#compare:hover{color:#865225}
+#compare svg{width:26px;height:30px}
+#formats{display:flex;background:white;justify-content:center;align-items:center;gap:6%;min-width:0;padding:24px 12px 18px}
+#formats figure{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:45%;margin:0;height:min(58svh,40vw,515px)}
+#formats img{height:92%;object-fit:contain;object-position:center bottom;width:100%}
+#formats figure:first-child img{height:75.44%;width:82%}
+#formats figcaption{font-size:.94rem;color:#465739;line-height:1.3;letter-spacing:.025em;margin-top:8px}
+#detail.oil-detail .info{padding-inline:clamp(22px,3vw,52px)}
+@media(max-width:700px){
+ #formats{padding:18px 26px 13px;gap:2%}
+ #formats figure{height:clamp(205px,38svh,363px)}
+ #formats figcaption{font-size:.9rem}
+ #compare{margin:-10px 0 10px}
+ #detail.oil-detail .info{padding:18px 22px}
+ #detail.oil-detail .pager{margin-top:12px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,*::before{transition:none!important;animation:none!important}.open-gift:hover .box{transform:none}}
+/* Consegne dirette */
+#consegne{position:relative;isolation:isolate;overflow:hidden;margin:clamp(38px,5.3vw,80px) 0 0;background:radial-gradient(ellipse at 75% 35%,#405239 0%,transparent 60%),linear-gradient(115deg,#182c20,#263c2d);color:#fffdf2;border-radius:6px;display:grid;grid-template-columns:41% 59%;align-items:center;scroll-margin-top:16px}
+.delivery-copy{padding:42px 0 70px clamp(36px,4.4vw,82px);position:relative;z-index:1}
+.delivery-copy h3{font-size:clamp(3.2rem,4.8vw,5.3rem);letter-spacing:-.043em;line-height:.98}
+.delivery-copy h3 em{display:block;color:#ecd28b}
+.delivery-copy .strap{color:#e2d59f;margin-bottom:20px;letter-spacing:.14em}
+.delivery-copy .strap:before{border-color:currentColor}
+.delivery-copy p:last-child{font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.55;max-width:31ch;margin-top:22px;text-wrap:pretty;color:#f0f3e5}
+.delivery-hills{position:absolute;bottom:-1px;left:-1px;width:62%;height:auto;opacity:.65;pointer-events:none;z-index:-1}
+.delivery-scene{position:relative;min-width:0}
+.delivery-scene>svg{width:100%;height:auto;display:block;stroke:none;overflow:visible}
+#consegne:before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,#afbf9612 1px,transparent 1px),linear-gradient(to bottom,#afbf9612 1px,transparent 1px);background-size:51px 51px;mask-image:linear-gradient(to right,transparent 28%,#000 85%)}
+.delivery-stop{position:absolute;right:16px;bottom:16px;border:1px solid #e8e4ba80;border-radius:50%;color:#fff9de;width:44px;height:44px;display:grid;place-items:center;background:#243924cf;z-index:2}
+.delivery-stop:hover,.delivery-stop:focus-visible{background:#465b37;outline-color:#faf2bb}
+.delivery-stop svg{width:17px;height:17px;stroke:none;fill:currentColor}
+.delivery-stop[data-paused="true"] .pause-control,.delivery-stop[data-paused="false"] .play-control{display:none}
+@media(min-width:701px) and (max-width:1000px){
+ #consegne{grid-template-columns:43% 57%}
+ .delivery-copy{padding:38px 0 52px 30px}
+ .delivery-copy h3{font-size:2.68rem}
+ .delivery-copy .strap{font-size:.72rem;gap:10px;letter-spacing:.12em}
+ .delivery-scene{margin-left:-5%}
+ .delivery-stop{bottom:12px;right:12px}
+}
+@media(max-width:700px){
+ #consegne{display:block}
+ #consegne:before{mask-image:linear-gradient(transparent 8%,#000 68%)}
+ .delivery-copy{padding:30px 24px 0}
+ .delivery-copy h3{font-size:clamp(2rem,8.5vw,3rem);line-height:1.03}
+ .delivery-copy h3 em{display:inline}
+ .delivery-copy .strap{margin-bottom:13px;font-size:.7rem;letter-spacing:.12em}
+ .delivery-copy p:last-child{font-size:1rem;margin-top:12px;max-width:38ch;line-height:1.42}
+ .delivery-scene{width:107%;margin:1% -3.5% 0}
+ .delivery-hills{width:76%;left:-24%}
+ .delivery-stop{bottom:10px;right:10px}
+}
+@media(max-width:375px){.delivery-copy{padding:24px 16px 0}.delivery-copy h3{font-size:1.94rem}.delivery-copy .strap:before{width:22px}}
 </style>
 </head>
 <body id="inizio">
@@ -467,6 +520,198 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 </div>
 </div>
 </div>
+<figure id="consegne" aria-labelledby="titolo-consegne">
+<figcaption class="delivery-copy">
+<p class="strap mini"><span data-en="Direct delivery" data-de="Direktlieferung">Consegne dirette</span></p>
+<h3 id="titolo-consegne"><span data-en="We deliver" data-de="Wir liefern">Consegniamo</span> <em><span data-en="in person." data-de="selbst.">noi.</span></em></h3>
+<p><span data-en="From Barberino Tavarnelle to our retailers, we deliver our products in our own vans." data-de="Mit unseren eigenen Lieferwagen bringen wir unsere Produkte aus Barberino Tavarnelle direkt zu unseren Händlern.">Da Barberino Tavarnelle portiamo i nostri prodotti direttamente ai rivenditori con i furgoni La Rocca.</span></p>
+</figcaption>
+<svg class="delivery-hills" viewBox="0 0 570 160" aria-hidden="true">
+<defs><linearGradient id="ridge" x1="0%" y1="0%" x2="95%" y2="0%"><stop stop-color="#b8b573" stop-opacity=".58"/><stop offset="1" stop-color="#bac18c" stop-opacity="0"/></linearGradient></defs>
+<g stroke="url(#ridge)" fill="none" stroke-width=".8"><path d="M-5 89 Q120 30 266 106 T560 121"/><path d="M-5 96 Q120 42 266 109.2 T560 126"/><path d="M-5 103 Q120 54 266 112.4 T560 131"/><path d="M-5 110 Q120 66 266 115.6 T560 136"/><path d="M-5 117 Q120 78 266 118.8 T560 141"/><path d="M-5 124 Q120 90 266 122 T560 146"/><path d="M-5 131 Q120 102 266 125.2 T560 151"/><path d="M-5 138 Q120 114 266 128.4 T560 156"/><path d="M-5 145 Q120 126 266 131.6 T560 161"/><path d="M-5 152 Q120 138 266 134.8 T560 166"/><path d="M-5 159 Q120 150 266 138 T560 171"/><path d="M-5 166 Q120 162 266 141.2 T560 176"/>
+<path d="M0 64Q91 89 180 65T332 66T570 100M0 75Q98 88 182 68T332 70T570 104"/>
+</g>
+<g fill="#898e59" opacity=".57" stroke="none"><path id="cypress" d="M128 79q-3 -1 -4 -18q0 -22 5 -34q5 14 4 35q0 14 -4 17v4h-1Z"/><use href="#cypress" transform="translate(49 10) scale(.81)"/><use href="#cypress" transform="translate(77 21) scale(.66)"/></g></svg>
+<div class="delivery-scene">
+<svg viewBox="-98 -62 1275 1150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<!-- Italy silhouette adapted from Mapsicon by djaiss, https://github.com/djaiss/mapsicon -->
+<defs>
+<g id="italy" transform="translate(0 1024) scale(.1 -.1)"><path d="M4826 10195 c-49 -25 -101 -45 -116 -45 -15 0 -59 12 -96 27 -56 21
+-87 27 -159 27 -126 1 -152 -6 -221 -65 -75 -65 -108 -79 -188 -79 -54 0 -75
+6 -133 35 -93 49 -109 44 -116 -36 -3 -40 -13 -72 -26 -90 -28 -38 -26 -54 9
+-79 43 -30 40 -56 -7 -64 -66 -10 -89 -7 -117 19 -38 35 -66 32 -108 -12 -49
+-53 -51 -65 -18 -110 30 -38 37 -67 21 -77 -19 -12 -18 -47 1 -71 23 -30 17
+-62 -17 -77 -21 -10 -30 -5 -77 37 -29 26 -59 60 -67 76 -20 43 -48 45 -134 9
+-42 -17 -88 -30 -103 -28 -41 5 -63 43 -71 121 -7 76 -30 117 -66 117 -20 0
+-24 -8 -35 -76 -16 -104 -48 -169 -112 -229 -117 -109 -107 -92 -115 -191 -4
+-49 -12 -95 -17 -101 -30 -37 -86 3 -144 103 -25 42 -26 49 -15 80 7 19 10 38
+6 43 -3 5 -29 17 -58 25 -65 19 -97 41 -97 67 0 27 -23 70 -50 92 -23 19 -24
+49 -3 141 l6 29 -44 -7 c-32 -5 -55 -18 -84 -45 -22 -21 -61 -51 -88 -66 l-47
+-27 21 -34 c30 -49 20 -73 -58 -140 -38 -32 -87 -76 -111 -98 l-42 -40 -73 36
+-73 37 -50 -15 c-27 -8 -102 -20 -166 -26 -106 -11 -121 -10 -154 6 -37 17
+-37 17 -115 -15 -75 -30 -79 -33 -79 -63 0 -24 9 -41 36 -67 49 -47 64 -79 64
+-141 0 -50 2 -54 37 -78 59 -40 103 -81 103 -97 0 -8 -11 -29 -25 -47 -17 -23
+-25 -46 -25 -74 0 -40 -1 -41 -27 -36 -18 3 -57 -5 -103 -22 -41 -15 -108 -30
+-149 -34 -44 -5 -77 -13 -82 -21 -12 -18 -6 -60 20 -134 23 -64 36 -78 119
+-126 57 -34 82 -70 82 -121 0 -27 -9 -43 -45 -78 -25 -25 -57 -61 -70 -81 -22
+-31 -24 -39 -14 -68 9 -27 8 -40 -11 -83 -21 -50 -21 -52 -4 -97 23 -60 105
+-140 185 -180 58 -29 69 -31 170 -31 168 0 199 -22 154 -109 -14 -28 -25 -62
+-25 -76 0 -19 -9 -31 -31 -43 -60 -33 -79 -53 -79 -82 0 -71 30 -76 192 -30
+175 49 183 53 239 136 72 107 103 139 153 158 39 15 47 23 69 76 21 47 34 63
+64 78 152 78 330 68 422 -24 26 -26 41 -49 38 -58 -3 -8 1 -20 9 -26 11 -10
+18 -8 33 11 l20 24 43 -40 c23 -22 45 -43 48 -46 3 -3 20 -14 39 -24 19 -9 77
+-51 130 -93 53 -41 102 -80 109 -85 9 -7 17 -4 27 9 13 19 14 18 37 -3 14 -13
+33 -23 44 -23 23 0 94 -69 94 -91 0 -8 11 -30 24 -48 29 -39 34 -65 50 -256
+12 -146 14 -154 59 -255 26 -58 56 -122 67 -142 25 -46 25 -72 0 -200 -25
+-128 -25 -124 5 -104 33 22 51 20 102 -9 32 -19 43 -32 43 -50 0 -13 -4 -27
+-10 -30 -5 -3 -10 -24 -10 -45 0 -21 -5 -42 -11 -45 -16 -11 20 -45 48 -45 64
+0 172 -84 195 -152 6 -18 22 -46 35 -62 16 -19 22 -35 17 -50 -9 -31 -34 -56
+-56 -56 -23 0 -23 -12 2 -41 l20 -24 19 24 c15 20 25 23 52 18 152 -25 278
+-138 383 -344 21 -43 31 -53 52 -53 17 0 35 -11 52 -32 15 -18 57 -62 93 -98
+83 -83 89 -90 109 -153 14 -45 23 -56 63 -77 57 -32 152 -138 193 -216 27 -53
+34 -59 65 -62 19 -2 43 -12 54 -22 11 -10 44 -28 72 -40 39 -17 60 -34 83 -68
+16 -25 30 -54 30 -64 0 -27 37 -23 78 9 19 14 55 30 80 34 43 9 47 7 104 -36
+33 -25 64 -45 69 -45 4 0 25 9 46 20 31 15 46 17 77 10 22 -5 43 -7 47 -4 32
+19 199 -376 199 -469 0 -45 16 -49 25 -7 8 35 12 36 37 13 18 -16 21 -16 49
+-1 37 22 50 17 94 -38 20 -24 47 -47 60 -50 46 -12 39 -47 -25 -112 -23 -24
+-40 -45 -38 -47 2 -1 48 12 103 30 55 18 134 36 175 40 l76 7 36 -59 c102
+-166 113 -213 69 -295 l-31 -57 36 -7 c22 -4 43 -17 56 -35 16 -22 25 -26 35
+-18 17 15 101 -55 128 -105 11 -21 25 -34 32 -31 7 2 13 0 13 -5 0 -5 11 -17
+25 -26 25 -16 27 -16 73 23 66 55 67 55 107 39 50 -21 85 -51 118 -98 23 -35
+27 -51 27 -108 0 -75 19 -139 74 -248 24 -47 46 -77 62 -84 51 -23 84 -138 84
+-291 l0 -97 61 -122 c59 -118 61 -123 49 -162 -6 -21 -24 -52 -39 -67 -28 -28
+-28 -28 -72 -12 -57 21 -84 13 -136 -38 -39 -37 -57 -73 -34 -67 11 4 61 -68
+61 -88 0 -22 -85 -187 -115 -223 -15 -17 -47 -43 -71 -57 -38 -22 -42 -28 -33
+-45 7 -15 6 -40 -7 -95 l-16 -75 28 -31 c47 -50 83 -68 112 -57 14 5 51 7 84
+3 49 -6 62 -4 79 12 37 33 79 102 79 129 0 16 18 50 47 88 90 118 120 144 194
+172 38 15 76 36 84 48 23 33 21 239 -2 278 -17 28 -17 31 2 65 36 67 116 129
+210 163 101 37 100 36 166 12 l50 -20 20 47 20 46 -27 54 c-26 50 -27 57 -15
+101 9 37 9 54 0 74 -9 20 -9 40 0 83 15 75 15 71 -19 89 -17 9 -36 27 -42 40
+-7 15 -41 41 -84 65 -39 21 -81 52 -92 67 -18 25 -27 28 -96 31 -72 4 -78 6
+-100 36 -65 86 -68 127 -16 200 38 53 60 123 60 191 0 37 5 57 17 66 9 8 27
+39 40 69 14 30 35 69 47 85 13 17 28 46 34 65 28 84 96 147 184 171 66 17 134
+-27 126 -83 -2 -17 12 -29 82 -66 47 -25 104 -55 127 -67 38 -21 52 -22 147
+-18 l106 6 33 -36 c18 -20 48 -65 67 -101 33 -61 34 -66 22 -100 -12 -34 -12
+-40 12 -80 36 -62 230 -204 262 -192 11 4 14 26 14 90 0 98 7 120 51 170 39
+45 37 65 -28 196 -42 84 -60 108 -163 210 -63 63 -125 129 -137 145 -12 17
+-23 24 -23 18 0 -25 -28 -13 -38 16 -8 21 -19 31 -44 36 -35 8 -90 33 -98 45
+-3 5 -40 26 -83 48 -89 47 -218 142 -256 190 -14 18 -55 50 -91 72 -75 45
+-259 120 -294 120 -14 0 -46 16 -72 37 -27 20 -77 45 -114 56 -75 22 -151 59
+-169 81 -8 9 -22 16 -33 16 -11 0 -45 24 -76 53 -31 29 -81 68 -110 86 -58 37
+-76 62 -67 92 4 11 49 51 100 90 137 103 151 133 91 204 l-33 39 -95 -22 c-90
+-20 -97 -21 -151 -5 -52 14 -65 14 -158 0 -93 -15 -104 -15 -132 0 -17 8 -60
+18 -95 21 -60 5 -66 8 -126 62 -46 42 -80 63 -127 79 -68 23 -109 54 -109 82
+0 12 -15 25 -42 37 -29 12 -75 53 -138 122 -52 57 -118 118 -146 136 -70 45
+-100 83 -149 189 -58 124 -92 236 -100 325 -9 104 -27 162 -97 314 -52 110
+-62 142 -66 199 l-4 67 -127 84 c-98 65 -166 122 -306 256 -98 95 -217 204
+-263 244 -46 39 -92 84 -102 101 -25 40 -81 257 -81 310 1 86 1 122 0 174 -2
+71 23 106 75 105 24 -1 36 3 36 12 0 34 23 62 49 61 24 -2 26 2 35 56 8 53 6
+61 -12 80 -18 18 -25 19 -47 9 -39 -18 -45 -15 -45 22 0 64 -14 162 -19 139
+l-6 -23 -33 26 c-40 32 -65 78 -57 105 6 19 14 20 63 2 8 -4 12 6 12 31 0 69
+52 157 116 197 28 17 37 19 50 8 11 -9 18 -9 26 -1 7 7 25 12 41 12 25 0 28
+-3 25 -27 -2 -19 -11 -30 -28 -35 -18 -6 -15 -7 14 -3 21 2 68 19 105 36 40
+20 86 34 116 36 109 7 115 8 130 31 15 21 15 22 -9 22 -31 0 -32 8 -5 54 13
+23 25 33 35 29 8 -3 22 2 32 10 15 14 25 13 97 -8 83 -24 100 -40 73 -72 -12
+-15 -11 -15 10 -4 13 7 31 26 40 42 22 38 41 37 92 -6 56 -47 80 -78 80 -105
+0 -17 5 -21 28 -18 21 2 28 9 30 30 4 36 -8 52 -90 123 -38 33 -68 66 -68 74
+0 9 9 30 20 46 29 43 26 73 -7 85 -45 16 -76 34 -80 47 -3 7 21 40 53 73 31
+33 55 62 53 63 -2 2 -47 16 -99 32 -52 15 -101 32 -108 38 -9 7 -12 29 -10 66
+l3 56 79 42 c88 47 208 124 203 129 -2 2 -84 17 -183 34 -100 17 -205 37 -235
+46 -30 9 -112 31 -184 50 -144 38 -244 82 -275 121 -32 41 -44 101 -31 151 10
+40 9 46 -12 72 -13 15 -27 47 -31 69 -8 54 -25 53 -140 -4z m112 -2987 c10
+-10 17 -10 31 -1 16 10 20 9 25 -3 10 -26 7 -54 -10 -79 -15 -23 -16 -23 -60
+-8 -49 16 -57 40 -28 81 17 25 25 27 42 10z"/>
+<path d="M3412 6220 c-8 -14 -23 -20 -46 -20 -18 0 -39 -7 -46 -15 -14 -17
+-40 -20 -40 -5 0 6 -15 10 -34 10 -28 0 -34 -4 -38 -25 -5 -22 -1 -26 35 -36
+31 -8 46 -8 64 2 20 11 26 11 34 -1 8 -13 10 -13 19 0 7 12 12 12 21 3 10 -10
+17 -5 36 22 22 32 32 85 15 85 -4 0 -13 -9 -20 -20z"/>
+<path d="M2320 4773 c0 -5 7 -17 15 -27 33 -43 1 -89 -63 -90 -40 -1 -100 -43
+-175 -123 -36 -39 -45 -43 -88 -43 -36 0 -65 -10 -123 -40 -41 -22 -82 -40
+-91 -40 -24 0 -134 58 -161 85 -14 14 -21 30 -18 39 4 10 1 16 -10 16 -13 0
+-14 -4 -4 -25 10 -22 7 -35 -27 -100 -39 -77 -39 -90 -2 -90 35 0 33 -36 -3
+-68 -18 -16 -29 -36 -29 -50 l2 -22 4 22 c6 32 33 17 33 -19 l0 -29 26 20 c39
+31 54 27 47 -12 -3 -23 2 -44 17 -70 20 -33 22 -46 16 -107 -5 -48 -4 -70 4
+-70 5 0 18 -15 27 -34 15 -32 15 -37 -1 -70 -14 -29 -15 -43 -7 -74 19 -66 15
+-77 -31 -96 -24 -10 -37 -20 -30 -23 9 -3 11 -19 6 -55 -6 -45 -5 -50 11 -46
+11 2 22 16 27 34 9 34 35 51 52 34 7 -7 6 -20 -2 -43 -9 -25 -9 -42 -1 -64 8
+-24 7 -39 -5 -66 -13 -32 -13 -36 1 -41 13 -5 13 -9 2 -23 -11 -13 -11 -17 -1
+-20 17 -6 15 -42 -3 -50 -9 -3 -25 3 -35 12 -26 23 -29 19 -36 -46 -4 -30 -16
+-70 -27 -89 -11 -19 -28 -64 -38 -99 -17 -63 -17 -65 2 -89 25 -33 24 -41 -12
+-78 l-30 -31 16 -41 c9 -22 24 -42 34 -45 10 -2 21 -17 24 -34 3 -17 16 -35
+31 -43 23 -12 25 -18 20 -48 -5 -28 -3 -38 12 -49 15 -11 17 -18 7 -43 -8 -22
+-8 -33 2 -46 11 -16 13 -16 24 5 7 12 24 26 38 32 22 8 30 6 53 -16 19 -18 30
+-23 35 -15 5 8 11 6 20 -7 12 -16 15 -16 52 10 49 34 101 87 104 107 1 8 -1
+36 -5 63 -5 28 -4 64 2 89 9 34 8 46 -3 59 -15 16 -20 39 -9 39 16 0 62 -35
+80 -61 16 -25 24 -28 51 -23 51 10 89 -5 143 -52 34 -32 55 -44 68 -40 13 5
+22 -1 32 -19 7 -14 17 -25 21 -25 8 0 39 74 39 96 0 8 11 26 25 40 24 24 34
+54 18 54 -5 0 -14 4 -21 9 -11 6 -6 20 23 59 29 41 36 59 34 90 -2 20 0 42 3
+47 11 18 29 135 23 146 -4 5 -2 16 4 23 14 16 41 122 41 160 0 16 7 37 16 47
+13 14 13 21 3 37 -10 17 -10 25 4 46 23 34 22 41 -13 110 -21 42 -30 73 -30
+109 0 47 2 52 59 106 32 31 70 79 84 106 25 50 25 51 6 74 -15 18 -19 39 -19
+92 0 49 -4 70 -14 76 -8 4 -20 30 -27 56 -12 44 -12 49 8 69 l22 22 -22 11
+c-15 7 -22 20 -22 38 1 22 -3 25 -21 21 -26 -7 -64 3 -64 16 0 5 20 23 45 41
+l46 33 -28 12 c-22 9 -31 9 -44 -2 -32 -29 -40 14 -9 53 22 28 24 41 10 63 -8
+12 -13 11 -34 -9 l-24 -23 -17 25 c-9 14 -15 33 -13 43 2 14 -8 21 -45 32 -36
+10 -52 21 -60 41 -8 16 -18 25 -29 23 -9 -2 -19 2 -23 7 -7 13 -25 15 -25 4z"/>
+<path d="M6950 1601 c-9 -3 -36 -20 -60 -37 -71 -49 -85 -51 -137 -13 l-46 32
+5 -32 c4 -27 -1 -37 -38 -71 -24 -22 -51 -40 -61 -40 -9 0 -41 17 -70 37 -49
+34 -56 36 -86 26 -18 -6 -52 -15 -77 -18 -25 -4 -59 -19 -80 -36 -50 -40 -107
+-58 -229 -70 -129 -13 -132 -13 -206 1 -84 16 -153 9 -214 -24 -44 -23 -60
+-26 -97 -20 -55 8 -100 44 -125 99 l-18 40 -68 0 c-53 0 -68 3 -70 15 -11 84
+-13 90 -41 90 -15 0 -36 -7 -46 -15 -26 -20 -55 -19 -78 2 -19 17 -20 16 -39
+-7 -10 -14 -18 -36 -17 -50 3 -21 -5 -29 -52 -52 -30 -15 -65 -27 -77 -27 -27
+-1 -80 42 -88 72 -4 12 -11 34 -17 50 l-11 28 -34 -41 c-19 -22 -55 -52 -79
+-66 -61 -36 -105 -102 -97 -148 3 -20 -1 -54 -10 -81 -9 -25 -14 -51 -12 -58
+2 -7 9 -31 15 -55 9 -34 17 -45 44 -56 25 -10 37 -24 46 -51 15 -45 45 -59
+103 -45 23 5 65 10 94 10 50 0 54 -2 85 -44 27 -37 41 -47 81 -55 53 -12 107
+-37 107 -50 0 -14 110 -129 144 -150 18 -12 46 -21 61 -21 22 0 41 -14 84 -61
+59 -64 96 -89 132 -89 13 0 35 -15 54 -37 31 -36 34 -37 65 -26 23 9 38 9 56
+1 18 -8 31 -8 50 1 23 10 35 8 92 -19 87 -41 128 -73 136 -107 4 -15 21 -43
+38 -62 17 -19 41 -58 54 -87 21 -48 28 -54 78 -73 87 -32 132 -41 256 -49
+l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
+96 193 148 193 20 1 20 1 0 16 -18 14 -18 17 -4 27 15 9 14 15 -12 50 -16 22
+-26 43 -24 48 3 4 -4 10 -15 14 -11 3 -24 14 -30 24 -7 15 -3 21 26 35 31 14
+34 19 23 32 -7 9 -34 26 -60 39 -43 22 -48 29 -58 75 -19 87 -14 128 18 169
+34 43 54 87 70 156 7 28 28 71 50 100 21 27 62 92 90 142 29 51 74 119 101
+150 28 32 50 65 50 73 0 9 12 33 26 53 14 21 24 40 22 41 -12 11 -66 22 -78
+17z"/></g>
+<linearGradient id="land" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#faf0cc"/><stop offset="1" stop-color="#c5c58a"/></linearGradient>
+<pattern id="land-grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#7f792d" opacity=".22"/></pattern>
+<radialGradient id="road-shadow"><stop stop-color="#20190a" stop-opacity=".6"/><stop offset="1" stop-color="#20190a" stop-opacity="0"/></radialGradient>
+<path id="itinerary" d="M399 348 C435 361 426 395 465 409 S505 444 528 464 C557 489 612 473 625 512 S694 526 728 571 S787 580 845 633"/>
+<image id="van-print" href="foto/furgone-la-rocca.webp" width="1536" height="1024"/>
+<clipPath id="front-rim"><ellipse cx="594" cy="784" rx="64" ry="97"/></clipPath>
+<clipPath id="rear-rim"><ellipse cx="141" cy="741" rx="32" ry="82"/></clipPath>
+</defs>
+<use href="#italy" fill="#111f15" opacity=".43" y="13"/>
+<use href="#italy" fill="url(#land)" stroke="#ffedb9" stroke-width="2.3" stroke-linejoin="round"/>
+<use href="#italy" fill="url(#land-grain)"/>
+<g fill="none" stroke-linecap="round">
+<use href="#itinerary" stroke="#fff9dc" stroke-width="14" opacity=".66"/>
+<use href="#itinerary" stroke="#817036" stroke-width="6" stroke-dasharray="7 15"/>
+<use href="#itinerary" id="driven" stroke="#ac4124" stroke-width="7" stroke-dasharray="0 1500"/>
+</g>
+<g stroke="#fff6d7" stroke-width="5" fill="#a64025">
+<circle cx="399" cy="348" r="13"/><circle cx="528" cy="464" r="12"/><circle cx="728" cy="571" r="12"/><circle cx="845" cy="633" r="13"/>
+</g>
+<path d="M382 357L287 428H132" stroke-width="2.7" stroke="#efe2a2" fill="none"/>
+<text x="127" y="470" fill="#fff5c8" font-family="Georgia,serif" font-size="46" font-style="italic">Toscana</text>
+<g id="van-position" transform="translate(606 490)">
+<ellipse cy="-19" rx="182" ry="33" fill="url(#road-shadow)"/>
+<g id="van-body" transform="scale(.25) translate(-764 -1000)">
+<use href="#van-print"/>
+<g clip-path="url(#front-rim)"><g transform="translate(594 784) scale(.66 1)"><g class="rolling-wheel"><use href="#van-print" transform="scale(1.51515 1) translate(-594 -784)"/></g></g></g>
+<g clip-path="url(#rear-rim)"><g transform="translate(141 741) scale(.39 1)"><g class="rolling-wheel"><use href="#van-print" transform="scale(2.5641 1) translate(-141 -741)"/></g></g></g>
+</g>
+</g>
+</svg>
+</div>
+<button class="delivery-stop" type="button" data-paused="false" hidden>
+<svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause-control" d="M4 3H8V17H4ZM12 3H16V17H12Z"/><path class="play-control" d="M5 2L18 10L5 18Z"/></svg>
+<span class="sr pause-control" data-en="Pause the delivery animation" data-de="Lieferanimation anhalten">Metti in pausa il furgone</span>
+<span class="sr play-control" data-en="Play the delivery animation" data-de="Lieferanimation starten">Avvia il furgone</span>
+</button>
+</figure>
 </div>
 </section>
 <section id="prodotti">
@@ -584,7 +829,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <article data-line="Tonda 250 ml" style="--tint:#e1e2c7;--base:2.9%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/extravergine.webp" width="548" height="1404" loading="lazy" decoding="async">
+<img alt="" data-print="27 657 491 1359" src="foto/extravergine.webp" width="548" height="1404" loading="lazy" decoding="async">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Extra virgin olive oil" data-de="Natives Olivenöl extra">Extravergine</span></span>
@@ -594,7 +839,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <article data-line="Tonda 250 ml" style="--tint:#f3d9cd;--base:2.9%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/olio-al-peperoncino.webp" width="599" height="1536" loading="lazy" decoding="async">
+<img alt="" data-print="30 716 535 1486" src="foto/olio-al-peperoncino.webp" width="599" height="1536" loading="lazy" decoding="async">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Chilli" data-de="Chili">Peperoncino</span></span>
@@ -604,7 +849,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <article data-line="Tonda 250 ml" style="--tint:#dce5c5;--base:2.7%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/olio-al-basilico.webp" width="599" height="1536" loading="lazy" decoding="async">
+<img alt="" data-print="30 710 539 1490" src="foto/olio-al-basilico.webp" width="599" height="1536" loading="lazy" decoding="async">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Basil" data-de="Basilikum">Basilico</span></span>
@@ -614,7 +859,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <article data-line="Tonda 250 ml" style="--tint:#f6e8ba;--base:1.3%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/olio-al-limone.webp" width="599" height="1536" loading="lazy" decoding="async">
+<img alt="" data-print="29 708 541 1514" src="foto/olio-al-limone.webp" width="599" height="1536" loading="lazy" decoding="async">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Lemon" data-de="Zitrone">Limone</span></span>
@@ -624,7 +869,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <article data-line="Tonda 250 ml" style="--tint:#eddcea;--base:2.65%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/olio-all-aglio.webp" width="599" height="1536" loading="lazy" decoding="async">
+<img alt="" data-print="30 705 539 1491" src="foto/olio-all-aglio.webp" width="599" height="1536" loading="lazy" decoding="async">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Garlic" data-de="Knoblauch">Aglio</span></span>
@@ -634,7 +879,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <article data-line="Tonda 250 ml" style="--tint:#e2e7c9;--base:1.2%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/olio-aglio-peperoncino.webp" width="599" height="1536" loading="lazy" decoding="async">
+<img alt="" data-print="29 709 541 1516" src="foto/olio-aglio-peperoncino.webp" width="599" height="1536" loading="lazy" decoding="async">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Garlic and chilli" data-de="Knoblauch und Chili">Aglio e peperoncino</span></span>
@@ -644,7 +889,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <article data-line="Tonda 250 ml" style="--tint:#e7d8c6;--base:2.65%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/olio-al-tartufo-nero.webp" width="599" height="1536" loading="lazy" decoding="async">
+<img alt="" data-print="31 713 537 1491" src="foto/olio-al-tartufo-nero.webp" width="599" height="1536" loading="lazy" decoding="async">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Black truffle" data-de="Schwarzer Trüffel">Tartufo nero</span></span>
@@ -654,7 +899,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <article data-line="Tonda 250 ml" style="--tint:#efe2cc;--base:1.04%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/olio-al-tartufo-bianco.webp" width="599" height="1536" loading="lazy" decoding="async">
+<img alt="" data-print="31 719 537 1519" src="foto/olio-al-tartufo-bianco.webp" width="599" height="1536" loading="lazy" decoding="async">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="White truffle" data-de="Weißer Trüffel">Tartufo bianco</span></span>
@@ -866,10 +1111,19 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <span class="round"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M10 7V13M7 10H13M15 15L21 21"/></svg></span>
 <span class="sr" data-en="Zoom photo" data-de="Foto vergrößern">Ingrandisci la foto</span>
 </button>
+<div id="formats" hidden>
+<figure><img id="pair250" alt=""><figcaption>250 ml</figcaption></figure>
+<figure><img id="pair500" alt=""><figcaption>500 ml</figcaption></figure>
+</div>
 <div class="info">
 <p class="mini strap" id="productLine"></p>
 <h2 id="productName"></h2>
 <ul id="components" class="contents"></ul>
+<button type="button" id="compare" aria-controls="formats" aria-expanded="false" hidden>
+<svg viewBox="0 0 34 44" aria-hidden="true"><use href="#oil" transform="translate(0 8) scale(.8)"/><use href="#oil" x="18"/></svg>
+<span data-en="Compare sizes" data-de="Größen vergleichen">Confronta i formati</span>
+<span data-en="Back to the bottle" data-de="Zurück zur Flasche" hidden>Torna alla bottiglia</span>
+</button>
 <a class="btn" id="ask" href="mailto:romano.larocca@gmail.com"><span data-en="Request information" data-de="Informationen anfragen">Richiedi informazioni</span></a>
 <div class="pager">
 <button id="prev"><span data-en="Previous" data-de="Zurück">Precedente</span></button>
@@ -883,6 +1137,55 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q));
 const nav=$('#nav'),toggle=$('#toggle'), detail=$('#detail'), zoom=$('.enlarge'), photo=$('#large');
 let current,active=all('.gift');
+// Use one Tonda 250 profile with the original print and base of each flavour.
+// Photo comparison: height 82%, body width 77%, closure unchanged.
+function fitSmallBottles(){
+ const bottles=all('#tonda-250 .oil-stage img');
+ const model=new Image();
+ model.decoding='async';
+ model.src='foto/tonda-250.webp';
+ const profile=model.decode().then(()=>{
+   const top=document.createElement('canvas');
+   top.width=600;top.height=766;
+   const ctx=top.getContext('2d');
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,600,766);
+   // The capsule has the same diameter on both sizes. Widen smoothly
+   // along the fluted shoulder, from the collar to the cylindrical body.
+   ctx.drawImage(model,0,98,793,610,16,75,568,437);
+   for(let y=512;y<766;y++){
+     const t=Math.min(1,(y-512)/108);
+     const width=568+98*t*t*(3-2*t);
+     ctx.drawImage(model,0,708+(y-512)*310/254,793,310/254,(600-width)/2,y,width,1);
+   }
+   return top;
+ });
+ async function render(img){
+   const top=await profile;
+   await img.decode();
+   const [left,seam,width,base]=img.dataset.print.split(' ').map(Number);
+   const preview=document.createElement('canvas');
+   preview.width=600;preview.height=1536;
+   const ctx=preview.getContext('2d');
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,600,1536);
+   ctx.drawImage(top,0,0);
+   ctx.drawImage(img,left-10,seam,width+20,base-seam,50-5000/width,766,500+10000/width,720);
+   preview.toBlob(blob=>{
+     if(!blob)return;
+     const src=URL.createObjectURL(blob);
+     img.src=src;
+     if(detail.open && current?.querySelector('img')===img)photo.src=src;
+     if(!pair.hidden && pairSmall===img)$('#pair250').src=src;
+   },'image/png');
+ }
+ // The original, scaled photograph stays visible if decoding fails.
+ for(const img of bottles){
+   const start=()=>render(img).catch(()=>{});
+   if(img.complete)start();
+   else img.addEventListener('load',start,{once:true});
+ }
+ profile.catch(()=>{});
+}
+fitSmallBottles();
 const setMenu=state=>{nav.classList.toggle('show',state);toggle.setAttribute('aria-expanded',String(state))};
 toggle.addEventListener('click',()=>setMenu(!nav.classList.contains('show')));
 document.addEventListener('click',e=>{if(!toggle.contains(e.target))setMenu(false)});
@@ -920,6 +1223,31 @@ function switchZoom(state){
     zoom.scrollTop=(zoom.scrollHeight-zoom.clientHeight)*.66;
  })
 }
+const compare=$('#compare'),pair=$('#formats');
+let pairSmall;
+function showPair(state){
+ pair.hidden=!state;
+ zoom.hidden=state;
+ compare.setAttribute('aria-expanded',String(state));
+ const [show,hide]=compare.querySelectorAll('span');
+ show.hidden=state;hide.hidden=!state;
+ if(!current?.closest('.tonda'))return;
+ const line=state?'Tonda 250 ml + 500 ml':current.dataset.line;
+ const name=$('#productName').textContent;
+ $('#productLine').textContent=line;
+ $('#ask').href='mailto:romano.larocca@gmail.com?subject='+encodeURIComponent('La Rocca | '+line+' · '+name);
+ if(state){
+   const index=active.indexOf(current);
+   pairSmall=all('#tonda-250 .oil-stage img')[index];
+   pairSmall.loading='eager';
+   const large=all('#tonda-500 .oil-stage img')[index];
+   $('#pair250').src=pairSmall.src;
+   $('#pair500').src=large.src;
+   $('#pair250').alt=$('#pair500').alt=name;
+   $('#pair500').style.transform='translateY('+((parseFloat(large.closest("article").style.getPropertyValue("--base"))/.9)-2.65)+'%)';
+ }
+}
+compare.addEventListener('click',()=>showPair(pair.hidden));
 function fill(item){
  current=item;
  switchZoom(false);
@@ -947,6 +1275,8 @@ function fill(item){
  });
  $('#count').textContent=(active.indexOf(item)+1)+' / '+active.length;
  $('#ask').href='mailto:romano.larocca@gmail.com?subject='+encodeURIComponent('La Rocca | '+full);
+ compare.hidden=!oil;
+ if(!pair.hidden)showPair(!!oil);
 }
 function moveBy(step){fill(active[(active.indexOf(current)+step+active.length)%active.length])}
 all('.open-gift,.open-oil').forEach(b=>b.addEventListener('click',()=>{
@@ -959,7 +1289,7 @@ $('#next').onclick=()=>moveBy(1);
 $('#close').onclick=()=>detail.close();
 zoom.onclick=()=>switchZoom(!detail.classList.contains('zoom'));
 detail.addEventListener('click',e=>{if(e.target===detail)detail.close()});
-detail.addEventListener('close',()=>{document.body.classList.remove('locked');switchZoom(false)});
+detail.addEventListener('close',()=>{document.body.classList.remove('locked');switchZoom(false);showPair(false)});
 detail.addEventListener('cancel',e=>{if(detail.classList.contains('zoom')){e.preventDefault();switchZoom(false)}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')setMenu(false);
@@ -994,5 +1324,6 @@ heroArea.addEventListener('pointerleave',()=>flask.style.removeProperty('--spin'
 refresh()
 </script>
 <script defer src="bottiglia.js?v=tartufo-3"></script>
+<script defer src="consegne.js"></script>
 </body>
 </html>
