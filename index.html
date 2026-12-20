@@ -7,7 +7,7 @@
 <link rel="preload" as="image" type="image/webp" href="foto/copertina-toscana.webp" media="(min-width:701px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="foto/copertina-toscana-verticale.webp" media="(max-width:700px)" fetchpriority="high">
 <title>LA ROCCA OLIO | Sapori in tavola</title>
-<meta name="description" content="La Rocca Olio a Barberino Tavarnelle, in Toscana. Oli, sali e spezie. Scopri le confezioni di oli in bottiglia e in latta e le Specialità d’Autore con due macinini.">
+<meta name="description" content="La Rocca Olio a Barberino Tavarnelle, in Toscana. Oli Tonda da 500 ml e 250 ml, sali e spezie. Scopri le confezioni di oli in bottiglia e in latta e le Specialità d’Autore con due macinini.">
 <style>
 :root{--ink:#212c22;--olive:#626d3c;--paper:#faf9f4;--line:#d5d7c9;--bar:86px;--serif:'Iowan Old Style','Palatino Linotype','Times New Roman',serif;--pad:clamp(20px,6.6vw,112px)}
 *{box-sizing:border-box}
@@ -345,6 +345,54 @@ dialog{max-height:94svh;width:min(93vw,480px)}
  .landscape:not(.zoom) .enlarge .round{bottom:6px;right:9px;width:36px;height:36px}
  .landscape:not(.zoom) #close{top:6px;right:9px;width:36px;height:36px}
 }
+/* Tonda */
+.oil-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.oil-links a,.other-size{display:inline-flex;align-items:center;font-size:.95rem;min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#848d60;color:#465739}
+.oil-links a:hover,.other-size:hover{color:#865225}
+#oli{margin-top:clamp(36px,4.2vw,72px);border-top:1px solid var(--line)}
+.tonda{padding-top:clamp(28px,3vw,54px)}
+.tonda+.tonda{border-top:1px solid var(--line);margin-top:clamp(32px,3.8vw,60px)}
+.tonda .strap{margin:0 0 12px;color:#58643d}
+.oil-heading{display:flex;align-items:baseline;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;margin-bottom:clamp(20px,2.1vw,36px)}
+.oil-heading h2{font-size:clamp(2.4rem,4.1vw,4.25rem)}
+.oil-heading em{color:var(--olive)}
+.oil-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:26px clamp(10px,1vw,18px)}
+.oil-grid article{min-width:0}
+.open-oil{display:block;width:100%;text-align:center}
+.oil-stage{display:block;position:relative;overflow:hidden;isolation:isolate;border-radius:5px;height:clamp(210px,19.5vw,314px);background:radial-gradient(ellipse at 48% 48%,#fffef9 0%,#fffef9aa 40%,transparent 90%),var(--tint)}
+.oil-stage:before{content:'';position:absolute;left:16%;right:10%;height:7%;bottom:4%;background:radial-gradient(ellipse,#44342450,transparent 70%)}
+.oil-stage img{position:absolute;height:90%;width:auto;max-width:none;bottom:calc(7% - var(--base));left:50%;mix-blend-mode:multiply;transform:translateX(-50%);transition:transform .35s ease}
+#tonda-250 .oil-stage img{height:72%;bottom:calc(7% - var(--base) * .8)}
+#tonda-250 .oil-stage:before{left:23%;right:17%}
+.oil-stage .plus{width:28px;height:28px;right:6px;top:6px;bottom:auto}
+.oil-stage .plus svg{width:17px;height:17px}
+.open-oil .product-title{font-size:clamp(1.13rem,1.43vw,1.5rem);margin:14px auto 0;letter-spacing:-.02em;overflow-wrap:anywhere}
+.open-oil:focus-visible .plus{color:white;background:var(--ink)}
+@media(hover:hover) and (pointer:fine){
+ .open-oil:hover .oil-stage img{transform:translate(-50%,-2%) scale(1.035)}
+ .open-oil:hover .plus{color:white;background:var(--ink)}
+}
+#detail.oil-detail:not(.zoom) .enlarge{min-width:0}
+#detail.oil-detail:not(.zoom) #large{width:100%;height:min(68svh,610px);object-fit:contain}
+#detail.small-oil:not(.zoom) #large{transform:scale(.8)}
+#detail.oil-detail.zoom{width:min(600px,97vw)}
+#detail.oil-detail.zoom #large{min-width:0}
+@media(max-width:1199px){
+ .oil-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(14px,1.8vw,22px)}
+ .oil-stage{height:clamp(210px,29vw,320px)}
+ .open-oil .product-title{font-size:clamp(1.2rem,2.25vw,1.6rem)}
+ .oil-stage .plus{top:9px;right:9px;width:32px;height:32px}
+}
+@media(max-width:700px){
+ .oil-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+ .oil-heading{gap:0 14px}
+ .oil-heading h2{font-size:clamp(1.85rem,8vw,2.6rem)}
+ .other-size{font-size:.875rem}
+ .oil-stage{height:clamp(197px,54vw,308px)}
+ .open-oil .product-title{font-size:clamp(1.18rem,5vw,1.42rem);margin-top:10px}
+ #detail.oil-detail:not(.zoom) #large{height:clamp(220px,41svh,385px)}
+}
+@media(max-width:370px){.oil-heading h2{font-size:1.75rem}.oil-heading{column-gap:8px}.oil-stage .plus{width:28px;height:28px;right:5px;top:5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,*::before{transition:none!important;animation:none!important}.open-gift:hover .box{transform:none}}
 </style>
 </head>
@@ -425,13 +473,195 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <h2><span data-en="Our collections." data-de="Unsere Kollektionen.">Le nostre collezioni.</span></h2>
 <div>
 <details class="collection-row"><summary><span data-en="Oils and flavoured dressings" data-de="Öle und Würzöle">Oli e condimenti aromatizzati</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
-<p><span data-en="Extra virgin olive oil and dressings with lemon, basil, chilli, garlic, black truffle or porcini mushrooms." data-de="Natives Olivenöl extra und Würzöle mit Zitrone, Basilikum, Chili, Knoblauch, schwarzem Trüffel oder Steinpilz.">Olio extra vergine di oliva e condimenti al limone, al basilico, al peperoncino, all’aglio, al tartufo nero e al fungo porcino.</span></p></details>
+<p><span data-en="Extra virgin olive oil and dressings with lemon, basil, chilli, garlic, garlic and chilli, black or white truffle, or porcini mushrooms." data-de="Natives Olivenöl extra und Würzöle mit Zitrone, Basilikum, Chili, Knoblauch, Knoblauch und Chili, schwarzem oder weißem Trüffel oder Steinpilzen.">Olio extra vergine di oliva e condimenti al limone, al basilico, al peperoncino, all’aglio, all’aglio e peperoncino, al tartufo nero, al tartufo bianco e al fungo porcino.</span></p>
+<div class="oil-links"><a href="#tonda-500">Tonda 500 ml</a><a href="#tonda-250">Tonda 250 ml</a></div>
+</details>
 <details class="collection-row"><summary><span data-en="Salts and spices" data-de="Salze und Gewürze">Sali e spezie</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
 <p><span data-en="Mediterranean salt, lemon, chilli and black truffle salts, black pepper, crushed chilli and garlic granules." data-de="Mediterranes Salz, Zitronen-, Chili- und Trüffelsalz, schwarzer Pfeffer, Chiliflocken und Knoblauchgranulat.">Sale mediterraneo, sali al limone, al peperoncino e al tartufo nero, pepe nero, peperoncino frantumato e aglio in granuli.</span></p></details>
 <details class="collection-row"><summary><span data-en="Italian specialities" data-de="Italienische Spezialitäten">Specialità alimentari</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
 <p><span data-en="Lemon and truffle blends for spaghetti, seasonings for bruschetta and caprese, and a garlic and chilli mix." data-de="Zitronen- und Trüffelmischungen für Spaghetti, Gewürze für Bruschetta und Caprese sowie eine Knoblauch-Chili-Mischung.">Spaghettata al limone e spaghettata tartufata, preparati per bruschetta e caprese, miscela di aglio e peperoncino.</span></p></details>
 <a class="collection-row go" href="#confezioni"><span data-en="Sets" data-de="Sets">Confezioni</span><svg aria-hidden="true"><use href="#giftmark"/></svg></a>
 </div>
+</div>
+<div class="wrap" id="oli">
+<section class="tonda" id="tonda-500" aria-labelledby="titolo-500">
+<p class="strap mini"><span data-en="Oils and dressings" data-de="Öle und Würzöle">Oli e condimenti</span></p>
+<div class="oil-heading">
+<h2 id="titolo-500">Tonda <em>500 ml</em></h2>
+<a class="other-size" href="#tonda-250">Tonda 250 ml</a>
+</div>
+<div class="oil-grid">
+<article data-line="Tonda 500 ml" style="--tint:#e1e2c7;--base:2.9%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/extravergine.webp" width="548" height="1404" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 500 ml · </span><span data-en="Extra virgin olive oil" data-de="Natives Olivenöl extra">Extravergine</span></span>
+</button>
+<ul hidden><li><span data-en="100% Italian extra virgin olive oil" data-de="100 % italienisches natives Olivenöl extra">Olio extra vergine di oliva 100% italiano</span></li></ul>
+</article>
+<article data-line="Tonda 500 ml" style="--tint:#f3d9cd;--base:2.9%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-al-peperoncino.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 500 ml · </span><span data-en="Chilli" data-de="Chili">Peperoncino</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Tonda 500 ml" style="--tint:#dce5c5;--base:2.7%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-al-basilico.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 500 ml · </span><span data-en="Basil" data-de="Basilikum">Basilico</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Tonda 500 ml" style="--tint:#f6e8ba;--base:1.3%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-al-limone.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 500 ml · </span><span data-en="Lemon" data-de="Zitrone">Limone</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Tonda 500 ml" style="--tint:#eddcea;--base:2.65%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-all-aglio.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 500 ml · </span><span data-en="Garlic" data-de="Knoblauch">Aglio</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Tonda 500 ml" style="--tint:#e2e7c9;--base:1.2%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-aglio-peperoncino.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 500 ml · </span><span data-en="Garlic and chilli" data-de="Knoblauch und Chili">Aglio e peperoncino</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Tonda 500 ml" style="--tint:#e7d8c6;--base:2.65%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-al-tartufo-nero.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 500 ml · </span><span data-en="Black truffle" data-de="Schwarzer Trüffel">Tartufo nero</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Tonda 500 ml" style="--tint:#efe2cc;--base:1.04%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-al-tartufo-bianco.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 500 ml · </span><span data-en="White truffle" data-de="Weißer Trüffel">Tartufo bianco</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+</div>
+</section>
+<section class="tonda" id="tonda-250" aria-labelledby="titolo-250">
+<p class="strap mini"><span data-en="Oils and dressings" data-de="Öle und Würzöle">Oli e condimenti</span></p>
+<div class="oil-heading">
+<h2 id="titolo-250">Tonda <em>250 ml</em></h2>
+<a class="other-size" href="#tonda-500">Tonda 500 ml</a>
+</div>
+<div class="oil-grid">
+<article data-line="Tonda 250 ml" style="--tint:#e1e2c7;--base:2.9%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/extravergine.webp" width="548" height="1404" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Extra virgin olive oil" data-de="Natives Olivenöl extra">Extravergine</span></span>
+</button>
+<ul hidden><li><span data-en="100% Italian extra virgin olive oil" data-de="100 % italienisches natives Olivenöl extra">Olio extra vergine di oliva 100% italiano</span></li></ul>
+</article>
+<article data-line="Tonda 250 ml" style="--tint:#f3d9cd;--base:2.9%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-al-peperoncino.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Chilli" data-de="Chili">Peperoncino</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Tonda 250 ml" style="--tint:#dce5c5;--base:2.7%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-al-basilico.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Basil" data-de="Basilikum">Basilico</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Tonda 250 ml" style="--tint:#f6e8ba;--base:1.3%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-al-limone.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Lemon" data-de="Zitrone">Limone</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Tonda 250 ml" style="--tint:#eddcea;--base:2.65%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-all-aglio.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Garlic" data-de="Knoblauch">Aglio</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Tonda 250 ml" style="--tint:#e2e7c9;--base:1.2%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-aglio-peperoncino.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Garlic and chilli" data-de="Knoblauch und Chili">Aglio e peperoncino</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Tonda 250 ml" style="--tint:#e7d8c6;--base:2.65%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-al-tartufo-nero.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Black truffle" data-de="Schwarzer Trüffel">Tartufo nero</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Tonda 250 ml" style="--tint:#efe2cc;--base:1.04%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/olio-al-tartufo-bianco.webp" width="599" height="1536" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="White truffle" data-de="Weißer Trüffel">Tartufo bianco</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+</div>
+</section>
 </div>
 </section>
 <section id="confezioni" aria-labelledby="giftTitle">
@@ -639,7 +869,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <p class="mini strap" id="productLine"></p>
 <h2 id="productName"></h2>
 <ul id="components" class="contents"></ul>
-<a class="btn" id="ask" href="mailto:romano.larocca@gmail.com"><span data-en="Enquire about this set" data-de="Set anfragen">Richiedi informazioni</span></a>
+<a class="btn" id="ask" href="mailto:romano.larocca@gmail.com"><span data-en="Request information" data-de="Informationen anfragen">Richiedi informazioni</span></a>
 <div class="pager">
 <button id="prev"><span data-en="Previous" data-de="Zurück">Precedente</span></button>
 <span id="count" aria-live="polite"></span>
@@ -692,6 +922,9 @@ function switchZoom(state){
 function fill(item){
  current=item;
  switchZoom(false);
+ const oil=item.closest('.tonda');
+ detail.classList.toggle('oil-detail',!!oil);
+ detail.classList.toggle('small-oil',oil?.id==='tonda-250');
  const frame=item.querySelector('.pack-frame');
  const line=item.dataset.line || item.querySelector('.pack-description').textContent;
  const name=(item.querySelector('.product-title [data-en]')||item.querySelector('.product-title')).textContent;
@@ -715,8 +948,10 @@ function fill(item){
  $('#ask').href='mailto:romano.larocca@gmail.com?subject='+encodeURIComponent('La Rocca | '+full);
 }
 function moveBy(step){fill(active[(active.indexOf(current)+step+active.length)%active.length])}
-all('.open-gift').forEach(b=>b.addEventListener('click',()=>{
- fill(b.closest('.gift'));detail.showModal();document.body.classList.add('locked')
+all('.open-gift,.open-oil').forEach(b=>b.addEventListener('click',()=>{
+ const line=b.closest('.tonda');
+ active=line?Array.from(line.querySelectorAll('.oil-grid article')):all('.family:not([hidden]) .gift');
+ fill(b.closest('article'));detail.showModal();document.body.classList.add('locked')
 }));
 $('#prev').onclick=()=>moveBy(-1);
 $('#next').onclick=()=>moveBy(1);
