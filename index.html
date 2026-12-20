@@ -75,9 +75,13 @@ button.float:disabled{opacity:1;cursor:default}
 button.float:focus-visible{border-radius:24px}
 .flask:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 12%,#ffffff12 26%,transparent 47%);mix-blend-mode:screen;pointer-events:none}
 #azienda{padding:clamp(66px,7vw,125px) 0}
-#azienda .wrap{display:grid;grid-template-columns:1fr .94fr;gap:10%;align-items:center}
-#azienda h2{max-width:570px;text-wrap:balance}
-.about{font-size:clamp(1.13rem,1.5vw,1.36rem);line-height:1.65;color:#414c3a;max-width:595px;text-wrap:pretty}
+#azienda h2{font-size:clamp(2.35rem,4.27vw,4.25rem);text-wrap:balance;margin-bottom:clamp(28px,3vw,48px)}
+#azienda h2>span{white-space:nowrap}
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.12em 5.5%;color:#374232;font-size:clamp(1.055rem,1.34vw,1.22rem);line-height:1.63;text-wrap:pretty;overflow-wrap:break-word}
+.about p+p,.signature{margin-top:1.12em}
+.signature{border-top:1px solid var(--line);padding-top:1.12em}
+.signature .mini{color:var(--olive);font-weight:650}
+.signature p+p{margin-top:.32em;font:italic 1.36em/1.26 var(--serif);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
 #prodotti{padding:0 0 clamp(58px,7vw,116px)}
 .collections{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.65fr;gap:7%;padding-top:48px}
 .collections h2{font-size:clamp(2.1rem,3.8vw,4rem);text-wrap:balance}
@@ -189,7 +193,12 @@ dialog.zoom{width:min(1086px,97vw)}
 .gift .contents{font-size:.92rem}
 .product-title{font-size:1.53rem}
 .box{width:59%}
-#azienda .wrap{gap:6%}
+#azienda h2{font-size:clamp(2.35rem,4.55vw,3rem)}
+}
+@media(max-width:960px){
+.about{grid-template-columns:100%;font-size:1.09rem}
+#azienda .wrap{max-width:710px}
+#azienda h2>span{display:block}
 }
 @media(max-width:840px){
 :root{--bar:75px}
@@ -240,7 +249,7 @@ h1 em{display:inline}
 .float{height:85%;top:2%;transform:none}
 .scene:after{bottom:14%;width:54%;height:4%}
 #azienda{padding:55px 0 45px}
-#azienda .wrap,.collections,.contact .wrap{grid-template-columns:100%;gap:24px}
+.collections,.contact .wrap{grid-template-columns:100%;gap:24px}
 .about{font-size:1.05rem}
 .collections{padding-top:36px}
 .collections h2{font-size:2.35rem}
@@ -380,11 +389,26 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 </div>
 </div>
 </section>
-<section id="azienda">
+<section id="azienda" aria-labelledby="azienda-title">
 <div class="wrap">
-<div><p class="strap mini"><span data-en="About La Rocca" data-de="Über La Rocca">L’azienda</span></p>
-<h2><span data-en="From the heart" data-de="Aus dem Herzen">Dal cuore</span> <em><span data-en="of Tuscany." data-de="der Toskana.">della Toscana.</span></em></h2></div>
-<p class="about"><span data-en="In Barberino Tavarnelle, we pair our oils with salts, spices and blends for pasta and bruschetta. Choose a set of three to six oils, or pair a bottle of oil with two grinders." data-de="In Barberino Tavarnelle kombinieren wir unsere Öle mit Salzen, Gewürzen und Mischungen für Pasta und Bruschetta. Entdecken Sie unsere Sets mit drei bis sechs Ölen oder einer Flasche Öl und zwei Gewürzmühlen.">A Barberino Tavarnelle abbiniamo ai nostri oli sali, spezie e preparati per pasta e bruschette. Le nostre confezioni riuniscono da tre a sei oli oppure una bottiglia di olio e due macinini.</span></p>
+<p class="strap mini"><span data-en="About La Rocca" data-de="Über La Rocca">L’azienda</span></p>
+<h2 id="azienda-title"><span>La Rocca Olio –</span> <em><span data-en="Passion, tradition and quality" data-de="Leidenschaft, Tradition und Qualität">Passione, tradizione e qualità</span></em></h2>
+<div class="about">
+<div>
+<p><span data-en="For over 20 years, La Rocca Olio has been making and selling olive oil products, spices and condiments throughout Italy. Our aim is to bring harmony, flavour and authenticity to our customers’ tables." data-de="Seit über 20 Jahren ist La Rocca Olio in ganz Italien vertreten. Wir haben uns auf die Herstellung und den Vertrieb von Produkten auf Olivenölbasis, Gewürzen und Würzmitteln spezialisiert. Unser Ziel ist es, Harmonie, Geschmack und Authentizität auf den Tisch unserer Kunden zu bringen.">Da oltre 20 anni, La Rocca Olio è presente sul mercato nazionale, specializzandosi nella produzione e commercializzazione di prodotti a base di olio di oliva, spezie e condimenti alimentari, con l’obiettivo di portare armonia, gusto e autenticità sulle tavole dei nostri clienti.</span></p>
+<p><span data-en="We are an artisan business built on a love of good food, respect for tradition and a constant pursuit of quality. We carefully select our ingredients and craft each product with close attention to detail to preserve its flavours, aromas and distinctive character." data-de="Als Handwerksbetrieb prägen uns die Liebe zu gutem Essen, unsere Tradition und das ständige Streben nach Qualität. Wir wählen unsere Zutaten sorgfältig aus und verarbeiten sie mit handwerklichem Geschick und viel Liebe zum Detail. So bewahren wir den Geschmack, die Aromen und den besonderen Charakter jedes Produkts.">Siamo un’azienda artigianale che fonda la propria identità sulla passione per il buon cibo, sulla tradizione e sulla continua ricerca della qualità. Ogni nostro prodotto nasce da un’attenta selezione delle materie prime e da una lavorazione artigianale, curata in ogni dettaglio per preservarne i sapori, i profumi e le caratteristiche.</span></p>
+<p><span data-en="We believe in doing things well, honouring traditions and finding new ways to create specialities that can make even the simplest dish memorable." data-de="Wir glauben an den Wert sorgfältiger Arbeit. Wir pflegen unsere Traditionen und entwickeln neue Spezialitäten, die selbst dem einfachsten Gericht eine besondere Note verleihen.">Crediamo nel valore delle cose fatte bene, nel rispetto delle tradizioni e nella capacità di innovare, creando specialità alimentari in grado di rendere unico anche il più semplice dei piatti.</span></p>
+</div>
+<div>
+<p><span data-en="Our commitment to quality extends from production to delivery. We deliver directly to shops and retailers in our own fleet of vans. This lets us provide a reliable, punctual service, handle our products with care in transit and stay in close contact with every customer." data-de="Unser Qualitätsanspruch reicht von der Herstellung bis zur Lieferung. Mit unseren eigenen Lieferwagen beliefern wir Geschäfte und Fachhändler direkt. So sorgen wir für pünktliche, zuverlässige Lieferungen, gehen beim Transport sorgsam mit unseren Produkten um und bleiben mit jedem Kunden persönlich in Kontakt.">La nostra attenzione alla qualità non si ferma alla produzione, ma prosegue fino alla consegna. Serviamo direttamente i nostri negozi e rivenditori attraverso una flotta di furgoni aziendali, garantendo puntualità, affidabilità, cura nel trasporto e un rapporto diretto e costante con ogni cliente.</span></p>
+<p><span data-en="Professionalism, dedication and attention to the needs of our business partners have guided our growth for over two decades." data-de="Professionalität, Engagement und ein offenes Ohr für die Bedürfnisse unserer Geschäftspartner begleiten unser Wachstum seit über zwei Jahrzehnten.">Professionalità, dedizione e attenzione alle esigenze dei nostri partner commerciali sono i valori che da oltre vent’anni accompagnano la nostra crescita.</span></p>
+<p><span data-en="Our mission is to keep offering quality products that express our passion for good cooking and make every meal a chance to savour great flavours." data-de="Unsere Aufgabe ist es, auch in Zukunft hochwertige Produkte anzubieten, die unsere Leidenschaft für gutes Kochen zum Ausdruck bringen und jede Mahlzeit zu einem Genuss machen.">La nostra missione è continuare a offrire prodotti di qualità, capaci di raccontare la passione per la buona cucina e di trasformare ogni momento a tavola in un’esperienza di gusto.</span></p>
+<div class="signature">
+<p class="mini">LA ROCCA OLIO</p>
+<p><em><span data-en="For over 20 years, we’ve brought harmony and flavour to the table." data-de="Seit über 20 Jahren bringen wir Harmonie und Geschmack auf den Tisch.">Da oltre 20 anni, portiamo armonia e gusto in tavola.</span></em></p>
+</div>
+</div>
+</div>
 </div>
 </section>
 <section id="prodotti">
