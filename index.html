@@ -35,8 +35,10 @@ h2 em{color:var(--olive)}
 .btn:hover{background:#465333}
 .top{position:sticky;top:0;z-index:20;background:rgba(250,249,244,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 0 #2834201a}
 .top .wrap{display:flex;height:var(--bar);align-items:center;justify-content:space-between;gap:20px}
-.brand img{width:107px;min-width:85px}
-.nav{display:flex;align-items:center;gap:clamp(24px,3vw,54px);margin-left:7%}
+.brand{display:grid;grid-template-columns:107fr 117fr 98fr;align-items:center;gap:clamp(12px,1.65vw,26px);width:clamp(300px,32vw,366px);min-width:0}
+.brand img{width:100%;min-width:0}
+.actions,.nav{flex:none;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:clamp(24px,3vw,54px)}
 .nav a{font-size:1rem;position:relative;padding:13px 0}
 .nav a:after{content:'';height:1px;position:absolute;bottom:7px;left:0;right:0;background:var(--olive);transform:scaleX(0);transition:transform .35s}
 .nav a:is(:hover,[aria-current]):after{transform:scaleX(1)}
@@ -180,7 +182,6 @@ dialog.zoom{width:min(1086px,97vw)}
 .zoom .enlarge .round{display:none}
 @media(max-width:1050px){
 :root{--pad:4.7vw}
-.nav{margin-left:0}
 .hero .wrap{min-height:clamp(525px,62vw,650px)}
 .heroCopy{padding:48px 0 94px 3%}
 .float{height:min(82%,52vw);top:47%;margin-top:0;transform:translateY(-50%)}
@@ -201,13 +202,13 @@ dialog.zoom{width:min(1086px,97vw)}
 .about{grid-template-columns:100%;font-size:1.09rem}
 #azienda .wrap{max-width:710px}
 #azienda h2>span{display:block}
+.top .wrap{gap:16px}
+.actions,.nav{gap:18px}
+.nav a{font-size:.94rem}
+.actions .btn{padding-inline:16px}
 }
 @media(max-width:840px){
 :root{--bar:75px}
-.brand img{width:95px}
-.actions,.nav{gap:18px}
-.nav a{font-size:.94rem}
-.actions .btn{padding-inline:19px}
 .grid{gap:30px 14px}
 .heroCopy p{max-width:34vw}
 .heroCopy{padding:55px 0 90px}
@@ -227,8 +228,9 @@ dialog.zoom{width:min(1086px,97vw)}
 @media(max-width:700px){
 :root{--pad:5vw;--bar:70px}
 .top .wrap{gap:8px}
-.brand img{width:88px}
-.actions{gap:17px}
+.brand{gap:clamp(9px,2.5vw,16px);width:304px}
+.actions{gap:8px}
+.language{gap:5px}
 .actions .btn{display:none}
 #toggle{display:grid;place-items:center;width:44px;height:44px}
 #toggle svg{width:27px;height:27px}
@@ -300,6 +302,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 .language svg{width:19px}
 }
 @media(max-width:382px){
+.language svg:first-child{display:none}
 .filters button{padding:10px 9px}
 
 .giftIntro h2{font-size:2.33rem}
@@ -358,7 +361,11 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 </svg>
 <header class="top">
 <div class="wrap">
-<a href="#inizio" class="brand"><img src="logo.png" alt="La Rocca · Sapori in tavola" width="1400" height="864"></a>
+<a href="#inizio" class="brand" aria-label="La Rocca · Sapori in tavola">
+<img src="logo.png" alt="La Rocca" width="1400" height="864">
+<img src="foto/la-rocca-bianco-nero.webp" alt="LA ROCCA" width="540" height="144">
+<img src="foto/sapori-in-tavola.webp" alt="Sapori in tavola" width="540" height="276">
+</a>
 <nav class="nav" id="nav" aria-label="Menu">
 <a href="#azienda"><span data-en="About us" data-de="Über uns">L’azienda</span></a>
 <a href="#prodotti"><span data-en="Products" data-de="Produkte">Prodotti</span></a>
