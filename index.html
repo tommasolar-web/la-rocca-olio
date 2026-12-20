@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f9f8f2">
+<meta name="theme-color" content="#faf9f4">
+<link rel="preload" as="image" type="image/webp" href="foto/copertina-toscana.webp" media="(min-width:701px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="foto/copertina-toscana-verticale.webp" media="(max-width:700px)" fetchpriority="high">
 <title>LA ROCCA OLIO | Sapori in tavola</title>
 <meta name="description" content="La Rocca Olio a Barberino Tavarnelle, in Toscana. Oli, sali e spezie. Scopri le confezioni di oli in bottiglia e in latta e le Specialità d’Autore con due macinini.">
 <style>
@@ -46,28 +48,28 @@ h2 em{color:var(--olive)}
 .language:focus-within{outline:2px solid #797b52;outline-offset:4px}
 .actions .btn{min-height:42px;padding:10px 24px}
 #toggle{display:none}
-.hero{background:radial-gradient(ellipse 42% 86% at 73% 44%,#8d9058 0%,#59653e 34%,#303f2a 64%,#19251900 100%),linear-gradient(120deg,#0e1812,#253420 68%,#131f16);color:#faf8ed;isolation:isolate;position:relative;overflow:hidden}
-.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(127deg,#e1e9ab0d,transparent 19%,transparent 47%,#fcfbd409 58%,transparent 70%),linear-gradient(0deg,#080e0a52,transparent 27%)}
-.hero .wrap{min-height:clamp(590px,calc(92svh - var(--bar)),900px);display:grid;grid-template-columns:52% 48%;align-items:center;position:relative}
-.heroCopy{padding:60px 0 70px;z-index:2}
-.hero .strap{color:#d7dab0;letter-spacing:.21em;margin-bottom:28px}
+/* The landscape and portrait paintings leave space for the original bottle. */
+.hero{--art:url("foto/copertina-toscana.webp");--art-height:50vw;background:#ffe5b6 var(--art) 50% 46%/100% 300% no-repeat;color:#182b17;isolation:isolate;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:'';position:absolute;inset-inline:0;pointer-events:none;z-index:-1;background:var(--art) center/100% 100% no-repeat;height:var(--art-height);max-height:108%;-webkit-mask-image:linear-gradient(var(--fade),black 39%,transparent 51%);mask-image:linear-gradient(var(--fade),black 39%,transparent 51%)}
+.hero:before{top:0;--fade:to bottom}
+.hero:after{bottom:0;--fade:to top}
+.hero .wrap{min-height:clamp(580px,55vw,1030px);display:grid;grid-template-columns:58% 42%;align-items:center;position:relative}
+.heroCopy{padding:56px 0 clamp(80px,8.5vw,160px) 2.8%;z-index:2}
+.hero .strap{color:#48531c;letter-spacing:.21em;margin-bottom:clamp(18px,1.7vw,32px)}
 h1{font-size:clamp(5rem,9.3vw,10rem);line-height:.91;letter-spacing:-.056em}
-h1 em{color:#ebdfa9;display:block;padding-right:.09em}
-.heroCopy p{max-width:425px;font-size:clamp(1rem,1.35vw,1.24rem);line-height:1.6;color:#e1e4d7;margin:30px 0 35px;text-wrap:pretty}
-.hero .btn,.contact .btn{background:var(--paper);color:var(--ink)}
-.hero .btn:hover,.contact .btn:hover{background:#e8e4ba}
-.sprig{position:absolute;pointer-events:none;z-index:-1;width:clamp(520px,53vw,980px);right:-14%;bottom:-10%;opacity:.27;color:#eeebcb;transform:rotate(3deg);stroke-width:1.15}
-.sprig.left{width:30%;right:auto;left:-18%;top:-19%;transform:rotate(173deg);opacity:.11}
-.scene{height:100%;position:relative;display:grid;place-items:center;perspective:1050px}
-.highlight{position:absolute;width:91%;border-radius:50%;aspect-ratio:1;border:1px solid #f3edc644;transform:translateY(-3%)}
-.highlight:before{content:'';position:absolute;inset:4%;border:1px solid #edeabf1a;border-radius:50%}
-.scene:after{content:'';position:absolute;bottom:7.7%;width:61%;height:4%;background:radial-gradient(ellipse,#0d130dec,transparent 69%);filter:blur(7px);transform:rotate(-4deg);opacity:.85}
-.float{height:min(78%,56vw);aspect-ratio:548/1404;position:absolute;top:8%;z-index:1;filter:drop-shadow(16px 27px 19px #02090455);animation:hovering 6s ease-in-out infinite}
+h1 em{color:#535d18;display:block;padding-right:.09em}
+.heroCopy p{max-width:clamp(260px,30vw,440px);font-size:clamp(1rem,1.32vw,1.24rem);line-height:1.55;color:#343621;margin:clamp(20px,1.95vw,32px) 0 clamp(22px,2.1vw,36px);text-wrap:pretty}
+.hero .btn{background:#20361d;color:#fffbed;box-shadow:0 6px 18px #301d0916}
+.hero .btn:hover{background:#405223}
+.contact .btn{background:var(--paper);color:var(--ink)}
+.contact .btn:hover{background:#e8e4ba}
+.scene{height:100%;position:relative;display:grid;place-items:center;perspective:1050px;transform:translateX(-11%)}
+.scene:after{content:'';position:absolute;bottom:11%;width:73%;height:4%;background:radial-gradient(ellipse,#4a2d0ca8,transparent 67%);filter:blur(6px);transform:rotate(-2deg);opacity:.69}
+.float{height:min(83%,49vw);aspect-ratio:548/1404;position:absolute;top:6%;z-index:1;filter:drop-shadow(11px 20px 14px #502d1247) drop-shadow(2px 3px 4px #391c0b21);animation:hovering 6s ease-in-out infinite}
 @keyframes hovering{0%,100%{translate:0 0}50%{translate:0 -1.6%}}
-.flask{width:100%;height:100%;transform:translateY(var(--shift,0px)) rotateZ(calc(9deg + var(--turn,0deg))) rotateY(var(--spin,0deg)) scale(var(--scale,1));clip-path:url(#bottle);position:relative;transition:transform .25s ease-out}
+.flask{width:100%;height:100%;transform:translateY(var(--shift,0px)) rotateZ(calc(7deg + var(--turn,0deg))) rotateY(var(--spin,0deg)) scale(var(--scale,1));clip-path:url(#bottle);position:relative;transition:transform .25s ease-out}
 .flask img{width:100%;height:100%}
 .flask:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 12%,#ffffff12 26%,transparent 47%);mix-blend-mode:screen;pointer-events:none}
-.bottle-caption{position:absolute;color:#e4e6d1;bottom:4%;letter-spacing:.13em;font-weight:500;font-size:.75rem;text-align:center;text-transform:uppercase}
 #azienda{padding:clamp(66px,7vw,125px) 0}
 #azienda .wrap{display:grid;grid-template-columns:1fr .94fr;gap:10%;align-items:center}
 #azienda h2{max-width:570px;text-wrap:balance}
@@ -169,8 +171,12 @@ dialog.zoom{width:min(1086px,97vw)}
 @media(max-width:1050px){
 :root{--pad:4.7vw}
 .nav{margin-left:0}
-.hero .wrap{min-height:clamp(555px,73vw,700px)}
-.float{height:min(78%,64vw)}
+.hero .wrap{min-height:clamp(525px,62vw,650px)}
+.heroCopy{padding:48px 0 94px 3%}
+.float{height:min(82%,52vw);top:47%;margin-top:0;transform:translateY(-50%)}
+.scene:after{bottom:12%;width:78%}
+.heroCopy p{max-width:32vw}
+.heroCopy .btn{font-size:.92rem;padding-inline:21px}
 .giftIntro{gap:20px;padding-bottom:24px}
 .filters button{padding:10px 14px}
 .family-head{padding:26px 0 20px}
@@ -188,8 +194,10 @@ dialog.zoom{width:min(1086px,97vw)}
 .nav a{font-size:.94rem}
 .actions .btn{padding-inline:19px}
 .grid{gap:30px 14px}
-.heroCopy p{max-width:325px}
-.highlight{width:100%}
+.heroCopy p{max-width:34vw}
+.heroCopy{padding:55px 0 90px}
+.float{height:54vw}
+.scene:after{bottom:calc(53% - 27vw)}
 .hero h1{font-size:clamp(4.5rem,10vw,6rem)}
 .collections{grid-template-columns:.8fr 1.65fr}
 .giftIntro h2{font-size:2.9rem}
@@ -214,21 +222,19 @@ dialog.zoom{width:min(1086px,97vw)}
 .nav.show{display:grid;gap:0}
 .nav a{font-size:1.35rem;font-family:var(--serif);border-top:1px solid var(--line);padding:13px 0}
 .nav a:after{display:none}
-.hero{background:radial-gradient(ellipse 75% 46% at 50% 62%,#8c9258 1%,#3b4c2b 59%,#17241600),linear-gradient(125deg,#101d15,#253420 70%,#152017)}
+.hero{--art:url("foto/copertina-toscana-verticale.webp");--art-height:177.68vw}
 .hero .wrap{grid-template-columns:100%;min-height:0}
-.heroCopy{padding:38px 0 0;text-align:center}
-.hero .strap{justify-content:center;margin:0 0 16px;font-size:.76rem}
-.hero .strap:after{content:'';width:36px;border-top:1px solid currentColor}
-.hero h1{font-size:clamp(3.75rem,13.7vw,5.25rem)}
+.heroCopy{padding:clamp(63px,13.4vw,92px) 0 0;text-align:center}
+.hero .strap{justify-content:center;margin:0 0 16px;font-size:.75rem;letter-spacing:.17em}
+.hero .strap:after{content:'';width:32px;border-top:1px solid currentColor}
+.hero .strap:before{width:32px}
+.hero h1{font-size:clamp(3.75rem,13.4vw,5.25rem)}
 h1 em{display:inline}
-.heroCopy p{font-size:1rem;margin:20px auto 22px;max-width:350px;line-height:1.45}
-.heroCopy .btn{font-size:.9rem;min-height:44px;padding:11px 21px}
-.scene{height:clamp(340px,51svh,505px)}
-.highlight{height:73%;width:auto;max-width:100%}
-.float{height:82%;top:5%}
-.scene:after{bottom:9%}
-.sprig{width:103%;right:-35%;bottom:3%}
-.bottle-caption{font-size:.75rem}
+.heroCopy p{font-size:1rem;margin:17px auto 20px;max-width:min(90%,350px);line-height:1.45;text-wrap:balance}
+.heroCopy .btn{font-size:.92rem;min-height:46px;padding:12px 23px}
+.scene{height:clamp(335px,98vw,545px);transform:none}
+.float{height:85%;top:2%;transform:none}
+.scene:after{bottom:14%;width:54%;height:4%}
 #azienda{padding:55px 0 45px}
 #azienda .wrap,.collections,.contact .wrap{grid-template-columns:100%;gap:24px}
 .about{font-size:1.05rem}
@@ -329,32 +335,6 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <clipPath id="bottle" clipPathUnits="objectBoundingBox"><path transform="scale(.00182481752 .0007122507)" d="M167 79Q168 69 265 69Q363 69 369 76Q375 81 373 155L371 160L374 169L372 177L374 183L374 356L371 360Q373 389 381 402Q384 408 411 413Q511 433 516 531L516 630Q516 639 506 646L506 651Q516 653 516 661L516 1255Q517 1286 490 1297Q480 1334 447 1346Q425 1357 273 1358Q118 1357 92 1346Q64 1335 53 1297Q29 1291 29 1255L29 661Q29 656 37 652L38 645Q28 642 28 631L28 530Q36 437 137 413Q158 410 162 395L168 360L164 355L164 182L166 177L165 166L167 159L164 152L165 94Z"/></clipPath>
-<g id="olive-leaf">
-<path d="M0 0C27 -31 79 -22 127 -37C85 3 35 14 0 0ZM0 0Q82 -14 124 -36"/>
-<path d="M18 -4L34 -17M29 -6L46 -20M41 -8L57 -21M54 -11L68 -23M66 -15L80 -24M80 -19L91 -26M90 -22L103 -29M20 -3L40 3M35 -7L54 0M49 -10L70 -5M62 -13L81 -10M79 -19L94 -18M92 -23L104 -24" stroke-width=".75"/>
-</g>
-<g id="olive-fruit"><path d="M0 0C-22 8 -27 65 0 71C21 78 35 17 10 2Q5 -1 0 0ZM-4 8Q-21 33 -7 61M-1 67Q-15 47 -11 31M3 64Q17 52 17 21M1 61Q14 44 14 20M0 56Q9 37 10 26M3 2L5 -12"/></g>
-<g id="branch">
-<path d="M-12 458Q101 361 195 277C318 168 370 87 516 48M-8 462Q126 344 200 278Q396 74 516 48M186 287Q223 226 204 131M242 234Q340 208 397 220M326 157Q343 110 340 86M103 358Q158 342 245 356M400 102Q431 103 484 141M99 361Q135 292 112 214"/>
-<use href="#olive-leaf" transform="translate(118 259) rotate(-112) scale(1.38)"/><use href="#olive-leaf" transform="translate(120 274) rotate(-54) scale(1.15)"/>
-<use href="#olive-leaf" transform="translate(121 309) rotate(-140) scale(1.22)"/>
-<use href="#olive-leaf" transform="translate(210 173) rotate(-114) scale(1.56)"/>
-<use href="#olive-leaf" transform="translate(210 176) rotate(-58) scale(1.32)"/>
-<use href="#olive-leaf" transform="translate(210 203) rotate(-33) scale(.93)"/>
-<use href="#olive-leaf" transform="translate(339 109) rotate(-93) scale(1.02)"/>
-<use href="#olive-leaf" transform="translate(340 96) rotate(-42) scale(.83)"/>
-<use href="#olive-leaf" transform="translate(393 106) rotate(23) scale(.99)"/>
-<use href="#olive-leaf" transform="translate(434 81) rotate(-2) scale(1.25)"/>
-<use href="#olive-leaf" transform="translate(355 216) rotate(6) scale(1.3)"/>
-<use href="#olive-leaf" transform="translate(333 216) rotate(46) scale(1.37)"/>
-<use href="#olive-leaf" transform="translate(296 224) rotate(80) scale(.83)"/>
-<use href="#olive-leaf" transform="translate(179 349) rotate(-4) scale(1.25)"/>
-<use href="#olive-leaf" transform="translate(175 348) rotate(55) scale(1.55)"/>
-<use href="#olive-leaf" transform="translate(115 355) rotate(95) scale(1.1)"/>
-<use href="#olive-fruit" transform="translate(246 253) rotate(-18)"/>
-<use href="#olive-fruit" transform="translate(226 275) rotate(26) scale(.82)"/>
-<use href="#olive-fruit" transform="translate(358 143) rotate(-36) scale(.72)"/>
-</g>
 <symbol id="giftmark" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4"/></symbol>
 <symbol id="plusmark" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
 <g id="oil"><path d="M4 7h6v9q0 3 3 5v17q0 2 -2 2H3q-2 0 -2 -2V21q3 -2 3 -5ZM4 11h6M1 25h12M1 34h12"/></g>
@@ -384,8 +364,6 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 </header>
 <main>
 <section class="hero">
-<svg viewBox="0 0 580 465" class="sprig" aria-hidden="true"><use href="#branch" transform="translate(580 0) scale(-1 1)"/></svg>
-<svg viewBox="0 0 580 465" class="sprig left" aria-hidden="true"><use href="#branch" transform="translate(580 0) scale(-1 1)"/></svg>
 <div class="wrap">
 <div class="heroCopy">
 <div class="mini strap"><span data-en="Tuscany · Italy" data-de="Toskana · Italien">Toscana · Italia</span></div>
@@ -394,9 +372,8 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <a class="btn" href="#confezioni"><svg aria-hidden="true"><use href="#giftmark"/></svg><span data-en="Explore our sets" data-de="Sets entdecken">Scopri le confezioni</span></a>
 </div>
 <div class="scene">
-<div class="highlight"></div>
 <div class="float"><div class="flask"><img src="foto/extravergine.webp" width="548" height="1404" alt="La Rocca · Olio extra vergine di oliva 100% italiano" fetchpriority="high"></div></div>
-<div class="bottle-caption"><span data-en="Extra virgin olive oil" data-de="Natives Olivenöl extra">Olio extra vergine di oliva</span></div>
+<div class="sr"><span data-en="Extra virgin olive oil" data-de="Natives Olivenöl extra">Olio extra vergine di oliva</span></div>
 </div>
 </div>
 </section>
@@ -727,9 +704,9 @@ function refresh(){
  if(id!==lastId){lastId=id;links.forEach(l=>{if(l.hash==='#'+id)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')})}
  const pos=hero.getBoundingClientRect();
  const delta=reduced.matches?0:Math.min(Math.max(0,(top-pos.top)/pos.height),1);
- flask.style.setProperty('--shift',(delta*42)+'px');
- flask.style.setProperty('--turn',(-delta*15)+'deg');
- flask.style.setProperty('--scale',1+delta*.075);
+ flask.style.setProperty('--shift',(delta*21)+'px');
+ flask.style.setProperty('--turn',(-delta*11)+'deg');
+ flask.style.setProperty('--scale',1+delta*.052);
 }
 function onScroll(){if(!wait){wait=true;requestAnimationFrame(refresh)}}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);addEventListener('load',onScroll);
