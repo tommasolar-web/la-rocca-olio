@@ -1,334 +1,637 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f8f2">
 <title>LA ROCCA OLIO | Sapori in tavola</title>
-
+<meta name="description" content="La Rocca Olio a Barberino Tavarnelle, in Toscana. Oli, sali e spezie. Scopri le confezioni regalo Confe 3 e Specialità d’Autore.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-font-family:Arial,sans-serif;
-background:#111310;
-color:#f5f1e8;
+:root{--ink:#212c22;--olive:#626d3c;--paper:#faf9f4;--line:#d5d7c9;--bar:86px;--serif:'Iowan Old Style','Palatino Linotype','Times New Roman',serif;--pad:clamp(20px,6.6vw,112px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+#confezioni{overflow-anchor:none}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a,button,select{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,select{font:inherit;border:0;background:none;cursor:pointer;padding:0}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #9a6b1a;outline-offset:4px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3,.serif,.product-title{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.043em}
+h2{font-size:clamp(2.8rem,5.25vw,5.8rem)}
+h2 em{color:var(--olive)}
+.wrap{width:min(calc(100% - var(--pad) * 2),1350px);margin:auto}
+.sr,.skip:not(:focus){position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;top:10px;left:8px;z-index:110;background:white;padding:10px}
+.mini{font-size:.77rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.5}
+.strap{display:flex;align-items:center;gap:14px;color:var(--olive);margin-bottom:18px}
+.strap:before{content:'';width:36px;border-top:1px solid currentColor}
+.btn{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:11px;padding:13px 26px;background:var(--ink);color:var(--paper);border-radius:40px;font-size:.95rem;font-weight:500;line-height:1.35;transition:background .28s,color .28s}
+.btn svg{width:20px;height:20px}
+.btn:hover{background:#465333}
+.top{position:sticky;top:0;z-index:20;background:rgba(250,249,244,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 0 #2834201a}
+.top .wrap{display:flex;height:var(--bar);align-items:center;justify-content:space-between;gap:20px}
+.brand img{width:107px;min-width:85px}
+.nav{display:flex;align-items:center;gap:clamp(24px,3vw,54px);margin-left:7%}
+.nav a{font-size:1rem;position:relative;padding:13px 0}
+.nav a:after{content:'';height:1px;position:absolute;bottom:7px;left:0;right:0;background:var(--olive);transform:scaleX(0);transition:transform .35s}
+.nav a:is(:hover,[aria-current]):after{transform:scaleX(1)}
+.actions,.language{display:flex;gap:24px;align-items:center}
+.language{gap:7px;position:relative;font-size:.9rem;font-weight:500}
+.language svg{width:18px}
+.language svg:last-child{width:10px;stroke-width:2}
+.language select{position:absolute;inset:-10px -6px;width:calc(100% + 12px);height:44px;opacity:0}
+.language:focus-within{outline:2px solid #797b52;outline-offset:4px}
+.actions .btn{min-height:42px;padding:10px 24px}
+#toggle{display:none}
+.hero{background:radial-gradient(ellipse 42% 86% at 73% 44%,#8d9058 0%,#59653e 34%,#303f2a 64%,#19251900 100%),linear-gradient(120deg,#0e1812,#253420 68%,#131f16);color:#faf8ed;isolation:isolate;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(127deg,#e1e9ab0d,transparent 19%,transparent 47%,#fcfbd409 58%,transparent 70%),linear-gradient(0deg,#080e0a52,transparent 27%)}
+.hero .wrap{min-height:clamp(590px,calc(92svh - var(--bar)),900px);display:grid;grid-template-columns:52% 48%;align-items:center;position:relative}
+.heroCopy{padding:60px 0 70px;z-index:2}
+.hero .strap{color:#d7dab0;letter-spacing:.21em;margin-bottom:28px}
+h1{font-size:clamp(5rem,9.3vw,10rem);line-height:.91;letter-spacing:-.056em}
+h1 em{color:#ebdfa9;display:block;padding-right:.09em}
+.heroCopy p{max-width:425px;font-size:clamp(1rem,1.35vw,1.24rem);line-height:1.6;color:#e1e4d7;margin:30px 0 35px;text-wrap:pretty}
+.hero .btn,.contact .btn{background:var(--paper);color:var(--ink)}
+.hero .btn:hover,.contact .btn:hover{background:#e8e4ba}
+.sprig{position:absolute;pointer-events:none;z-index:-1;width:clamp(520px,53vw,980px);right:-14%;bottom:-10%;opacity:.27;color:#eeebcb;transform:rotate(3deg);stroke-width:1.15}
+.sprig.left{width:30%;right:auto;left:-18%;top:-19%;transform:rotate(173deg);opacity:.11}
+.scene{height:100%;position:relative;display:grid;place-items:center;perspective:1050px}
+.highlight{position:absolute;width:91%;border-radius:50%;aspect-ratio:1;border:1px solid #f3edc644;transform:translateY(-3%)}
+.highlight:before{content:'';position:absolute;inset:4%;border:1px solid #edeabf1a;border-radius:50%}
+.scene:after{content:'';position:absolute;bottom:7.7%;width:61%;height:4%;background:radial-gradient(ellipse,#0d130dec,transparent 69%);filter:blur(7px);transform:rotate(-4deg);opacity:.85}
+.float{height:min(78%,56vw);aspect-ratio:548/1404;position:absolute;top:8%;z-index:1;filter:drop-shadow(16px 27px 19px #02090455);animation:hovering 6s ease-in-out infinite}
+@keyframes hovering{0%,100%{translate:0 0}50%{translate:0 -1.6%}}
+.flask{width:100%;height:100%;transform:translateY(var(--shift,0px)) rotateZ(calc(9deg + var(--turn,0deg))) rotateY(var(--spin,0deg)) scale(var(--scale,1));clip-path:url(#bottle);position:relative;transition:transform .25s ease-out}
+.flask img{width:100%;height:100%}
+.flask:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 12%,#ffffff12 26%,transparent 47%);mix-blend-mode:screen;pointer-events:none}
+.bottle-caption{position:absolute;color:#e4e6d1;bottom:4%;letter-spacing:.13em;font-weight:500;font-size:.75rem;text-align:center;text-transform:uppercase}
+#azienda{padding:clamp(66px,7vw,125px) 0}
+#azienda .wrap{display:grid;grid-template-columns:1fr .94fr;gap:10%;align-items:center}
+#azienda h2{max-width:570px;text-wrap:balance}
+.about{font-size:clamp(1.13rem,1.5vw,1.36rem);line-height:1.65;color:#414c3a;max-width:595px;text-wrap:pretty}
+#prodotti{padding:0 0 clamp(58px,7vw,116px)}
+.collections{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.65fr;gap:7%;padding-top:48px}
+.collections h2{font-size:clamp(2.1rem,3.8vw,4rem);text-wrap:balance}
+.collection-row{display:block;border-bottom:1px solid var(--line);padding:16px 0}
+.collection-row:first-child{padding-top:0}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary,.go{display:flex;justify-content:space-between;align-items:center;gap:14px;font:400 clamp(1.35rem,2.1vw,2rem)/1.2 var(--serif);letter-spacing:-.024em}
+summary svg,.go svg{width:21px;height:21px;flex-shrink:0;transition:transform .28s}
+details[open] svg{transform:rotate(45deg)}
+.collection-row p{padding:14px 12% 8px 0;color:#46543e}
+.go{color:#657139;font-style:italic}
+.go svg{width:25px;height:25px}
+summary:hover,.go:hover{color:#865225}
+#confezioni{background:#f4f3ec;padding:clamp(42px,4.7vw,78px) 0 clamp(68px,8vw,120px);border-top:1px solid #e8e7de}
+.giftIntro{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px;border-bottom:1px solid #c9cbbb;padding-bottom:30px}
+.giftIntro .strap{margin:0 0 13px}
+.giftIntro h2{font-size:clamp(3.1rem,5.1vw,5.65rem);text-wrap:balance}
+.filters{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding-bottom:3px}
+.filters button{padding:10px 17px;border-radius:40px;font-size:.91rem;min-height:44px;border:1px solid #b9bead;transition:border-color .15s;line-height:1.2}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+
+.family:not([hidden])+.family{margin-top:62px;border-top:1px solid #c9cbbb}
+.family-head{display:flex;align-items:center;gap:18px;padding:34px 0 24px}
+.family-head h3{font-size:clamp(2rem,3.05vw,3rem)}
+.family-head p{font-size:1rem;line-height:1.3;color:#526048;border-left:1px solid #aeb59e;padding-left:18px}
+.symbol{width:43px;color:#465739;flex:none;stroke-width:1.7}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(18px,2.1vw,34px)}
+.gift{text-align:center;min-width:0}
+.open-gift{display:block;width:100%;text-align:inherit}
+.stage{display:grid;place-items:center;width:100%;aspect-ratio:1/.94;background:radial-gradient(ellipse at 42% 35%,#fff8,transparent 78%),linear-gradient(128deg,#fff1 10%,#fff2 28%,transparent 44%,#5734070a 85%),var(--tint);position:relative;isolation:isolate;overflow:hidden;border-radius:5px;perspective:950px}
+.stage:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(129deg,#fff0 50%,#fff3 62%,#fff0 83%);pointer-events:none}
+.box{width:56%;display:block;filter:drop-shadow(2px 3px 1.8px #3923162e) drop-shadow(7px 12px 9px #39231629);transition:transform .48s cubic-bezier(.16,.76,.35,1)}
+.crop{position:relative;display:block;overflow:hidden;aspect-ratio:960/1200;border-radius:1.3%}
+.crop img{position:absolute;left:-6.6%;top:-10.1%;width:113.13%;height:auto;max-width:none}
+#tartufo-nero .crop{aspect-ratio:974/1228}
+#tartufo-nero .crop img{width:111.4%;left:-5.72%;top:-9.75%}
+#peperoncino .crop,#pizza .crop{aspect-ratio:966/1205}
+#peperoncino .crop img,#pizza .crop img{width:112.32%;left:-6.1%;top:-9.65%}
+#limone .crop,#aglio-e-peperoncino .crop{aspect-ratio:975/1213}
+#limone .crop img,#aglio-e-peperoncino .crop img{width:111.35%;left:-5.73%;top:-9.27%}
+#mediterraneo .crop{aspect-ratio:957/1214}
+#mediterraneo .crop img{width:113.55%;left:-6.85%;top:-10.16%}
+.plus,.round{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:#fffef9eb;transition:background .25s,color .25s}
+.plus{position:absolute;bottom:14px;right:14px}
+.plus svg,.round svg{width:22px;height:22px}
+.product-title{display:block;line-height:1.14;margin:20px auto 0;font-size:clamp(1.45rem,2.1vw,2rem);text-wrap:balance;letter-spacing:-.032em}
+.contents{color:#4d5846;line-height:1.6;list-style:none;padding:0;max-width:95%;margin:12px auto 0;text-wrap:balance}
+.gift .contents{font-size:.98rem}
+.gift li{display:inline}
+.gift li+li:before{content:' · ';color:#7b815d}
+#trio .contents{display:none}
+.open-gift:focus-visible .plus,.round:hover{color:white;background:var(--ink)}
+@media(hover:hover) and (pointer:fine){
+.open-gift:hover .box{transform:translateY(-3%) rotateY(-5deg) rotateZ(-2deg) scale(1.055)}
+.open-gift:hover .plus{color:white;background:var(--ink)}}
+.contact{background:#1b2a1e;color:var(--paper);padding:clamp(64px,7vw,110px) 0}
+.contact .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:8%;align-items:center}
+.contact .strap{color:#c3ca9c}
+.contact h2{max-width:620px;text-wrap:balance;line-height:1}
+.contact .btn{margin-top:30px}
+address{font-style:normal;font-size:1.09rem;line-height:1.65;overflow-wrap:anywhere}
+address p{margin-bottom:16px;color:#e3e1d3}
+address a{text-decoration:underline;text-underline-offset:5px;text-decoration-color:#788567;display:block;width:fit-content;margin-top:8px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:125px;font-size:.9rem;color:#51604a}
+footer img{width:100px}
+footer a:last-child{text-decoration:underline;text-underline-offset:4px}
+dialog{padding:0;border:0;border-radius:10px;width:min(940px,94vw);max-width:100%;max-height:92svh;color:var(--ink);background:var(--paper);overflow:auto;overscroll-behavior:contain}
+body.locked{overflow:hidden}
+html{scrollbar-gutter:stable}
+html:lang(de) .giftIntro h2{font-size:clamp(2.15rem,4.5vw,4.75rem)}
+html:lang(de) #azienda h2{overflow-wrap:anywhere}
+dialog::backdrop{background:rgba(10,18,12,.73);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.modal{display:grid;grid-template-columns:47% auto;position:relative}
+#close{position:absolute;top:14px;right:14px;box-shadow:0 1px 5px #14181020;z-index:5}
+.enlarge{display:grid;place-items:center;min-height:100%;position:relative;background:#fff;cursor:zoom-in}
+#large{width:100%;height:auto;max-height:86svh;object-fit:contain}
+.enlarge .round{position:absolute;right:12px;bottom:12px;border:1px solid #ddddcf;box-shadow:0 3px 8px #1111}
+.info{padding:clamp(54px,5vw,75px) clamp(27px,4vw,60px) 36px;display:flex;flex-direction:column;justify-content:center}
+.info h2{font-size:clamp(2rem,4vw,3.55rem);text-wrap:balance;line-height:1.04}
+.info .contents{max-width:none;width:100%;margin:26px 0 25px}
+.info li{border-top:1px solid var(--line);padding:11px 0;line-height:1.35}
+.info li:last-child{border-bottom:1px solid var(--line)}
+.info .btn{align-self:flex-start;text-align:center}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:32px;gap:12px;font-size:.95rem}
+.pager button{text-decoration:underline;text-underline-offset:5px;padding:8px 0}
+#count{white-space:nowrap;color:#526048}
+dialog.zoom{width:min(1086px,97vw)}
+.zoom .modal{display:block}
+.zoom .info{display:none}
+.zoom .enlarge{width:100%;cursor:zoom-out;overflow:auto;max-height:92svh;display:block}
+.zoom #large{width:100%;min-width:660px;max-width:none;max-height:none}
+.zoom .enlarge .round{display:none}
+@media(max-width:1050px){
+:root{--pad:4.7vw}
+.nav{margin-left:0}
+.hero .wrap{min-height:clamp(555px,73vw,700px)}
+.float{height:min(78%,64vw)}
+.giftIntro{gap:20px;padding-bottom:24px}
+.filters button{padding:10px 14px}
+.family-head{padding:26px 0 20px}
+.plus{width:36px;height:36px;right:9px;bottom:9px}
+.plus svg{width:19px;height:19px}
+.gift .contents{font-size:.92rem}
+.product-title{font-size:1.53rem}
+.box{width:59%}
+#azienda .wrap{gap:6%}
 }
-nav{
-position:fixed;
-top:0;
-width:100%;
-z-index:100;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:22px 6%;
-background:rgba(17,19,16,.85);
-backdrop-filter:blur(20px);
-}
-.logo{
-color:#c53b35;
-font-family:Georgia,serif;
-font-size:26px;
-font-style:italic;
-font-weight:bold;
-}
-nav a{
-color:#eee;
-text-decoration:none;
-margin-left:20px;
-font-size:13px;
-}
-.hero{
-min-height:100svh;
-display:flex;
-align-items:center;
-justify-content:center;
-flex-wrap:wrap;
-gap:50px;
-padding:130px 8% 80px;
-background:radial-gradient(ellipse at 75% 45%,#485038,#111310 65%);
-}
-.hero-text{
-flex:1;
-min-width:260px;
-max-width:650px;
-}
-.eyebrow{
-letter-spacing:5px;
-font-size:11px;
-color:#b5b69a;
-margin-bottom:25px;
-}
-h1{
-font-family:Georgia,serif;
-font-weight:normal;
-font-size:clamp(60px,9vw,125px);
-line-height:.95;
-letter-spacing:-4px;
-}
-.hero p{
-color:#c3c4b8;
-font-size:18px;
-line-height:1.7;
-margin:28px 0;
-}
-.btn{
-display:inline-block;
-padding:17px 30px;
-border:1px solid #b5b69a;
-border-radius:50px;
-color:inherit;
-text-decoration:none;
-transition:.3s;
-}
-.btn:hover{
-background:#eee9dc;
-color:#111;
-}
-.scene{
-width:280px;
-height:440px;
-display:flex;
-align-items:center;
-justify-content:center;
-perspective:1000px;
-}
-.bottle{
-position:relative;
-width:150px;
-height:330px;
-border-radius:30px 30px 16px 16px;
-background:linear-gradient(90deg,#10170c,#53623a 25%,#29351a 55%,#11190d);
-box-shadow:25px 35px 70px #0008,inset 5px 0 15px #ffffff18;
-animation:float 5s ease-in-out infinite;
-transform-style:preserve-3d;
-}
-.cap{
-position:absolute;
-top:-58px;
-left:48px;
-width:54px;
-height:65px;
-border-radius:5px;
-background:linear-gradient(90deg,#080808,#444,#080808);
-}
-.label{
-position:absolute;
-top:90px;
-left:0;
-width:100%;
-padding:30px 8px;
-background:#e8e2ce;
-color:#252b1e;
-text-align:center;
-}
-.label strong{
-font-family:Georgia,serif;
-font-style:italic;
-color:#a52525;
-font-size:22px;
-}
-.label p{
-font-size:11px;
-color:#333;
-margin:18px 0;
-}
-@keyframes float{
-0%,100%{transform:translateY(0) rotateY(-15deg) rotateZ(-5deg)}
-50%{transform:translateY(-22px) rotateY(15deg) rotateZ(5deg)}
-}
-section.content{
-padding:100px 8%;
-}
-.light{
-background:#f1ede3;
-color:#252a20;
-}
-h2{
-font-family:Georgia,serif;
-font-weight:normal;
-font-size:clamp(36px,6vw,65px);
-margin-bottom:25px;
-}
-.intro{
-max-width:750px;
-line-height:1.9;
-font-size:18px;
-}
-.products{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-gap:22px;
-margin-top:45px;
-}
-.product{
-min-height:260px;
-padding:35px;
-border-radius:6px;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-transition:transform .4s,box-shadow .4s;
-}
-.product:hover{
-transform:translateY(-10px) rotateX(3deg);
-box-shadow:0 20px 35px #0002;
-}
-.product span{
-font-size:12px;
-letter-spacing:3px;
-}
-.product h3{
-font-family:Georgia,serif;
-font-size:32px;
-font-weight:normal;
-}
-.green{background:#39462e;color:white}
-.beige{background:#d9ccb5;color:#29271e}
-.red{background:#873a30;color:white}
-.black{background:#222620;color:white}
-.contact{
-background:#20281b;
-text-align:center;
-}
-.contact p{
-line-height:2;
-color:#d0d0c3;
-}
-.contact a{color:inherit}
-footer{
-padding:30px;
-text-align:center;
-font-size:12px;
-color:#aaa;
-}
-.reveal{
-opacity:0;
-transform:translateY(35px);
-transition:opacity .8s,transform .8s;
-}
-.reveal.visible{
-opacity:1;
-transform:translateY(0);
+@media(max-width:840px){
+:root{--bar:75px}
+.brand img{width:95px}
+.actions,.nav{gap:18px}
+.nav a{font-size:.94rem}
+.actions .btn{padding-inline:19px}
+.grid{gap:30px 14px}
+.heroCopy p{max-width:325px}
+.highlight{width:100%}
+.hero h1{font-size:clamp(4.5rem,10vw,6rem)}
+.collections{grid-template-columns:.8fr 1.65fr}
+.giftIntro h2{font-size:2.9rem}
+.filters button{font-size:.87rem;padding:10px 12px}
+
+.stage{aspect-ratio:.86}
+.box{width:65%}
+.product-title{font-size:1.38rem}
+.modal{grid-template-columns:45% auto}
+.info{padding-inline:24px}
 }
 @media(max-width:700px){
-nav{padding:18px 5%}
-nav a{margin-left:10px;font-size:11px}
-.logo{font-size:19px}
-.hero{padding-top:120px;text-align:center;gap:15px}
-.scene{height:400px}
-section.content{padding:65px 6%}
+:root{--pad:5vw;--bar:70px}
+.top .wrap{gap:8px}
+.brand img{width:88px}
+.actions{gap:17px}
+.actions .btn{display:none}
+#toggle{display:grid;place-items:center;width:44px;height:44px}
+#toggle svg{width:27px;height:27px}
+#toggle[aria-expanded=true] path{d:path('M5 5L19 19M5 19L19 5')}
+.nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:8px var(--pad) 24px;box-shadow:0 16px 21px #17261421}
+.nav.show{display:grid;gap:0}
+.nav a{font-size:1.35rem;font-family:var(--serif);border-top:1px solid var(--line);padding:13px 0}
+.nav a:after{display:none}
+.hero{background:radial-gradient(ellipse 75% 46% at 50% 62%,#8c9258 1%,#3b4c2b 59%,#17241600),linear-gradient(125deg,#101d15,#253420 70%,#152017)}
+.hero .wrap{grid-template-columns:100%;min-height:0}
+.heroCopy{padding:38px 0 0;text-align:center}
+.hero .strap{justify-content:center;margin:0 0 16px;font-size:.76rem}
+.hero .strap:after{content:'';width:36px;border-top:1px solid currentColor}
+.hero h1{font-size:clamp(3.75rem,13.7vw,5.25rem)}
+h1 em{display:inline}
+.heroCopy p{font-size:1rem;margin:20px auto 22px;max-width:350px;line-height:1.45}
+.heroCopy .btn{font-size:.9rem;min-height:44px;padding:11px 21px}
+.scene{height:clamp(340px,51svh,505px)}
+.highlight{height:73%;width:auto;max-width:100%}
+.float{height:82%;top:5%}
+.scene:after{bottom:9%}
+.sprig{width:103%;right:-35%;bottom:3%}
+.bottle-caption{font-size:.75rem}
+#azienda{padding:55px 0 45px}
+#azienda .wrap,.collections,.contact .wrap{grid-template-columns:100%;gap:24px}
+.about{font-size:1.05rem}
+.collections{padding-top:36px}
+.collections h2{font-size:2.35rem}
+.giftIntro{gap:22px}
+.giftIntro h2{font-size:clamp(2.6rem,9.3vw,3.8rem)}
+.family-head{gap:14px;display:grid;grid-template-columns:36px auto;row-gap:5px;padding:26px 0 20px}
+.family-head .symbol{grid-row:span 2;width:36px}
+.family-head p{border-left:none;padding:0;font-size:.94rem}
+.family-head h3{font-size:1.92rem}
+.filters{gap:5px}
+.filters button{padding-inline:15px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+.stage{aspect-ratio:.94}
+.product-title{margin-top:14px;font-size:1.44rem}
+.family:not([hidden])+.family{margin-top:40px}
+.gift .contents{margin-top:8px;line-height:1.45}
+.contact .wrap{gap:36px}
+.contact .btn{margin-top:20px}
+footer .wrap{flex-wrap:wrap;justify-content:center;padding:24px 0;column-gap:26px;row-gap:10px}
+footer .wrap p{text-align:center;width:100%;order:3}
+.modal{grid-template-columns:100%}
+dialog{max-height:94svh;width:min(93vw,480px)}
+.enlarge{min-height:0}
+#large{width:auto;height:clamp(230px,40svh,380px);max-width:100%}
+.info{padding:23px}
+.info h2{font-size:2rem}
+.info .strap{margin-bottom:10px}
+.info .contents{margin:18px 0}
+.info li{padding:8px 0}
+.pager{margin-top:15px}
+.zoom #large{height:auto}
 }
-@media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-.bottle{animation:none}
-.reveal{opacity:1;transform:none}
-*{transition:none!important}
+@media(min-width:701px){.onlyMobile{display:none}}
+@media(max-width:520px){
+.hero h1 em{display:block}
+.hero h1{font-size:clamp(3.65rem,16.3vw,5.6rem)}
+.grid{grid-template-columns:100%;gap:35px}
+.stage{aspect-ratio:1.09}
+.box{width:55%}
+.plus{width:44px;height:44px;bottom:13px;right:13px}
+.plus svg{width:23px;height:23px}
+.product-title{font-size:1.68rem;max-width:90%}
+.gift .contents{font-size:1rem}
+#confezioni{padding-top:34px}
+.filters button{padding-inline:12px}
+.language svg{width:19px}
 }
+@media(max-width:382px){
+.filters button{padding:10px 9px}
+
+.giftIntro h2{font-size:2.33rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,*::before{transition:none!important;animation:none!important}.open-gift:hover .box{transform:none}}
 </style>
 </head>
-<body>
-
-<nav>
-<div class="logo">La Rocca Olio</div>
-<div>
-<a href="#azienda">Azienda</a>
-<a href="#prodotti">Prodotti</a>
-<a href="#contatti">Contatti</a>
-</div>
+<body id="inizio">
+<a class="skip" href="#confezioni"><span data-en="Gift sets" data-de="Geschenksets">Confezioni regalo</span></a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<clipPath id="bottle" clipPathUnits="objectBoundingBox"><path transform="scale(.00182481752 .0007122507)" d="M167 79Q168 69 265 69Q363 69 369 76Q375 81 373 155L371 160L374 169L372 177L374 183L374 356L371 360Q373 389 381 402Q384 408 411 413Q511 433 516 531L516 630Q516 639 506 646L506 651Q516 653 516 661L516 1255Q517 1286 490 1297Q480 1334 447 1346Q425 1357 273 1358Q118 1357 92 1346Q64 1335 53 1297Q29 1291 29 1255L29 661Q29 656 37 652L38 645Q28 642 28 631L28 530Q36 437 137 413Q158 410 162 395L168 360L164 355L164 182L166 177L165 166L167 159L164 152L165 94Z"/></clipPath>
+<g id="olive-leaf">
+<path d="M0 0C27 -31 79 -22 127 -37C85 3 35 14 0 0ZM0 0Q82 -14 124 -36"/>
+<path d="M18 -4L34 -17M29 -6L46 -20M41 -8L57 -21M54 -11L68 -23M66 -15L80 -24M80 -19L91 -26M90 -22L103 -29M20 -3L40 3M35 -7L54 0M49 -10L70 -5M62 -13L81 -10M79 -19L94 -18M92 -23L104 -24" stroke-width=".75"/>
+</g>
+<g id="olive-fruit"><path d="M0 0C-22 8 -27 65 0 71C21 78 35 17 10 2Q5 -1 0 0ZM-4 8Q-21 33 -7 61M-1 67Q-15 47 -11 31M3 64Q17 52 17 21M1 61Q14 44 14 20M0 56Q9 37 10 26M3 2L5 -12"/></g>
+<g id="branch">
+<path d="M-12 458Q101 361 195 277C318 168 370 87 516 48M-8 462Q126 344 200 278Q396 74 516 48M186 287Q223 226 204 131M242 234Q340 208 397 220M326 157Q343 110 340 86M103 358Q158 342 245 356M400 102Q431 103 484 141M99 361Q135 292 112 214"/>
+<use href="#olive-leaf" transform="translate(118 259) rotate(-112) scale(1.38)"/><use href="#olive-leaf" transform="translate(120 274) rotate(-54) scale(1.15)"/>
+<use href="#olive-leaf" transform="translate(121 309) rotate(-140) scale(1.22)"/>
+<use href="#olive-leaf" transform="translate(210 173) rotate(-114) scale(1.56)"/>
+<use href="#olive-leaf" transform="translate(210 176) rotate(-58) scale(1.32)"/>
+<use href="#olive-leaf" transform="translate(210 203) rotate(-33) scale(.93)"/>
+<use href="#olive-leaf" transform="translate(339 109) rotate(-93) scale(1.02)"/>
+<use href="#olive-leaf" transform="translate(340 96) rotate(-42) scale(.83)"/>
+<use href="#olive-leaf" transform="translate(393 106) rotate(23) scale(.99)"/>
+<use href="#olive-leaf" transform="translate(434 81) rotate(-2) scale(1.25)"/>
+<use href="#olive-leaf" transform="translate(355 216) rotate(6) scale(1.3)"/>
+<use href="#olive-leaf" transform="translate(333 216) rotate(46) scale(1.37)"/>
+<use href="#olive-leaf" transform="translate(296 224) rotate(80) scale(.83)"/>
+<use href="#olive-leaf" transform="translate(179 349) rotate(-4) scale(1.25)"/>
+<use href="#olive-leaf" transform="translate(175 348) rotate(55) scale(1.55)"/>
+<use href="#olive-leaf" transform="translate(115 355) rotate(95) scale(1.1)"/>
+<use href="#olive-fruit" transform="translate(246 253) rotate(-18)"/>
+<use href="#olive-fruit" transform="translate(226 275) rotate(26) scale(.82)"/>
+<use href="#olive-fruit" transform="translate(358 143) rotate(-36) scale(.72)"/>
+</g>
+<symbol id="giftmark" viewBox="0 0 24 24"><path d="M4 10v11h16V10M2 6.5h20V11H2zM12 7v14M12 6.5C3 7 5 .4 8.5 2Q11 3 12 6.5C21 7 19 .4 15.5 2Q13 3 12 6.5Z"/></symbol>
+<symbol id="plusmark" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<g id="oil"><path d="M4 7h6v9q0 3 3 5v17q0 2 -2 2H3q-2 0 -2 -2V21q3 -2 3 -5ZM4 11h6M1 25h12M1 34h12"/></g>
+<g id="mill"><path d="M2 3h10v9H2zM4 12v4q0 3 -3 5v17q0 2 2 2h8q2 0 2 -2V21q-3 -2 -3 -5v-4M2 9h10M1 25h12M1 34h12"/></g>
+</defs>
+</svg>
+<header class="top">
+<div class="wrap">
+<a href="#inizio" class="brand"><img src="logo.png" alt="La Rocca · Sapori in tavola" width="1400" height="864"></a>
+<nav class="nav" id="nav" aria-label="Menu">
+<a href="#azienda"><span data-en="About us" data-de="Über uns">L’azienda</span></a>
+<a href="#prodotti"><span data-en="Products" data-de="Produkte">Prodotti</span></a>
+<a href="#confezioni"><span data-en="Gift sets" data-de="Geschenksets">Confezioni</span></a>
+<a href="#contatti" class="onlyMobile"><span data-en="Contact us" data-de="Kontakt">Contatti</span></a>
 </nav>
-
-<header class="hero">
-<div class="hero-text">
-<div class="eyebrow">TOSCANA · ITALIA</div>
-<h1>Sapori<br>in tavola.</h1>
-<p>Tradizione, passione e ricerca del gusto.
-Scopri il mondo delle specialità La Rocca.</p>
-<a class="btn" href="#prodotti">Esplora i prodotti →</a>
-</div>
-
-<div class="scene">
-<div class="bottle">
-<div class="cap"></div>
-<div class="label">
-<strong>La Rocca</strong>
-<p>OLIO EXTRA VERGINE<br>DI OLIVA</p>
-500 ml
-</div>
+<div class="actions">
+<label class="language">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>
+<span id="short">IT</span>
+<select id="lang" aria-label="Lingua / Language / Sprache"><option lang="it" value="it">Italiano</option><option lang="en" value="en">English</option><option lang="de" value="de">Deutsch</option></select>
+<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4L6 9L11 4"/></svg>
+</label>
+<a class="btn" href="#contatti"><span data-en="Contact us" data-de="Kontakt">Contatti</span></a>
+<button id="toggle" aria-expanded="false" aria-label="Menu" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8H22M2 16H22"/></svg></button>
 </div>
 </div>
 </header>
-
-<section class="content light" id="azienda">
-<div class="reveal">
-<div class="eyebrow" style="color:#626d50">LA NOSTRA IDENTITÀ</div>
-<h2>Il gusto prende forma.</h2>
-<p class="intro">
-Nel cuore della Toscana, La Rocca propone una selezione
-di oli, condimenti aromatizzati, sali, spezie e specialità
-alimentari pensate per portare creatività e gusto in tavola.
-</p>
+<main>
+<section class="hero">
+<svg viewBox="0 0 580 465" class="sprig" aria-hidden="true"><use href="#branch" transform="translate(580 0) scale(-1 1)"/></svg>
+<svg viewBox="0 0 580 465" class="sprig left" aria-hidden="true"><use href="#branch" transform="translate(580 0) scale(-1 1)"/></svg>
+<div class="wrap">
+<div class="heroCopy">
+<div class="mini strap"><span data-en="Tuscany · Italy" data-de="Toskana · Italien">Toscana · Italia</span></div>
+<h1><span data-en="A taste" data-de="Genuss">Sapori</span> <em><span data-en="of Tuscany." data-de="bei Tisch.">in tavola.</span></em></h1>
+<p><span data-en="From a drizzle of extra virgin olive oil to a pinch of chilli. Discover the flavours of La Rocca." data-de="Vom ersten Tropfen Olivenöl bis zur Prise Chili. Entdecken Sie die Aromen von La Rocca.">Un filo d’olio extravergine, un pizzico di peperoncino. Scopri i sapori di La Rocca.</span></p>
+<a class="btn" href="#confezioni"><svg aria-hidden="true"><use href="#giftmark"/></svg><span data-en="Explore our gift sets" data-de="Geschenksets entdecken">Scopri le confezioni</span></a>
 </div>
-</section>
-
-<section class="content light" id="prodotti">
-<div class="reveal">
-<h2>Le nostre collezioni.</h2>
-<div class="products">
-<div class="product green">
-<span>01 / COLLEZIONE</span>
-<h3>Oli e condimenti aromatizzati</h3>
-</div>
-<div class="product beige">
-<span>02 / COLLEZIONE</span>
-<h3>Sali e spezie</h3>
-</div>
-<div class="product red">
-<span>03 / COLLEZIONE</span>
-<h3>Specialità alimentari</h3>
-</div>
-<div class="product black">
-<span>04 / COLLEZIONE</span>
-<h3>Confezioni regalo</h3>
-</div>
+<div class="scene">
+<div class="highlight"></div>
+<div class="float"><div class="flask"><img src="foto/extravergine.webp" width="548" height="1404" alt="La Rocca · Olio extra vergine di oliva 100% italiano" fetchpriority="high"></div></div>
+<div class="bottle-caption"><span data-en="Extra virgin olive oil" data-de="Natives Olivenöl extra">Olio extra vergine di oliva</span></div>
 </div>
 </div>
 </section>
-
-<section class="content contact" id="contatti">
-<div class="reveal">
-<h2>Entriamo in contatto.</h2>
-<p>LA ROCCA OLIO<br>
-Via Roma 394, 50028<br>
-Barberino Tavarnelle (FI), Italia<br>
-<a href="tel:+393470871236">+39 347 0871236</a><br>
-<a href="mailto:romano.larocca@gmail.com">
-romano.larocca@gmail.com</a></p>
-<br>
-<a class="btn" href="mailto:romano.larocca@gmail.com">
-Contattaci
-</a>
+<section id="azienda">
+<div class="wrap">
+<div><p class="strap mini"><span data-en="About La Rocca" data-de="Über La Rocca">L’azienda</span></p>
+<h2><span data-en="From the heart" data-de="Aus dem Herzen">Dal cuore</span> <em><span data-en="of Tuscany." data-de="der Toskana.">della Toscana.</span></em></h2></div>
+<p class="about"><span data-en="In Barberino Tavarnelle, we pair our oils with salts, spices and blends for pasta and bruschetta. Each gift set brings together three flavours to try on their own or together." data-de="In Barberino Tavarnelle kombinieren wir unsere Öle mit Salzen, Gewürzen und Mischungen für Pasta und Bruschetta. Jedes Geschenkset vereint drei Aromen, die Sie einzeln oder zusammen genießen können.">A Barberino Tavarnelle abbiniamo ai nostri oli sali, spezie e preparati per pasta e bruschette. Ogni confezione riunisce tre sapori da provare da soli o insieme.</span></p>
 </div>
 </section>
-
-<footer>
-© LA ROCCA OLIO · Sapori in tavola
-</footer>
-
+<section id="prodotti">
+<div class="wrap collections">
+<h2><span data-en="Our collections." data-de="Unsere Kollektionen.">Le nostre collezioni.</span></h2>
+<div>
+<details class="collection-row"><summary><span data-en="Oils and flavoured dressings" data-de="Öle und Würzöle">Oli e condimenti aromatizzati</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
+<p><span data-en="Extra virgin olive oil and dressings with lemon, basil, chilli, garlic, black truffle or porcini mushrooms." data-de="Natives Olivenöl extra und Würzöle mit Zitrone, Basilikum, Chili, Knoblauch, schwarzem Trüffel oder Steinpilz.">Olio extra vergine di oliva e condimenti al limone, al basilico, al peperoncino, all’aglio, al tartufo nero e al fungo porcino.</span></p></details>
+<details class="collection-row"><summary><span data-en="Salts and spices" data-de="Salze und Gewürze">Sali e spezie</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
+<p><span data-en="Mediterranean salt, lemon, chilli and black truffle salts, black pepper, crushed chilli and garlic granules." data-de="Mediterranes Salz, Zitronen-, Chili- und Trüffelsalz, schwarzer Pfeffer, Chiliflocken und Knoblauchgranulat.">Sale mediterraneo, sali al limone, al peperoncino e al tartufo nero, pepe nero, peperoncino frantumato e aglio in granuli.</span></p></details>
+<details class="collection-row"><summary><span data-en="Italian specialities" data-de="Italienische Spezialitäten">Specialità alimentari</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
+<p><span data-en="Lemon and truffle blends for spaghetti, seasonings for bruschetta and caprese, and a garlic and chilli mix." data-de="Zitronen- und Trüffelmischungen für Spaghetti, Gewürze für Bruschetta und Caprese sowie eine Knoblauch-Chili-Mischung.">Spaghettata al limone e spaghettata tartufata, preparati per bruschetta e caprese, miscela di aglio e peperoncino.</span></p></details>
+<a class="collection-row go" href="#confezioni"><span data-en="Gift sets" data-de="Geschenksets">Confezioni regalo</span><svg aria-hidden="true"><use href="#giftmark"/></svg></a>
+</div>
+</div>
+</section>
+<section id="confezioni" aria-labelledby="giftTitle">
+<div class="wrap">
+<div class="giftIntro">
+<div>
+<p class="strap mini"><span data-en="The La Rocca selection" data-de="Die La Rocca Auswahl">La selezione La Rocca</span></p>
+<h2 id="giftTitle"><span data-en="Gift" data-de="Geschenke mit">Confezioni</span> <em><span data-en="sets" data-de="Geschmack">regalo</span></em></h2>
+</div>
+<div class="filters" role="group" aria-labelledby="giftTitle">
+<button data-filter="all" aria-pressed="true"><span data-en="All" data-de="Alle">Tutte</span></button>
+<button data-filter="trio" aria-pressed="false">Confe 3</button>
+<button data-filter="duo" aria-pressed="false">Specialità d’Autore</button>
+</div></div>
+<div id="results" aria-live="polite">
+<section class="family" id="trio" aria-labelledby="confe3">
+<header class="family-head">
+<svg class="symbol" viewBox="0 0 52 44" aria-hidden="true"><use href="#oil" x="1"/><use href="#oil" x="19"/><use href="#oil" x="37"/></svg>
+<h3 id="confe3">Confe 3</h3>
+<p><span data-en="Three bottles of oil" data-de="Drei Flaschen Öl">Tre bottiglie di olio</span></p>
+</header>
+<div class="grid"><article id="confe-3-tartufo-limone-porcino" class="gift" style="--tint:#e4d7c1" data-line="Confe 3">
+    <button class="open-gift" aria-haspopup="dialog">
+      <span class="stage">
+        <span class="box"><span class="crop"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/confe-3-tartufo-limone-porcino.webp"></span></span>
+        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
+      </span>
+      <span class="product-title"><span class="sr">Confe 3 · </span><span data-en="Black truffle, lemon and porcini" data-de="Schwarzer Trüffel, Zitrone und Steinpilz">Tartufo nero, limone e fungo porcino</span></span>
+    </button>
+    <ul class="contents"><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span></li><li><span data-en="Porcini mushroom oil" data-de="Steinpilzöl">Olio al fungo porcino</span></li></ul>
+  </article>
+<article id="confe-3-peperoncino-aglio-basilico" class="gift" style="--tint:#d3dac3" data-line="Confe 3">
+    <button class="open-gift" aria-haspopup="dialog">
+      <span class="stage">
+        <span class="box"><span class="crop"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/confe-3-peperoncino-aglio-basilico.webp"></span></span>
+        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
+      </span>
+      <span class="product-title"><span class="sr">Confe 3 · </span><span data-en="Chilli, garlic and basil" data-de="Chili, Knoblauch und Basilikum">Peperoncino, aglio e basilico</span></span>
+    </button>
+    <ul class="contents"><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span></li><li><span data-en="Garlic oil" data-de="Knoblauchöl">Olio all’aglio</span></li><li><span data-en="Basil oil" data-de="Basilikumöl">Olio al basilico</span></li></ul>
+  </article>
+<article id="confe-3-peperoncino-extravergine-limone" class="gift" style="--tint:#e9d8b0" data-line="Confe 3">
+    <button class="open-gift" aria-haspopup="dialog">
+      <span class="stage">
+        <span class="box"><span class="crop"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/confe-3-peperoncino-extravergine-limone.webp"></span></span>
+        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
+      </span>
+      <span class="product-title"><span class="sr">Confe 3 · </span><span data-en="Chilli, extra virgin olive oil and lemon" data-de="Chili, natives Olivenöl extra und Zitrone">Peperoncino, extravergine e limone</span></span>
+    </button>
+    <ul class="contents"><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span></li><li><span data-en="100% Italian extra virgin olive oil" data-de="100 % italienisches natives Olivenöl extra">Olio extra vergine di oliva 100% italiano</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span></li></ul>
+  </article></div>
+</section>
+<section class="family" id="duo" aria-labelledby="special">
+<header class="family-head">
+<svg class="symbol" viewBox="0 0 52 44" aria-hidden="true"><use href="#mill" x="1"/><use href="#oil" x="19"/><use href="#mill" x="37"/></svg>
+<h3 id="special">Specialità d’Autore</h3>
+<p><span data-en="One bottle of oil and two grinders" data-de="Eine Flasche Öl und zwei Gewürzmühlen">Una bottiglia di olio e due macinini</span></p>
+</header>
+<div class="grid"><article id="tartufo-nero" class="gift" style="--tint:#d8c6b3" data-line="Specialità d’Autore">
+    <button class="open-gift" aria-haspopup="dialog">
+      <span class="stage">
+        <span class="box"><span class="crop"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/tartufo-nero.webp"></span></span>
+        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
+      </span>
+      <span class="product-title"><span class="sr">Specialità d’Autore · </span><span data-en="Black truffle" data-de="Schwarzer Trüffel">Tartufo nero</span></span>
+    </button>
+    <ul class="contents"><li><span data-en="Black truffle salt" data-de="Salz mit schwarzem Trüffel">Sale al tartufo nero</span></li><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span></li><li><span data-en="Truffle seasoning for spaghetti" data-de="Trüffel-Gewürzmischung für Spaghetti">Spaghettata tartufata</span></li></ul>
+  </article>
+<article id="peperoncino" class="gift" style="--tint:#e9c6b8" data-line="Specialità d’Autore">
+    <button class="open-gift" aria-haspopup="dialog">
+      <span class="stage">
+        <span class="box"><span class="crop"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/peperoncino.webp"></span></span>
+        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
+      </span>
+      <span class="product-title"><span class="sr">Specialità d’Autore · </span><span data-en="Chilli" data-de="Chili">Peperoncino</span></span>
+    </button>
+    <ul class="contents"><li><span data-en="Chilli salt" data-de="Chilisalz">Sale al peperoncino</span></li><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span></li><li><span data-en="Crushed chilli" data-de="Chiliflocken">Peperoncino frantumato</span></li></ul>
+  </article>
+<article id="pizza" class="gift" style="--tint:#e6d1bc" data-line="Specialità d’Autore">
+    <button class="open-gift" aria-haspopup="dialog">
+      <span class="stage">
+        <span class="box"><span class="crop"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/pizza.webp"></span></span>
+        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
+      </span>
+      <span class="product-title"><span class="sr">Specialità d’Autore · </span><span data-en="Pizza" data-de="Pizza">Pizza</span></span>
+    </button>
+    <ul class="contents"><li><span data-en="Bruschetta seasoning" data-de="Gewürzmischung für Bruschetta">Preparato bruschetta</span></li><li><span data-en="Pizza oil" data-de="Pizzaöl">Olio alla pizza</span></li><li><span data-en="Caprese seasoning" data-de="Gewürzmischung für Caprese">Preparato caprese</span></li></ul>
+  </article>
+<article id="limone" class="gift" style="--tint:#eee0ae" data-line="Specialità d’Autore">
+    <button class="open-gift" aria-haspopup="dialog">
+      <span class="stage">
+        <span class="box"><span class="crop"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/limone.webp"></span></span>
+        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
+      </span>
+      <span class="product-title"><span class="sr">Specialità d’Autore · </span><span data-en="Lemon" data-de="Zitrone">Limone</span></span>
+    </button>
+    <ul class="contents"><li><span data-en="Lemon salt" data-de="Zitronensalz">Sale al limone</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span></li><li><span data-en="Lemon seasoning for spaghetti" data-de="Zitronen-Gewürzmischung für Spaghetti">Spaghettata al limone</span></li></ul>
+  </article>
+<article id="aglio-e-peperoncino" class="gift" style="--tint:#d6dec8" data-line="Specialità d’Autore">
+    <button class="open-gift" aria-haspopup="dialog">
+      <span class="stage">
+        <span class="box"><span class="crop"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/aglio-e-peperoncino.webp"></span></span>
+        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
+      </span>
+      <span class="product-title"><span class="sr">Specialità d’Autore · </span><span data-en="Garlic and chilli" data-de="Knoblauch und Chili">Aglio e peperoncino</span></span>
+    </button>
+    <ul class="contents"><li><span data-en="Garlic granules" data-de="Knoblauchgranulat">Aglio in granuli</span></li><li><span data-en="Garlic and chilli oil" data-de="Knoblauch-Chili-Öl">Olio all’aglio e peperoncino</span></li><li><span data-en="Garlic and chilli seasoning" data-de="Knoblauch-Chili-Gewürzmischung">Aglio e peperoncino</span></li></ul>
+  </article>
+<article id="mediterraneo" class="gift" style="--tint:#cbdadf" data-line="Specialità d’Autore">
+    <button class="open-gift" aria-haspopup="dialog">
+      <span class="stage">
+        <span class="box"><span class="crop"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/mediterraneo.webp"></span></span>
+        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
+      </span>
+      <span class="product-title"><span class="sr">Specialità d’Autore · </span><span data-en="Mediterranean" data-de="Mediterran">Mediterraneo</span></span>
+    </button>
+    <ul class="contents"><li><span data-en="Mediterranean salt" data-de="Mediterranes Salz">Sale mediterraneo</span></li><li><span data-en="100% Italian extra virgin olive oil" data-de="100 % italienisches natives Olivenöl extra">Olio extra vergine di oliva 100% italiano</span></li><li><span data-en="Black pepper" data-de="Schwarzer Pfeffer">Pepe nero</span></li></ul>
+  </article></div>
+</section>
+</div>
+</div>
+</section>
+<section class="contact" id="contatti">
+<div class="wrap">
+<div>
+<p class="strap mini"><span data-en="Contact us" data-de="Kontakt">Contatti</span></p>
+<h2><span data-en="Get in touch." data-de="Kontakt aufnehmen.">Entriamo in contatto.</span></h2>
+<a class="btn" href="mailto:romano.larocca@gmail.com"><span data-en="Email us" data-de="E-Mail schreiben">Scrivici</span></a>
+</div>
+<address>
+<p>LA ROCCA OLIO<br>Via Roma 394<br>50028 Barberino Tavarnelle (FI), Italia</p>
+<a href="tel:+393470871236">+39 347 0871236</a><a href="mailto:romano.larocca@gmail.com">romano.larocca@gmail.com</a>
+</address>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#inizio"><img src="logo.png" alt="La Rocca · Sapori in tavola" width="1400" height="864"></a><p>© LA ROCCA OLIO · Sapori in tavola</p><a href="#inizio"><span data-en="Back to top" data-de="Nach oben">Torna in alto</span></a></div></footer>
+<dialog id="detail" aria-labelledby="productLine productName">
+<div class="modal">
+<button id="close" class="round" autofocus><span class="sr" data-en="Close" data-de="Schließen">Chiudi</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+<button type="button" class="enlarge" aria-pressed="false">
+<img id="large" alt="" width="1086" height="1448">
+<span class="round"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M10 7V13M7 10H13M15 15L21 21"/></svg></span>
+<span class="sr" data-en="Zoom photo" data-de="Foto vergrößern">Ingrandisci la foto</span>
+</button>
+<div class="info">
+<p class="mini strap" id="productLine"></p>
+<h2 id="productName"></h2>
+<ul id="components" class="contents"></ul>
+<a class="btn" id="ask" href="mailto:romano.larocca@gmail.com"><span data-en="Enquire about this set" data-de="Set anfragen">Richiedi informazioni</span></a>
+<div class="pager">
+<button id="prev"><span data-en="Previous" data-de="Zurück">Precedente</span></button>
+<span id="count" aria-live="polite"></span>
+<button id="next"><span data-en="Next" data-de="Weiter">Successiva</span></button>
+</div>
+</div>
+</div>
+</dialog>
 <script>
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add('visible');
+const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q));
+const nav=$('#nav'),toggle=$('#toggle'), detail=$('#detail'), zoom=$('.enlarge'), photo=$('#large');
+let current,active=all('.gift');
+const setMenu=state=>{nav.classList.toggle('show',state);toggle.setAttribute('aria-expanded',String(state))};
+toggle.addEventListener('click',()=>setMenu(!nav.classList.contains('show')));
+document.addEventListener('click',e=>{if(!toggle.contains(e.target))setMenu(false)});
+const texts=all('[data-en]');
+texts.forEach(el=>{el.dataset.it=el.textContent});
+function changeLang(code){
+  document.documentElement.lang=code;
+  $('#short').textContent=code.toUpperCase();
+  $('#lang').value=code;
+  for(const el of texts) el.textContent=el.dataset[code];
+  document.title='LA ROCCA OLIO | '+$('h1').textContent.trim();
+  if(detail.open)fill(current);
 }
+$('#lang').addEventListener('change',e=>changeLang(e.target.value));
+const filters=all('[data-filter]');
+function filter(type){
+  filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===type)));
+  all('.family').forEach(section=>{section.hidden=type!=='all' && type!==section.id});
+  active=all('.family:not([hidden]) .gift');
+  requestAnimationFrame(()=>$('#confezioni').scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'}))
+}
+filters.forEach(b=>b.addEventListener('click',()=>filter(b.dataset.filter)));
+function switchZoom(state){
+ detail.classList.toggle('zoom',state);zoom.setAttribute('aria-pressed',String(state));
+ detail.scrollTop=0;zoom.scrollLeft=0;zoom.scrollTop=0;
+ if(state)requestAnimationFrame(()=>{
+    zoom.scrollLeft=(zoom.scrollWidth-zoom.clientWidth)/2;
+    zoom.scrollTop=(zoom.scrollHeight-zoom.clientHeight)*.66;
+ })
+}
+function fill(item){
+ current=item;
+ switchZoom(false);
+ const line=item.dataset.line;
+ const name=item.querySelector('.product-title [data-en]').textContent;
+ const full=line+' · '+name;
+ $('#productLine').textContent=line;
+ $('#productName').textContent=name;
+ photo.alt=full;
+ photo.src=item.querySelector('img').src;
+ const parts=$('#components');parts.textContent='';
+ item.querySelectorAll('li').forEach(el=>{
+  const li=document.createElement('li');li.textContent=el.textContent;parts.appendChild(li)
+ });
+ $('#count').textContent=(active.indexOf(item)+1)+' / '+active.length;
+ $('#ask').href='mailto:romano.larocca@gmail.com?subject='+encodeURIComponent('La Rocca | '+full);
+}
+function moveBy(step){fill(active[(active.indexOf(current)+step+active.length)%active.length])}
+all('.open-gift').forEach(b=>b.addEventListener('click',()=>{
+ fill(b.closest('.gift'));detail.showModal();document.body.classList.add('locked')
+}));
+$('#prev').onclick=()=>moveBy(-1);
+$('#next').onclick=()=>moveBy(1);
+$('#close').onclick=()=>detail.close();
+zoom.onclick=()=>switchZoom(!detail.classList.contains('zoom'));
+detail.addEventListener('click',e=>{if(e.target===detail)detail.close()});
+detail.addEventListener('close',()=>{document.body.classList.remove('locked');switchZoom(false)});
+detail.addEventListener('cancel',e=>{if(detail.classList.contains('zoom')){e.preventDefault();switchZoom(false)}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')setMenu(false);
+ if(!detail.open||detail.classList.contains('zoom'))return;
+ if(e.key==='ArrowRight')moveBy(1);
+ if(e.key==='ArrowLeft')moveBy(-1)
 });
-},{threshold:0.1});
-
-document.querySelectorAll('.reveal').forEach(el=>{
-observer.observe(el);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'), hero=$('.hero'),flask=$('.flask'),heroArea=$('.scene');
+const sections=all('main>section[id]'),links=all('.nav a');
+let wait=false,lastId='';
+function refresh(){
+ wait=false;
+ const top=$('.top').offsetHeight;
+ let id='';
+ for(const section of sections)if(section.getBoundingClientRect().top<=top+65)id=section.id;
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)id='contatti';
+ if(id!==lastId){lastId=id;links.forEach(l=>{if(l.hash==='#'+id)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')})}
+ const pos=hero.getBoundingClientRect();
+ const delta=reduced.matches?0:Math.min(Math.max(0,(top-pos.top)/pos.height),1);
+ flask.style.setProperty('--shift',(delta*42)+'px');
+ flask.style.setProperty('--turn',(-delta*15)+'deg');
+ flask.style.setProperty('--scale',1+delta*.075);
+}
+function onScroll(){if(!wait){wait=true;requestAnimationFrame(refresh)}}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);addEventListener('load',onScroll);
+heroArea.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||reduced.matches)return;
+ let rect=heroArea.getBoundingClientRect();
+ flask.style.setProperty('--spin',(((e.clientX-rect.left)/rect.width-.5)*24)+'deg')
 });
+heroArea.addEventListener('pointerleave',()=>flask.style.removeProperty('--spin'));
+refresh()
 </script>
-
 </body>
 </html>
