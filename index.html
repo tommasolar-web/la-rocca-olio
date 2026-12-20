@@ -859,7 +859,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article data-line="Tonda 250 ml" style="--tint:#f6e8ba;--base:1.3%">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" data-print="29 708 541 1514" src="foto/olio-al-limone.webp" width="599" height="1536" loading="lazy" decoding="async">
+<img alt="" src="foto/tonda-250-limone.webp" width="600" height="1536">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="Lemon" data-de="Zitrone">Limone</span></span>
@@ -1140,7 +1140,7 @@ let current,active=all('.gift');
 // Use one Tonda 250 profile with the original print and base of each flavour.
 // Photo comparison: height 82%, body width 77%, closure unchanged.
 function fitSmallBottles(){
- const bottles=all('#tonda-250 .oil-stage img');
+ const bottles=all('#tonda-250 .oil-stage img[data-print]');
  const model=new Image();
  model.decoding='async';
  model.src='foto/tonda-250.webp';
