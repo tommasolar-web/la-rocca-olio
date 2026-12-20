@@ -362,7 +362,8 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 .oil-stage{display:block;position:relative;overflow:hidden;isolation:isolate;border-radius:5px;height:clamp(210px,19.5vw,314px);background:radial-gradient(ellipse at 48% 48%,#fffef9 0%,#fffef9aa 40%,transparent 90%),var(--tint)}
 .oil-stage:before{content:'';position:absolute;left:16%;right:10%;height:7%;bottom:4%;background:radial-gradient(ellipse,#44342450,transparent 70%)}
 .oil-stage img{position:absolute;height:90%;width:auto;max-width:none;bottom:calc(7% - var(--base));left:50%;mix-blend-mode:multiply;transform:translateX(-50%);transition:transform .35s ease}
-#tonda-250 .oil-stage img{height:72%;bottom:calc(7% - var(--base) * .8)}
+#tonda-250 .oil-stage img{height:68%;bottom:calc(7% - var(--base) * .8);transform:translateX(-50%) scaleX(.90)}
+#tonda-250 .open-oil:hover .oil-stage img{transform:translate(-50%,-2%) scale(1.035) scaleX(.90)}
 #tonda-250 .oil-stage:before{left:23%;right:17%}
 .oil-stage .plus{width:28px;height:28px;right:6px;top:6px;bottom:auto}
 .oil-stage .plus svg{width:17px;height:17px}
