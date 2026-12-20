@@ -1,0 +1,156 @@
+/* The two front views occupy opposite halves of a surface of revolution.
+   The profile and both textures share the original 548 × 1404 coordinate space. */
+function bottleRenderer(canvas, photos) {
+  const width = canvas.width = 548, height = canvas.height = 1404;
+  const ctx = canvas.getContext('2d', {alpha:false});
+  const tex = photos.map(photo => {
+    ctx.drawImage(photo, 0, 0, width, height);
+    return new Uint32Array(ctx.getImageData(0, 0, width, height).data.buffer);
+  });
+  const image = ctx.createImageData(width, height);
+  const out = new Uint32Array(image.data.buffer);
+  // From the neck, over the fluted shoulder, down the label and around the heel.
+  const profile = [[407,116],[412,133],[420,162],[431,184],[450,209],
+    [470,225],[490,235],[510,241],[530,244],[644,244],[648,233],
+    [654,240],[661,243],[1270,243],[1285,238],[1298,220],[1310,215],
+    [1325,204],[1335,196],[1345,180],[1351,159],[1355,126]];
+  const rings = [];
+  for (let i=1; i<profile.length; i++) {
+    const [y0,r0] = profile[i-1], [y1,r1] = profile[i];
+    for (let y=y0; y<y1; y++) {
+      const radius = Math.round(r0+(r1-r0)*(y-y0)/(y1-y0));
+      rings.push({y, radius});
+    }
+  }
+  // Each camera ray intersects the round bottle at (x, sqrt(1-x²)).
+  const lookup = new Map();
+  for (const {radius:r} of rings) {
+    if (lookup.has(r)) continue;
+    const cols = [];
+    for (let dx=-r;dx<r;dx++) {
+      const x = (dx+.5)/r;
+      cols.push({x,z:Math.sqrt(1-x*x),index:272+dx});
+    }
+    lookup.set(r,cols);
+  }
+  return function render(t, side) {
+    if(t<=0 || t>=1) {
+      ctx.drawImage(photos[t<=0 ? side : 1-side], 0, 0, width, height);
+      return;
+    }
+    const a=t*Math.PI, s=Math.sin(a), c=Math.cos(a);
+    out.set(tex[side]);
+    // Match the neck and base exposure of the two product photographs.
+    if(t>.5) out.set(tex[1-side]);
+    for (const [radius,cols] of lookup) {
+      for (const col of cols) {
+        const {x,z} = col;
+        const front = z*c-x*s >= 0;
+        const u = Math.max(-1,Math.min(1,(x*c+z*s)*(front?1:-1)));
+        // Ease the foreshortening of the photographed edges as they come into view.
+        const arc = u + .73*s*(Math.asin(u)*2/Math.PI-u);
+        col.src = 272+Math.floor((radius-4*s)*arc);
+        col.face = tex[front?side:1-side];
+        col.curve = 13*(x*x-arc*arc);
+      }
+    }
+    for (const {y,radius} of rings) {
+      const row = y*width;
+      const bow = Math.min(1,Math.max(0,(y-670)/590), Math.max(0,(1297-y)/31));
+      const cols=lookup.get(radius);
+      for(let i=0;i<cols.length;i++) {
+        const col=cols[i];
+        const dy=Math.round(bow*col.curve);
+        out[row+col.index]=col.face[row+col.src+dy*width];
+      }
+    }
+    ctx.putImageData(image,0,0);
+    // Fixed studio lighting casts a soft shadow at the grazing angles.
+    const shade=ctx.createLinearGradient(28,0,516,0);
+    shade.addColorStop(0,'rgba(22,12,2,.56)');
+    shade.addColorStop(.21,'rgba(22,12,2,.04)');
+    shade.addColorStop(.42,'rgba(255,244,221,.09)');
+    shade.addColorStop(.65,'rgba(22,12,2,0)');
+    shade.addColorStop(1,'rgba(20,10,2,.62)');
+    ctx.globalAlpha=s;
+    ctx.fillStyle=shade;
+    ctx.fillRect(0,405,width,952);
+    const center=270+160*c;
+    const gleam=ctx.createLinearGradient(center-64,0,center+64,0);
+    gleam.addColorStop(0,'rgba(255,250,230,0)');
+    gleam.addColorStop(.55,'rgba(255,250,230,.16)');
+    gleam.addColorStop(1,'rgba(255,250,230,0)');
+    ctx.fillStyle=gleam;
+    ctx.fillRect(0,0,width,height);
+    ctx.globalAlpha=1;
+  };
+}
+
+(async function showOils() {
+  const area=document.querySelector('.flask'), trigger=area.closest('button');
+  const first=area.querySelector('img'), second=new Image();
+  second.src='foto/olio-al-peperoncino.webp';
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas=document.createElement('canvas');
+  canvas.setAttribute('aria-hidden','true');
+  let render;
+  try {
+    await Promise.all([first.decode(),second.decode()]);
+    render=bottleRenderer(canvas,[first,second]);
+    render(0,0);
+  } catch { return; } // The original image remains in place if a photo is unavailable.
+  area.append(canvas);
+  trigger.disabled=false;
+  const labels={
+    it:['Olio extra vergine di oliva. Gira la bottiglia per vedere il peperoncino','Olio al peperoncino. Torna all’extravergine'],
+    en:['Extra virgin olive oil. Turn the bottle to see chilli oil','Chilli oil. Return to extra virgin olive oil'],
+    de:['Natives Olivenöl extra. Flasche zum Chiliöl drehen','Chiliöl. Zurück zum nativen Olivenöl extra']
+  };
+  let side=0, busy=false, frame=0, timer=0, visible=false, started=false;
+  function describe() {
+    const text=labels[document.documentElement.lang][side];
+    trigger.setAttribute('aria-label',text);
+    trigger.title=text;
+  }
+  function stop() {
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    busy=false;
+    side=0;
+    render(0,0);
+    describe();
+  }
+  function turn() {
+    clearTimeout(timer);
+    if(busy) return;
+    busy=true;
+    const start=performance.now();
+    function draw(now) {
+      const u=motion.matches ? 1 : Math.min(1,Math.max(0,(now-start)/1620));
+      render(u*u*(3-2*u),side);
+      if(u<1) {frame=requestAnimationFrame(draw); return;}
+      busy=false;
+      side=1-side;
+      describe();
+      if(side && !motion.matches) timer=setTimeout(turn,3250);
+    }
+    frame=requestAnimationFrame(draw);
+  }
+  function onView() {
+    if(!visible || document.hidden) {stop(); return;}
+    if(!started && !motion.matches) {
+      started=true;
+      timer=setTimeout(turn,2200);
+    }
+  }
+  describe();
+  trigger.addEventListener('click',()=>{started=true;turn()});
+  document.querySelector('#lang').addEventListener('change',describe);
+  motion.addEventListener('change',stop);
+  document.addEventListener('visibilitychange',onView);
+  const observer=new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    onView();
+  },{threshold:0});
+  observer.observe(trigger);
+})();

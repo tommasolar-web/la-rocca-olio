@@ -68,7 +68,11 @@ h1 em{color:#535d18;display:block;padding-right:.09em}
 .float{height:min(83%,49vw);aspect-ratio:548/1404;position:absolute;top:6%;z-index:1;filter:drop-shadow(11px 20px 14px #502d1247) drop-shadow(2px 3px 4px #391c0b21);animation:hovering 6s ease-in-out infinite}
 @keyframes hovering{0%,100%{translate:0 0}50%{translate:0 -1.6%}}
 .flask{width:100%;height:100%;transform:translateY(var(--shift,0px)) rotateZ(calc(7deg + var(--turn,0deg))) rotateY(var(--spin,0deg)) scale(var(--scale,1));clip-path:url(#bottle);position:relative;transition:transform .25s ease-out}
-.flask img{width:100%;height:100%}
+.flask{display:block}
+.flask img,.flask canvas{display:block;position:absolute;inset:0;width:100%;height:100%;user-select:none;pointer-events:none}
+button.float{display:block;appearance:none;-webkit-appearance:none;cursor:pointer}
+button.float:disabled{opacity:1;cursor:default}
+button.float:focus-visible{border-radius:24px}
 .flask:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 12%,#ffffff12 26%,transparent 47%);mix-blend-mode:screen;pointer-events:none}
 #azienda{padding:clamp(66px,7vw,125px) 0}
 #azienda .wrap{display:grid;grid-template-columns:1fr .94fr;gap:10%;align-items:center}
@@ -372,8 +376,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <a class="btn" href="#confezioni"><svg aria-hidden="true"><use href="#giftmark"/></svg><span data-en="Explore our sets" data-de="Sets entdecken">Scopri le confezioni</span></a>
 </div>
 <div class="scene">
-<div class="float"><div class="flask"><img src="foto/extravergine.webp" width="548" height="1404" alt="La Rocca · Olio extra vergine di oliva 100% italiano" fetchpriority="high"></div></div>
-<div class="sr"><span data-en="Extra virgin olive oil" data-de="Natives Olivenöl extra">Olio extra vergine di oliva</span></div>
+<button type="button" class="float" disabled><span class="flask"><img src="foto/extravergine.webp" width="548" height="1404" alt="La Rocca · Olio extra vergine di oliva 100% italiano" fetchpriority="high"></span></button>
 </div>
 </div>
 </section>
@@ -718,5 +721,6 @@ heroArea.addEventListener('pointermove',e=>{
 heroArea.addEventListener('pointerleave',()=>flask.style.removeProperty('--spin'));
 refresh()
 </script>
+<script defer src="bottiglia.js"></script>
 </body>
 </html>
