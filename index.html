@@ -7,7 +7,7 @@
 <link rel="preload" as="image" type="image/webp" href="foto/copertina-toscana.webp" media="(min-width:701px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="foto/copertina-toscana-verticale.webp" media="(max-width:700px)" fetchpriority="high">
 <title>LA ROCCA OLIO | Sapori in tavola</title>
-<meta name="description" content="La Rocca Olio a Barberino Tavarnelle, in Toscana. Oli Tonda da 500 ml e 250 ml, sali e spezie. Scopri le confezioni di oli in bottiglia e in latta e le Specialità d’Autore con due macinini.">
+<meta name="description" content="La Rocca Olio a Barberino Tavarnelle, in Toscana. Oli Tonda da 500 ml e 250 ml, lattine da 100 ml, sali e spezie. Scopri le confezioni di oli in bottiglia e in latta e le Specialità d’Autore con due macinini.">
 <style>
 :root{--ink:#212c22;--olive:#626d3c;--paper:#faf9f4;--line:#d5d7c9;--bar:86px;--serif:'Iowan Old Style','Palatino Linotype','Times New Roman',serif;--pad:clamp(20px,6.6vw,112px)}
 *{box-sizing:border-box}
@@ -411,6 +411,35 @@ dialog{max-height:94svh;width:min(93vw,480px)}
  #detail.oil-detail .pager{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,*::before{transition:none!important;animation:none!important}.open-gift:hover .box{transform:none}}
+/* Lattine */
+#lattine-100{padding-top:clamp(28px,3vw,54px);border-top:1px solid var(--line);margin-top:clamp(32px,3.8vw,60px)}
+#lattine-100 .strap{margin:0 0 12px;color:#58643d}
+#lattine-100 .oil-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px) clamp(14px,1.8vw,30px)}
+#lattine-100 .oil-stage{height:auto;aspect-ratio:1.2;background:radial-gradient(ellipse at 50% 40%,#fffdf9 12%,#fffdf987 55%,transparent 100%),linear-gradient(160deg,#fcfaf5, var(--tint))}
+#lattine-100 .oil-stage:before{left:18%;right:16%;bottom:7.8%;height:7%;background:radial-gradient(ellipse,#44342445,transparent 71%)}
+#lattine-100 .oil-stage img{height:var(--height);bottom:var(--bottom)}
+#lattine-100 .plus{width:36px;height:36px;right:12px;top:12px}
+#lattine-100 .plus svg{width:20px;height:20px}
+#lattine-100 .product-title{font-size:clamp(1.3rem,1.9vw,1.9rem)}
+#detail.tin-detail:not(.zoom) .enlarge{min-width:0;padding:24px 12px}
+#detail.tin-detail:not(.zoom) #large{object-fit:contain;max-height:min(65svh,510px);width:100%;height:auto}
+#detail.tin-detail.zoom #large{min-width:min(760px,185vw)}
+@media(max-width:1024px){
+ #lattine-100 .oil-stage{aspect-ratio:1}
+ #lattine-100 .plus{width:28px;height:28px;right:7px;top:7px}
+ #lattine-100 .plus svg{width:16px;height:16px}
+}
+@media(max-width:700px){
+ #lattine-100 .oil-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+ #lattine-100 .oil-grid article:last-child{grid-column:1/-1;width:calc((100% - 12px)/2);justify-self:center}
+ #lattine-100 .oil-stage{aspect-ratio:1/1.10}
+ #lattine-100 .product-title{font-size:clamp(1.18rem,5vw,1.42rem)}
+ #lattine-100 .plus{width:24px;height:24px;right:5px;top:5px}
+ #detail.tin-detail:not(.zoom) .enlarge{padding:27px 12px 12px}
+ #detail.tin-detail:not(.zoom) #large{max-height:min(38svh,375px)}
+ .oil-heading .oil-links{gap:0 16px}
+ .oil-heading .oil-links a{font-size:.875rem;min-height:40px}
+}
 /* Consegne dirette */
 #consegne{position:relative;isolation:isolate;overflow:hidden;margin:clamp(38px,5.3vw,80px) 0 0;background:radial-gradient(ellipse at 75% 35%,#405239 0%,transparent 60%),linear-gradient(115deg,#182c20,#263c2d);color:#fffdf2;border-radius:6px;display:grid;grid-template-columns:41% 59%;align-items:center;scroll-margin-top:16px}
 .delivery-copy{padding:42px 0 70px clamp(36px,4.4vw,82px);position:relative;z-index:1}
@@ -720,7 +749,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <div>
 <details class="collection-row"><summary><span data-en="Oils and flavoured dressings" data-de="Öle und Würzöle">Oli e condimenti aromatizzati</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
 <p><span data-en="Extra virgin olive oil and dressings with lemon, basil, chilli, garlic, garlic and chilli, black or white truffle, or porcini mushrooms." data-de="Natives Olivenöl extra und Würzöle mit Zitrone, Basilikum, Chili, Knoblauch, Knoblauch und Chili, schwarzem oder weißem Trüffel oder Steinpilzen.">Olio extra vergine di oliva e condimenti al limone, al basilico, al peperoncino, all’aglio, all’aglio e peperoncino, al tartufo nero, al tartufo bianco e al fungo porcino.</span></p>
-<div class="oil-links"><a href="#tonda-500">Tonda 500 ml</a><a href="#tonda-250">Tonda 250 ml</a></div>
+<div class="oil-links"><a href="#tonda-500">Tonda 500 ml</a><a href="#tonda-250">Tonda 250 ml</a><a href="#lattine-100" data-en="100 ml tins" data-de="100 ml Dosen">Lattine 100 ml</a></div>
 </details>
 <details class="collection-row"><summary><span data-en="Salts and spices" data-de="Salze und Gewürze">Sali e spezie</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
 <p><span data-en="Mediterranean salt, lemon, chilli and black truffle salts, black pepper, crushed chilli and garlic granules." data-de="Mediterranes Salz, Zitronen-, Chili- und Trüffelsalz, schwarzer Pfeffer, Chiliflocken und Knoblauchgranulat.">Sale mediterraneo, sali al limone, al peperoncino e al tartufo nero, pepe nero, peperoncino frantumato e aglio in granuli.</span></p></details>
@@ -734,7 +763,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <p class="strap mini"><span data-en="Oils and dressings" data-de="Öle und Würzöle">Oli e condimenti</span></p>
 <div class="oil-heading">
 <h2 id="titolo-500">Tonda <em>500 ml</em></h2>
-<a class="other-size" href="#tonda-250">Tonda 250 ml</a>
+<div class="oil-links"><a href="#tonda-250">Tonda 250 ml</a><a href="#lattine-100" data-en="100 ml tins" data-de="100 ml Dosen">Lattine 100 ml</a></div>
 </div>
 <div class="oil-grid">
 <article data-line="Tonda 500 ml" style="--tint:#e1e2c7;--base:2.9%">
@@ -823,7 +852,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <p class="strap mini"><span data-en="Oils and dressings" data-de="Öle und Würzöle">Oli e condimenti</span></p>
 <div class="oil-heading">
 <h2 id="titolo-250">Tonda <em>250 ml</em></h2>
-<a class="other-size" href="#tonda-500">Tonda 500 ml</a>
+<div class="oil-links"><a href="#tonda-500">Tonda 500 ml</a><a href="#lattine-100" data-en="100 ml tins" data-de="100 ml Dosen">Lattine 100 ml</a></div>
 </div>
 <div class="oil-grid">
 <article data-line="Tonda 250 ml" style="--tint:#e1e2c7;--base:2.9%">
@@ -903,6 +932,105 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Tonda 250 ml · </span><span data-en="White truffle" data-de="Weißer Trüffel">Tartufo bianco</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+</div>
+</section>
+<section class="tins" id="lattine-100" aria-labelledby="titolo-lattine">
+<p class="strap mini"><span data-en="Oils and dressings" data-de="Öle und Würzöle">Oli e condimenti</span></p>
+<div class="oil-heading">
+<h2 id="titolo-lattine"><span data-en="Tins" data-de="Dosen">Lattine</span> <em>100 ml</em></h2>
+<div class="oil-links"><a href="#tonda-500">Tonda 500 ml</a><a href="#tonda-250">Tonda 250 ml</a></div>
+</div>
+<div class="oil-grid">
+<article id="latta-extravergine" style="--tint:#e1e2c7;--height:81.7%;--bottom:9.31%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/latta-100-extravergine.webp" srcset="foto/latta-100-extravergine-piccola.webp 516w, foto/latta-100-extravergine.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Extra virgin olive oil" data-de="Natives Olivenöl extra">Extravergine</span></span>
+</button>
+<ul hidden><li><span data-en="100% Italian extra virgin olive oil" data-de="100 % italienisches natives Olivenöl extra">Olio extra vergine di oliva 100% italiano</span></li></ul>
+</article>
+<article id="latta-peperoncino" style="--tint:#f3d9cd;--height:82.47%;--bottom:8.5%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/latta-100-peperoncino.webp" srcset="foto/latta-100-peperoncino-piccola.webp 516w, foto/latta-100-peperoncino.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Chilli" data-de="Chili">Peperoncino</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article id="latta-basilico" style="--tint:#dce5c5;--height:83.31%;--bottom:7.94%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/latta-100-basilico.webp" srcset="foto/latta-100-basilico-piccola.webp 516w, foto/latta-100-basilico.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Basil" data-de="Basilikum">Basilico</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article id="latta-limone" style="--tint:#f6e8ba;--height:82.54%;--bottom:8.44%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/latta-100-limone.webp" srcset="foto/latta-100-limone-piccola.webp 516w, foto/latta-100-limone.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Lemon" data-de="Zitrone">Limone</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article id="latta-aglio" style="--tint:#eddcea;--height:82.33%;--bottom:8.84%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/latta-100-aglio.webp" srcset="foto/latta-100-aglio-piccola.webp 516w, foto/latta-100-aglio.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Garlic" data-de="Knoblauch">Aglio</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article id="latta-aglio-e-peperoncino" style="--tint:#e3e7c5;--height:81.72%;--bottom:9.27%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/latta-100-aglio-e-peperoncino.webp" srcset="foto/latta-100-aglio-e-peperoncino-piccola.webp 516w, foto/latta-100-aglio-e-peperoncino.webp 1278w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1278" height="1230" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Garlic and chilli" data-de="Knoblauch und Chili">Aglio e peperoncino</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article id="latta-tartufo-nero" style="--tint:#e6d6c3;--height:81.91%;--bottom:8.85%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/latta-100-tartufo-nero.webp" srcset="foto/latta-100-tartufo-nero-piccola.webp 516w, foto/latta-100-tartufo-nero.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Black truffle" data-de="Schwarzer Trüffel">Tartufo nero</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article id="latta-tartufo-bianco" style="--tint:#f2e3ca;--height:81.7%;--bottom:8.92%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/latta-100-tartufo-bianco.webp" srcset="foto/latta-100-tartufo-bianco-piccola.webp 516w, foto/latta-100-tartufo-bianco.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="White truffle" data-de="Weißer Trüffel">Tartufo bianco</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article id="latta-fungo-porcino" style="--tint:#d6e5f1;--height:81.84%;--bottom:9.11%">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" src="foto/latta-100-fungo-porcino.webp" srcset="foto/latta-100-fungo-porcino-piccola.webp 516w, foto/latta-100-fungo-porcino.webp 1254w" sizes="(max-width:700px) 38vw, (max-width:1024px) 24vw, (max-width:1550px) 20vw, 310px" width="1254" height="1254" loading="lazy" decoding="async">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="tin-type" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span> · </span><span class="tin-name" data-en="Porcini mushroom" data-de="Steinpilz">Fungo porcino</span></span>
 </button>
 <ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
 </article>
@@ -1252,11 +1380,13 @@ function fill(item){
  current=item;
  switchZoom(false);
  const oil=item.closest('.tonda');
+ const tin=item.closest('.tins');
+ detail.classList.toggle('tin-detail',!!tin);
  detail.classList.toggle('oil-detail',!!oil);
  detail.classList.toggle('small-oil',oil?.id==='tonda-250');
  const frame=item.querySelector('.pack-frame');
- const line=item.dataset.line || item.querySelector('.pack-description').textContent;
- const name=(item.querySelector('.product-title [data-en]')||item.querySelector('.product-title')).textContent;
+ const line=tin ? item.querySelector('.tin-type').textContent : item.dataset.line || item.querySelector('.pack-description').textContent;
+ const name=(item.querySelector('.product-title > [data-en]')||item.querySelector('.product-title')).textContent;
  const full=frame ? name : line+' · '+name;
  $('#productLine').textContent=line;
  $('#productName').textContent=name;
@@ -1280,7 +1410,7 @@ function fill(item){
 }
 function moveBy(step){fill(active[(active.indexOf(current)+step+active.length)%active.length])}
 all('.open-gift,.open-oil').forEach(b=>b.addEventListener('click',()=>{
- const line=b.closest('.tonda');
+ const line=b.closest('.tonda, .tins');
  active=line?Array.from(line.querySelectorAll('.oil-grid article')):all('.family:not([hidden]) .gift');
  fill(b.closest('article'));detail.showModal();document.body.classList.add('locked')
 }));
