@@ -7,7 +7,7 @@
 <link rel="preload" as="image" type="image/webp" href="foto/copertina-toscana.webp" media="(min-width:701px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="foto/copertina-toscana-verticale.webp" media="(max-width:700px)" fetchpriority="high">
 <title>LA ROCCA OLIO | Sapori in tavola</title>
-<meta name="description" content="La Rocca Olio a Barberino Tavarnelle, in Toscana. Oli Tonda da 500 e 250 ml, Marasca da 250 e 100 ml, Lattina da 250 e 100 ml, sali e spezie. Scopri le confezioni di oli in bottiglia e in latta e le Specialità d’Autore con due macinini.">
+<meta name="description" content="La Rocca Olio a Barberino Tavarnelle, in Toscana. Oli Tonda da 500 e 250 ml, Marasca da 250 e 100 ml, Spray da 100 ml, Lattina da 250 e 100 ml, sali e spezie. Scopri le confezioni di oli in bottiglia e in latta e le Specialità d’Autore con due macinini.">
 <style>
 :root{--ink:#212c22;--olive:#626d3c;--paper:#faf9f4;--line:#d5d7c9;--bar:86px;--serif:'Iowan Old Style','Palatino Linotype','Times New Roman',serif;--pad:clamp(20px,6.6vw,112px)}
 *{box-sizing:border-box}
@@ -446,25 +446,25 @@ dialog{max-height:94svh;width:min(93vw,480px)}
  #detail.oil-detail .pager{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,*::before{transition:none!important;animation:none!important}.open-gift:hover .box{transform:none}}
-/* Marasca */
-.marasca .oil-grid{grid-template-columns:repeat(9,minmax(0,1fr))}
-.marasca .oil-stage{height:clamp(220px,19vw,308px)}
-.marasca .oil-stage img{height:92%;bottom:4%;mix-blend-mode:normal}
-.marasca .oil-stage:before{left:22%;right:18%;bottom:4%;height:6%}
-.marasca .product-title{font-size:clamp(1.09rem,1.32vw,1.32rem);text-wrap:balance}
-.marasca .plus{width:24px;height:24px;right:5px;top:5px}
+/* Marasca e Spray */
+:is(.marasca,.spray) .oil-grid{grid-template-columns:repeat(9,minmax(0,1fr))}
+:is(.marasca,.spray) .oil-stage{height:clamp(220px,19vw,308px)}
+:is(.marasca,.spray) .oil-stage img{height:92%;bottom:4%;mix-blend-mode:normal}
+:is(.marasca,.spray) .oil-stage:before{left:22%;right:18%;bottom:4%;height:6%}
+:is(.marasca,.spray) .product-title{font-size:clamp(1.09rem,1.32vw,1.32rem);text-wrap:balance}
+:is(.marasca,.spray) .plus{width:24px;height:24px;right:5px;top:5px}
 @media(max-width:1159px){
- .marasca .oil-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .marasca .oil-stage{height:clamp(232px,35vw,350px)}
- .marasca .product-title{font-size:clamp(1.14rem,2.4vw,1.52rem)}
- .marasca .plus{width:32px;height:32px;right:9px;top:9px}
+ :is(.marasca,.spray) .oil-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ :is(.marasca,.spray) .oil-stage{height:clamp(232px,35vw,350px)}
+ :is(.marasca,.spray) .product-title{font-size:clamp(1.14rem,2.4vw,1.52rem)}
+ :is(.marasca,.spray) .plus{width:32px;height:32px;right:9px;top:9px}
 }
 @media(max-width:620px){
- .marasca .oil-stage{height:clamp(165px,52vw,286px)}
- .marasca .oil-grid{gap:20px 9px}
- .marasca .product-title{font-size:clamp(.88rem,4vw,1.2rem)}
- .marasca .plus{width:22px;height:22px;right:4px;top:4px}
- .marasca .plus svg{width:14px;height:14px}
+ :is(.marasca,.spray) .oil-stage{height:clamp(165px,52vw,286px)}
+ :is(.marasca,.spray) .oil-grid{gap:20px 9px}
+ :is(.marasca,.spray) .product-title{font-size:clamp(.88rem,4vw,1.2rem)}
+ :is(.marasca,.spray) .plus{width:22px;height:22px;right:4px;top:4px}
+ :is(.marasca,.spray) .plus svg{width:14px;height:14px}
 }
 /* Marasca 250 e confronto tra le due Marasca */
 #marasca-250 .oil-stage{height:clamp(268px,23.5vw,376px)}
@@ -877,7 +877,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <div>
 <details class="collection-row"><summary><span data-en="Oils and flavoured dressings" data-de="Öle und Würzöle">Oli e condimenti aromatizzati</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
 <p><span data-en="Extra virgin olive oil and dressings with lemon, basil, chilli, garlic, garlic and chilli, black or white truffle, or porcini mushrooms." data-de="Natives Olivenöl extra und Würzöle mit Zitrone, Basilikum, Chili, Knoblauch, Knoblauch und Chili, schwarzem oder weißem Trüffel oder Steinpilzen.">Olio extra vergine di oliva e condimenti al limone, al basilico, al peperoncino, all’aglio, all’aglio e peperoncino, al tartufo nero, al tartufo bianco e al fungo porcino.</span></p>
-<div class="oil-links"><a href="#lattine-100" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</a><a href="#lattine-250" data-en="250 ml tin" data-de="250 ml Dose">Lattina 250 ml</a><a href="#marasca-100">Marasca 100 ml</a><a href="#marasca-250">Marasca 250 ml</a><a href="#tonda-250">Tonda 250 ml</a><a href="#tonda-500">Tonda 500 ml</a></div>
+<div class="oil-links"><a href="#lattine-100" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</a><a href="#lattine-250" data-en="250 ml tin" data-de="250 ml Dose">Lattina 250 ml</a><a href="#marasca-100">Marasca 100 ml</a><a href="#marasca-250">Marasca 250 ml</a><a href="#spray-100">Spray 100 ml</a><a href="#tonda-250">Tonda 250 ml</a><a href="#tonda-500">Tonda 500 ml</a></div>
 </details>
 <details class="collection-row"><summary><span data-en="Salts and spices" data-de="Salze und Gewürze">Sali e spezie</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
 <p><span data-en="Mediterranean salt, lemon, chilli and black truffle salts, black pepper, crushed chilli and garlic granules." data-de="Mediterranes Salz, Zitronen-, Chili- und Trüffelsalz, schwarzer Pfeffer, Chiliflocken und Knoblauchgranulat.">Sale mediterraneo, sali al limone, al peperoncino e al tartufo nero, pepe nero, peperoncino frantumato e aglio in granuli.</span></p></details>
@@ -1283,6 +1283,106 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Marasca 250 ml · </span><span data-en="Porcini mushroom" data-de="Steinpilz">Fungo porcino</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+</div>
+</details>
+<details class="spray" id="spray-100" name="formato-olio">
+<summary class="format-toggle">
+<img src="foto/spray-100-extravergine-piccola.webp" alt="" loading="lazy" decoding="async">
+<span id="titolo-spray">Spray <em>100 ml</em></span>
+<span class="format-count" data-en="9 flavours" data-de="9 Sorten">9 gusti</span>
+<span class="format-sign" aria-hidden="true"></span>
+</summary>
+<div class="oil-grid">
+<article data-line="Spray 100 ml" id="spray-100-extravergine" style="--tint:#e1e2c7">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/spray-100-extravergine-piccola.webp" data-full="foto/spray-100-extravergine.webp" width="360" height="1380" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Spray 100 ml · </span><span data-en="Extra virgin olive oil" data-de="Natives Olivenöl extra">Extravergine</span></span>
+</button>
+<ul hidden><li><span data-en="100% Italian extra virgin olive oil" data-de="100 % italienisches natives Olivenöl extra">Olio extra vergine di oliva 100% italiano</span></li></ul>
+</article>
+<article data-line="Spray 100 ml" id="spray-100-peperoncino" style="--tint:#f3d9cd">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/spray-100-peperoncino-piccola.webp" data-full="foto/spray-100-peperoncino.webp" width="360" height="1380" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Spray 100 ml · </span><span data-en="Chilli" data-de="Chili">Peperoncino</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Spray 100 ml" id="spray-100-basilico" style="--tint:#dce5c5">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/spray-100-basilico-piccola.webp" data-full="foto/spray-100-basilico.webp" width="360" height="1380" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Spray 100 ml · </span><span data-en="Basil" data-de="Basilikum">Basilico</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Spray 100 ml" id="spray-100-limone" style="--tint:#f6e8ba">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/spray-100-limone-piccola.webp" data-full="foto/spray-100-limone.webp" width="360" height="1380" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Spray 100 ml · </span><span data-en="Lemon" data-de="Zitrone">Limone</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Spray 100 ml" id="spray-100-aglio" style="--tint:#eddcea">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/spray-100-aglio-piccola.webp" data-full="foto/spray-100-aglio.webp" width="360" height="1380" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Spray 100 ml · </span><span data-en="Garlic" data-de="Knoblauch">Aglio</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Spray 100 ml" id="spray-100-aglio-e-peperoncino" style="--tint:#e2e7c9">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/spray-100-aglio-e-peperoncino-piccola.webp" data-full="foto/spray-100-aglio-e-peperoncino.webp" width="360" height="1380" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Spray 100 ml · </span><span data-en="Garlic and chilli" data-de="Knoblauch und Chili">Aglio e peperoncino</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Spray 100 ml" id="spray-100-tartufo-nero" style="--tint:#e7d8c6">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/spray-100-tartufo-nero-piccola.webp" data-full="foto/spray-100-tartufo-nero.webp" width="360" height="1380" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Spray 100 ml · </span><span data-en="Black truffle" data-de="Schwarzer Trüffel">Tartufo nero</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Spray 100 ml" id="spray-100-tartufo-bianco" style="--tint:#efe2cc">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/spray-100-tartufo-bianco-piccola.webp" data-full="foto/spray-100-tartufo-bianco.webp" width="360" height="1380" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Spray 100 ml · </span><span data-en="White truffle" data-de="Weißer Trüffel">Tartufo bianco</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Spray 100 ml" id="spray-100-fungo-porcino" style="--tint:#d6e5f1">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/spray-100-fungo-porcino-piccola.webp" data-full="foto/spray-100-fungo-porcino.webp" width="360" height="1380" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Spray 100 ml · </span><span data-en="Porcini mushroom" data-de="Steinpilz">Fungo porcino</span></span>
 </button>
 <ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
 </article>
@@ -1917,7 +2017,7 @@ function fill(item){
  detail.classList.toggle('mar-detail',!!mar);
  detail.classList.toggle('mar-250-detail',mar?.id==='marasca-250');
  detail.classList.toggle('tin-detail',!!tin);
- detail.classList.toggle('oil-detail',!!oil||!!mar);
+ detail.classList.toggle('oil-detail',!!oil||!!mar||!!item.closest('.spray'));
  detail.classList.toggle('small-oil',oil?.id==='tonda-250');
  const frame=item.querySelector('.pack-frame');
  const line=tin ? item.querySelector('.tin-type').textContent : item.dataset.line || item.querySelector('.pack-description').textContent;
@@ -1945,8 +2045,8 @@ function fill(item){
 }
 function moveBy(step){fill(active[(active.indexOf(current)+step+active.length)%active.length])}
 all('.open-gift,.open-oil').forEach(b=>b.addEventListener('click',()=>{
- const line=b.closest('.tonda, .tins, .marasca');
- active=line?Array.from(line.querySelectorAll('.oil-grid article')):all('#results .gift');
+ const line=b.closest('.oil-grid');
+ active=line?Array.from(line.querySelectorAll('article')):all('#results .gift');
  fill(b.closest('article'));detail.showModal();document.body.classList.add('locked')
 }));
 $('#prev').onclick=()=>moveBy(-1);
