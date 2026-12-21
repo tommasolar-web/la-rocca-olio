@@ -433,6 +433,23 @@ dialog{max-height:94svh;width:min(93vw,480px)}
  .marasca .plus{width:22px;height:22px;right:4px;top:4px}
  .marasca .plus svg{width:14px;height:14px}
 }
+/* Marasca e Lattina da 100 ml, proporzioni dalla foto di confronto */
+#format100{background:#fff;display:grid;place-items:center;min-width:0;padding:40px 10px 24px}
+#format100 figure{margin:0;width:min(100%,54svh,422px)}
+#format100 .scale100{position:relative;aspect-ratio:1.02}
+#format100 .tin-print{position:absolute;width:46.5%;height:53.45%;bottom:0;left:4.75%}
+#format100 #marPrint{position:absolute;max-width:none;bottom:-3.68%;height:107.31%;width:auto;left:75%;transform:translateX(-50%)}
+#format100 figcaption{display:grid;grid-template-columns:56% 38%;column-gap:0;text-align:center;color:#465739;font-size:.95rem;line-height:1.3;margin-top:12px}
+#detail:not(.mar-detail) .mar-mark,#detail.mar-detail .bottle-mark{display:none}
+#compare .mar-mark{width:30px}
+@media(max-width:700px){
+ #format100{padding:42px 12px 14px}
+ #format100 figure{width:min(100%,36svh)}
+ #format100 figcaption{font-size:.875rem}
+ #detail.mar-detail .info .contents{margin-block:12px}
+ #detail.mar-detail .info .pager{margin-top:8px}
+ #detail.mar-detail .info #compare{margin:-4px 0 8px}
+}
 /* Lattine */
 .tins{padding-top:clamp(28px,3vw,54px);border-top:1px solid var(--line);margin-top:clamp(32px,3.8vw,60px)}
 .tins .strap{margin:0 0 12px;color:#58643d}
@@ -1016,7 +1033,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article data-line="Marasca 100 ml" id="marasca-100-extravergine" style="--tint:#e1e2c7">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/marasca-100-extravergine-piccola.webp" data-full="foto/marasca-100-extravergine.webp" width="500" height="1440" decoding="async" fetchpriority="low">
+<img alt="" src="foto/marasca-100-extravergine-piccola.webp?v=2" data-full="foto/marasca-100-extravergine.webp?v=2" width="600" height="1800" decoding="async" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Marasca 100 ml · </span><span data-en="Extra virgin olive oil" data-de="Natives Olivenöl extra">Extravergine</span></span>
@@ -1026,7 +1043,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article data-line="Marasca 100 ml" id="marasca-100-peperoncino" style="--tint:#f3d9cd">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/marasca-100-peperoncino-piccola.webp" data-full="foto/marasca-100-peperoncino.webp" width="500" height="1440" decoding="async" fetchpriority="low">
+<img alt="" src="foto/marasca-100-peperoncino-piccola.webp?v=2" data-full="foto/marasca-100-peperoncino.webp?v=2" width="600" height="1800" decoding="async" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Marasca 100 ml · </span><span data-en="Chilli" data-de="Chili">Peperoncino</span></span>
@@ -1036,7 +1053,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article data-line="Marasca 100 ml" id="marasca-100-basilico" style="--tint:#dce5c5">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/marasca-100-basilico-piccola.webp" data-full="foto/marasca-100-basilico.webp" width="500" height="1440" decoding="async" fetchpriority="low">
+<img alt="" src="foto/marasca-100-basilico-piccola.webp?v=2" data-full="foto/marasca-100-basilico.webp?v=2" width="600" height="1800" decoding="async" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Marasca 100 ml · </span><span data-en="Basil" data-de="Basilikum">Basilico</span></span>
@@ -1046,7 +1063,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article data-line="Marasca 100 ml" id="marasca-100-limone" style="--tint:#f6e8ba">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/marasca-100-limone-piccola.webp" data-full="foto/marasca-100-limone.webp" width="500" height="1440" decoding="async" fetchpriority="low">
+<img alt="" src="foto/marasca-100-limone-piccola.webp?v=2" data-full="foto/marasca-100-limone.webp?v=2" width="600" height="1800" decoding="async" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Marasca 100 ml · </span><span data-en="Lemon" data-de="Zitrone">Limone</span></span>
@@ -1056,7 +1073,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article data-line="Marasca 100 ml" id="marasca-100-aglio" style="--tint:#eddcea">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/marasca-100-aglio-piccola.webp" data-full="foto/marasca-100-aglio.webp" width="500" height="1440" decoding="async" fetchpriority="low">
+<img alt="" src="foto/marasca-100-aglio-piccola.webp?v=2" data-full="foto/marasca-100-aglio.webp?v=2" width="600" height="1800" decoding="async" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Marasca 100 ml · </span><span data-en="Garlic" data-de="Knoblauch">Aglio</span></span>
@@ -1066,7 +1083,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article data-line="Marasca 100 ml" id="marasca-100-aglio-e-peperoncino" style="--tint:#e2e7c9">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/marasca-100-aglio-e-peperoncino-piccola.webp" data-full="foto/marasca-100-aglio-e-peperoncino.webp" width="500" height="1440" decoding="async" fetchpriority="low">
+<img alt="" src="foto/marasca-100-aglio-e-peperoncino-piccola.webp?v=2" data-full="foto/marasca-100-aglio-e-peperoncino.webp?v=2" width="600" height="1800" decoding="async" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Marasca 100 ml · </span><span data-en="Garlic and chilli" data-de="Knoblauch und Chili">Aglio e peperoncino</span></span>
@@ -1076,7 +1093,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article data-line="Marasca 100 ml" id="marasca-100-tartufo-nero" style="--tint:#e7d8c6">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/marasca-100-tartufo-nero-piccola.webp" data-full="foto/marasca-100-tartufo-nero.webp" width="500" height="1440" decoding="async" fetchpriority="low">
+<img alt="" src="foto/marasca-100-tartufo-nero-piccola.webp?v=2" data-full="foto/marasca-100-tartufo-nero.webp?v=2" width="600" height="1800" decoding="async" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Marasca 100 ml · </span><span data-en="Black truffle" data-de="Schwarzer Trüffel">Tartufo nero</span></span>
@@ -1086,7 +1103,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article data-line="Marasca 100 ml" id="marasca-100-tartufo-bianco" style="--tint:#efe2cc">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/marasca-100-tartufo-bianco-piccola.webp" data-full="foto/marasca-100-tartufo-bianco.webp" width="500" height="1440" decoding="async" fetchpriority="low">
+<img alt="" src="foto/marasca-100-tartufo-bianco-piccola.webp?v=2" data-full="foto/marasca-100-tartufo-bianco.webp?v=2" width="600" height="1800" decoding="async" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Marasca 100 ml · </span><span data-en="White truffle" data-de="Weißer Trüffel">Tartufo bianco</span></span>
@@ -1096,7 +1113,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <article data-line="Marasca 100 ml" id="marasca-100-fungo-porcino" style="--tint:#d6e5f1">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
-<img alt="" src="foto/marasca-100-fungo-porcino-piccola.webp" data-full="foto/marasca-100-fungo-porcino.webp" width="500" height="1440" decoding="async" fetchpriority="low">
+<img alt="" src="foto/marasca-100-fungo-porcino-piccola.webp?v=2" data-full="foto/marasca-100-fungo-porcino.webp?v=2" width="600" height="1800" decoding="async" fetchpriority="low">
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Marasca 100 ml · </span><span data-en="Porcini mushroom" data-de="Steinpilz">Fungo porcino</span></span>
@@ -1506,6 +1523,12 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <span class="round"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M10 7V13M7 10H13M15 15L21 21"/></svg></span>
 <span class="sr" data-en="Zoom photo" data-de="Foto vergrößern">Ingrandisci la foto</span>
 </button>
+<div id="format100" hidden>
+<figure>
+<div class="scale100"><div id="tin100"></div><img id="marPrint" alt=""></div>
+<figcaption><span data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</span><span>Marasca 100 ml</span></figcaption>
+</figure>
+</div>
 <div id="tinFormats" hidden>
 <figure><div class="tin-base"></div><figcaption>100 ml</figcaption></figure>
 <figure><div class="tin-base"></div><figcaption>250 ml</figcaption></figure>
@@ -1518,11 +1541,13 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <p class="mini strap" id="productLine"></p>
 <h2 id="productName"></h2>
 <ul id="components" class="contents"></ul>
-<button type="button" id="compare" aria-controls="formats tinFormats" aria-expanded="false" hidden>
+<button type="button" id="compare" aria-controls="formats tinFormats format100" aria-expanded="false" hidden>
 <svg class="tin-mark" viewBox="0 0 38 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="13" width="14" height="19" rx="2"/><rect x="22" y="7" width="14" height="25" rx="2"/><path d="M2 16h14M2 29h14M22 10h14M22 29h14"/></svg>
+<svg class="mar-mark" viewBox="0 0 36 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1" y="21" width="15" height="17" rx="2"/><path d="M1 24h15M1 35h15"/><use href="#oil" x="18"/></svg>
 <svg class="bottle-mark" viewBox="0 0 34 44" aria-hidden="true"><use href="#oil" transform="translate(0 8) scale(.8)"/><use href="#oil" x="18"/></svg>
 <span data-en="Compare sizes" data-de="Größen vergleichen">Confronta i formati</span>
 <span data-en="Back to photo" data-de="Zurück zum Foto" hidden>Torna alla foto</span>
+<span data-en="Compare with the 100 ml tin" data-de="Mit der 100 ml Dose vergleichen" hidden>Confronta con Lattina 100 ml</span>
 </button>
 <a class="btn" id="ask" href="mailto:romano.larocca@gmail.com"><span data-en="Request information" data-de="Informationen anfragen">Richiedi informazioni</span></a>
 <div class="pager">
@@ -1623,16 +1648,35 @@ function switchZoom(state){
     zoom.scrollTop=(zoom.scrollHeight-zoom.clientHeight)*.66;
  })
 }
-const compare=$('#compare'),pair=$('#formats'),tinPair=$('#tinFormats');
+const compare=$('#compare'),pair=$('#formats'),tinPair=$('#tinFormats'),marPair=$('#format100');
 let pairSmall;
 function showPair(state){
  const isTin=!!current?.closest('.tins');
- pair.hidden=!state||isTin;
+ const isMar=!!current?.closest('.marasca');
+ pair.hidden=!state||isTin||isMar;
  tinPair.hidden=!state||!isTin;
+ marPair.hidden=!state||!isMar;
  zoom.hidden=state;
  compare.setAttribute('aria-expanded',String(state));
- const [show,hide]=compare.querySelectorAll('span');
- show.hidden=state;hide.hidden=!state;
+ const [show,hide,withTin]=compare.querySelectorAll('span');
+ show.hidden=state||isMar;
+ hide.hidden=!state;
+ withTin.hidden=state||!isMar;
+ if(isMar){
+   const line=state?$('#titolo-lattine span').textContent+' + Marasca · 100 ml':current.dataset.line;
+   const name=$('#productName').textContent;
+   $('#productLine').textContent=line;
+   $('#ask').href='mailto:romano.larocca@gmail.com?subject='+encodeURIComponent('La Rocca | '+line+' · '+name);
+   if(state){
+     const slug=current.id.slice('marasca-100-'.length);
+     const print=$('#latta-'+slug+' .tin-print').cloneNode(true);
+     const image=print.querySelector('img');
+     image.src=image.dataset.full;
+     $('#tin100').replaceChildren(print);
+     $('#marPrint').src=current.querySelector('img').dataset.full;
+   }
+   return;
+ }
  if(isTin){
    const single=current.querySelector('.tin-type');
    const name=current.querySelector('.tin-name').textContent;
@@ -1669,14 +1713,16 @@ function showPair(state){
    $('#pair500').style.transform='translateY('+((parseFloat(large.closest("article").style.getPropertyValue("--base"))/.9)-2.65)+'%)';
  }
 }
-compare.addEventListener('click',()=>showPair(pair.hidden&&tinPair.hidden));
+compare.addEventListener('click',()=>showPair(pair.hidden&&tinPair.hidden&&marPair.hidden));
 function fill(item){
  current=item;
  switchZoom(false);
  const oil=item.closest('.tonda');
  const tin=item.closest('.tins');
+ const mar=item.closest('.marasca');
+ detail.classList.toggle('mar-detail',!!mar);
  detail.classList.toggle('tin-detail',!!tin);
- detail.classList.toggle('oil-detail',!!oil||!!item.closest('.marasca'));
+ detail.classList.toggle('oil-detail',!!oil||!!mar);
  detail.classList.toggle('small-oil',oil?.id==='tonda-250');
  const frame=item.querySelector('.pack-frame');
  const line=tin ? item.querySelector('.tin-type').textContent : item.dataset.line || item.querySelector('.pack-description').textContent;
@@ -1699,8 +1745,8 @@ function fill(item){
  });
  $('#count').textContent=(active.indexOf(item)+1)+' / '+active.length;
  $('#ask').href='mailto:romano.larocca@gmail.com?subject='+encodeURIComponent('La Rocca | '+full);
- compare.hidden=!(oil||tin);
- if(!pair.hidden||!tinPair.hidden)showPair(!!(oil||tin));
+ compare.hidden=!(oil||tin||mar);
+ showPair(!compare.hidden && compare.getAttribute('aria-expanded')==='true');
 }
 function moveBy(step){fill(active[(active.indexOf(current)+step+active.length)%active.length])}
 all('.open-gift,.open-oil').forEach(b=>b.addEventListener('click',()=>{
