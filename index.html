@@ -415,7 +415,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 .tins{padding-top:clamp(28px,3vw,54px);border-top:1px solid var(--line);margin-top:clamp(32px,3.8vw,60px)}
 .tins .strap{margin:0 0 12px;color:#58643d}
 .tins .oil-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px) clamp(14px,1.8vw,30px)}
-.tins .oil-stage{height:auto;aspect-ratio:1.2;background:radial-gradient(ellipse at 50% 40%,#fffdf9 12%,#fffdf987 55%,transparent 100%),linear-gradient(160deg,#fcfaf5, var(--tint))}
+.tins .oil-stage{height:auto;aspect-ratio:1.2}
 .tins .oil-stage:before{left:18%;right:16%;bottom:7.8%;height:7%;background:radial-gradient(ellipse,#44342445,transparent 71%)}
 
 .tins .oil-stage .tin-print{width:51.74%;position:absolute;left:50%;bottom:11.2%;transform:translateX(-50%);mix-blend-mode:multiply}
@@ -547,7 +547,6 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 <nav class="nav" id="nav" aria-label="Menu">
 <a href="#azienda"><span data-en="About us" data-de="Über uns">L’azienda</span></a>
 <a href="#prodotti"><span data-en="Products" data-de="Produkte">Prodotti</span></a>
-<a href="#lattine-250"><span data-en="Tins" data-de="Dosen">Lattine</span></a>
 <a href="#confezioni"><span data-en="Sets" data-de="Sets">Confezioni</span></a>
 <a href="#contatti" class="onlyMobile"><span data-en="Contact us" data-de="Kontakt">Contatti</span></a>
 </nav>
@@ -797,7 +796,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <div>
 <details class="collection-row"><summary><span data-en="Oils and flavoured dressings" data-de="Öle und Würzöle">Oli e condimenti aromatizzati</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
 <p><span data-en="Extra virgin olive oil and dressings with lemon, basil, chilli, garlic, garlic and chilli, black or white truffle, or porcini mushrooms." data-de="Natives Olivenöl extra und Würzöle mit Zitrone, Basilikum, Chili, Knoblauch, Knoblauch und Chili, schwarzem oder weißem Trüffel oder Steinpilzen.">Olio extra vergine di oliva e condimenti al limone, al basilico, al peperoncino, all’aglio, all’aglio e peperoncino, al tartufo nero, al tartufo bianco e al fungo porcino.</span></p>
-<div class="oil-links"><a href="#tonda-500">Tonda 500 ml</a><a href="#tonda-250">Tonda 250 ml</a><a href="#lattine-250" data-en="250 ml tins" data-de="250 ml Dosen">Lattine 250 ml</a><a href="#lattine-100" data-en="100 ml tins" data-de="100 ml Dosen">Lattine 100 ml</a></div>
+<div class="oil-links"><a href="#tonda-500">Tonda 500 ml</a><a href="#tonda-250">Tonda 250 ml</a><a href="#lattine-250" data-en="250 ml tin" data-de="250 ml Dose">Lattina 250 ml</a><a href="#lattine-100" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</a></div>
 </details>
 <details class="collection-row"><summary><span data-en="Salts and spices" data-de="Salze und Gewürze">Sali e spezie</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
 <p><span data-en="Mediterranean salt, lemon, chilli and black truffle salts, black pepper, crushed chilli and garlic granules." data-de="Mediterranes Salz, Zitronen-, Chili- und Trüffelsalz, schwarzer Pfeffer, Chiliflocken und Knoblauchgranulat.">Sale mediterraneo, sali al limone, al peperoncino e al tartufo nero, pepe nero, peperoncino frantumato e aglio in granuli.</span></p></details>
@@ -811,7 +810,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <p class="strap mini"><span data-en="Oils and dressings" data-de="Öle und Würzöle">Oli e condimenti</span></p>
 <div class="oil-heading">
 <h2 id="titolo-500">Tonda <em>500 ml</em></h2>
-<div class="oil-links"><a href="#tonda-250">Tonda 250 ml</a><a href="#lattine-250" data-en="250 ml tins" data-de="250 ml Dosen">Lattine 250 ml</a><a href="#lattine-100" data-en="100 ml tins" data-de="100 ml Dosen">Lattine 100 ml</a></div>
+<div class="oil-links"><a href="#tonda-250">Tonda 250 ml</a><a href="#lattine-250" data-en="250 ml tin" data-de="250 ml Dose">Lattina 250 ml</a><a href="#lattine-100" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</a></div>
 </div>
 <div class="oil-grid">
 <article data-line="Tonda 500 ml" style="--tint:#e1e2c7;--base:2.9%">
@@ -900,7 +899,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <p class="strap mini"><span data-en="Oils and dressings" data-de="Öle und Würzöle">Oli e condimenti</span></p>
 <div class="oil-heading">
 <h2 id="titolo-250">Tonda <em>250 ml</em></h2>
-<div class="oil-links"><a href="#tonda-500">Tonda 500 ml</a><a href="#lattine-250" data-en="250 ml tins" data-de="250 ml Dosen">Lattine 250 ml</a><a href="#lattine-100" data-en="100 ml tins" data-de="100 ml Dosen">Lattine 100 ml</a></div>
+<div class="oil-links"><a href="#tonda-500">Tonda 500 ml</a><a href="#lattine-250" data-en="250 ml tin" data-de="250 ml Dose">Lattina 250 ml</a><a href="#lattine-100" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</a></div>
 </div>
 <div class="oil-grid">
 <article data-line="Tonda 250 ml" style="--tint:#e1e2c7;--base:2.9%">
@@ -988,7 +987,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <section class="tins" id="lattine-250" aria-labelledby="titolo-lattine-250">
 <p class="strap mini"><span data-en="Oils and dressings" data-de="Öle und Würzöle">Oli e condimenti</span></p>
 <div class="oil-heading">
-<h2 id="titolo-lattine-250"><span data-en="Tins" data-de="Dosen">Lattine</span> <em>250 ml</em></h2>
+<h2 id="titolo-lattine-250"><span data-en="Tin" data-de="Dose">Lattina</span> <em>250 ml</em></h2>
 <div class="tin-sizes"><span aria-current="true">250 ml</span><a href="#lattine-100">100 ml</a></div>
 </div>
 <div class="oil-grid">
@@ -1042,7 +1041,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 </button>
 <ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
 </article>
-<article id="latta-250-aglio-e-peperoncino" style="--tint:#e3e7c5">
+<article id="latta-250-aglio-e-peperoncino" style="--tint:#e2e7c9">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
 <span class="tin-print tall" style="--x:-12.5%;--y:-5.215%;--w:125%;--h:110.429%"><img alt="" src="foto/latta-250-aglio-e-peperoncino-piccola.webp" data-full="foto/latta-250-aglio-e-peperoncino.webp" width="1000" height="1440" fetchpriority="low"></span>
@@ -1052,7 +1051,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 </button>
 <ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
 </article>
-<article id="latta-250-tartufo-nero" style="--tint:#e6d6c3">
+<article id="latta-250-tartufo-nero" style="--tint:#e7d8c6">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
 <span class="tin-print tall" style="--x:-12.5%;--y:-5.215%;--w:125%;--h:110.429%"><img alt="" src="foto/latta-250-tartufo-nero-piccola.webp" data-full="foto/latta-250-tartufo-nero.webp" width="1000" height="1440" fetchpriority="low"></span>
@@ -1062,7 +1061,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 </button>
 <ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
 </article>
-<article id="latta-250-tartufo-bianco" style="--tint:#f2e3ca">
+<article id="latta-250-tartufo-bianco" style="--tint:#efe2cc">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
 <span class="tin-print tall" style="--x:-12.5%;--y:-5.215%;--w:125%;--h:110.429%"><img alt="" src="foto/latta-250-tartufo-bianco-piccola.webp" data-full="foto/latta-250-tartufo-bianco.webp" width="1000" height="1440" fetchpriority="low"></span>
@@ -1087,7 +1086,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <section class="tins" id="lattine-100" aria-labelledby="titolo-lattine">
 <p class="strap mini"><span data-en="Oils and dressings" data-de="Öle und Würzöle">Oli e condimenti</span></p>
 <div class="oil-heading">
-<h2 id="titolo-lattine"><span data-en="Tins" data-de="Dosen">Lattine</span> <em>100 ml</em></h2>
+<h2 id="titolo-lattine"><span data-en="Tin" data-de="Dose">Lattina</span> <em>100 ml</em></h2>
 <div class="tin-sizes"><a href="#lattine-250">250 ml</a><span aria-current="true">100 ml</span></div>
 </div>
 <div class="oil-grid">
@@ -1141,7 +1140,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 </button>
 <ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
 </article>
-<article id="latta-aglio-e-peperoncino" style="--tint:#e3e7c5">
+<article id="latta-aglio-e-peperoncino" style="--tint:#e2e7c9">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
 <span class="tin-print" style="--x:-17.122%;--y:-2.825%;--w:134.244%;--h:105.308%"><img alt="" src="foto/latta-100-aglio-e-peperoncino-piccola.webp" data-full="foto/latta-100-aglio-e-peperoncino.webp" width="1278" height="1230" fetchpriority="low"></span>
@@ -1151,7 +1150,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 </button>
 <ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
 </article>
-<article id="latta-tartufo-nero" style="--tint:#e6d6c3">
+<article id="latta-tartufo-nero" style="--tint:#e7d8c6">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
 <span class="tin-print" style="--x:-16.419%;--y:-2.525%;--w:132.839%;--h:105.556%"><img alt="" src="foto/latta-100-tartufo-nero-piccola.webp" data-full="foto/latta-100-tartufo-nero.webp" width="1254" height="1254" fetchpriority="low"></span>
@@ -1161,7 +1160,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 </button>
 <ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
 </article>
-<article id="latta-tartufo-bianco" style="--tint:#f2e3ca">
+<article id="latta-tartufo-bianco" style="--tint:#efe2cc">
 <button type="button" class="open-oil" aria-haspopup="dialog">
 <span class="oil-stage">
 <span class="tin-print" style="--x:-15.546%;--y:-2.351%;--w:131.723%;--h:105.29%"><img alt="" src="foto/latta-100-tartufo-bianco-piccola.webp" data-full="foto/latta-100-tartufo-bianco.webp" width="1254" height="1254" fetchpriority="low"></span>
@@ -1602,13 +1601,13 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft')moveBy(-1)
 });
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), hero=$('.hero'),flask=$('.flask'),heroArea=$('.scene');
-const sections=all('main>section[id], .tins'),links=all('.nav a');
+const sections=all('main>section[id]'),links=all('.nav a');
 let wait=false,lastId='';
 function refresh(){
  wait=false;
  const top=$('.top').offsetHeight;
  let id='';
- for(const section of sections)if(section.getBoundingClientRect().top<=top+65)id=section.classList.contains('tins')?'lattine-250':section.id;
+ for(const section of sections)if(section.getBoundingClientRect().top<=top+65)id=section.id;
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)id='contatti';
  if(id!==lastId){lastId=id;links.forEach(l=>{if(l.hash==='#'+id)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')})}
  const pos=hero.getBoundingClientRect();
