@@ -99,19 +99,10 @@ summary svg,.go svg{width:21px;height:21px;flex-shrink:0;transition:transform .2
 .go svg{width:25px;height:25px}
 summary:hover,.go:hover{color:#865225}
 #confezioni{background:#f4f3ec;padding:clamp(42px,4.7vw,78px) 0 clamp(68px,8vw,120px);border-top:1px solid #e8e7de}
-.giftIntro{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px;border-bottom:1px solid #c9cbbb;padding-bottom:30px}
+.giftIntro{padding-bottom:30px}
 .giftIntro .strap{margin:0 0 13px}
 .giftIntro h2{font-size:clamp(3.1rem,5.1vw,5.65rem);text-wrap:balance}
-.filters{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding-bottom:3px}
-.filters button{padding:10px 17px;border-radius:40px;font-size:.91rem;min-height:44px;border:1px solid #b9bead;transition:border-color .15s;line-height:1.2}
-.filters button:hover{border-color:var(--ink)}
-.filters button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
 
-.family:not([hidden])+.family{margin-top:62px;border-top:1px solid #c9cbbb}
-.family-head{display:flex;align-items:center;gap:18px;padding:34px 0 24px}
-.family-head h3{font-size:clamp(2rem,3.05vw,3rem)}
-.family-head p{font-size:1rem;line-height:1.3;color:#526048;border-left:1px solid #aeb59e;padding-left:18px}
-.symbol{width:43px;color:#465739;flex:none;stroke-width:1.7}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(18px,2.1vw,34px)}
 .gift{text-align:center;min-width:0}
 .open-gift{display:block;width:100%;text-align:inherit}
@@ -188,9 +179,7 @@ dialog.zoom{width:min(1086px,97vw)}
 .scene:after{bottom:12%;width:78%}
 .heroCopy p{max-width:32vw}
 .heroCopy .btn{font-size:.92rem;padding-inline:21px}
-.giftIntro{gap:20px;padding-bottom:24px}
-.filters button{padding:10px 14px}
-.family-head{padding:26px 0 20px}
+.giftIntro{padding-bottom:24px}
 .plus{width:36px;height:36px;right:9px;bottom:9px}
 .plus svg{width:19px;height:19px}
 .gift .contents{font-size:.92rem}
@@ -217,7 +206,6 @@ dialog.zoom{width:min(1086px,97vw)}
 .hero h1{font-size:clamp(4.5rem,10vw,6rem)}
 .collections{grid-template-columns:.8fr 1.65fr}
 .giftIntro h2{font-size:2.9rem}
-.filters button{font-size:.87rem;padding:10px 12px}
 
 .stage{aspect-ratio:.86}
 .box{width:65%}
@@ -257,18 +245,10 @@ h1 em{display:inline}
 .about{font-size:1.05rem}
 .collections{padding-top:36px}
 .collections h2{font-size:2.35rem}
-.giftIntro{gap:22px}
 .giftIntro h2{font-size:clamp(2.6rem,9.3vw,3.8rem)}
-.family-head{gap:14px;display:grid;grid-template-columns:36px auto;row-gap:5px;padding:26px 0 20px}
-.family-head .symbol{grid-row:span 2;width:36px}
-.family-head p{border-left:none;padding:0;font-size:.94rem}
-.family-head h3{font-size:1.92rem}
-.filters{gap:5px}
-.filters button{padding-inline:15px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
 .stage{aspect-ratio:.94}
 .product-title{margin-top:14px;font-size:1.44rem}
-.family:not([hidden])+.family{margin-top:40px}
 .gift .contents{margin-top:8px;line-height:1.45}
 .contact .wrap{gap:36px}
 .contact .btn{margin-top:20px}
@@ -298,19 +278,15 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 .product-title{font-size:1.68rem;max-width:90%}
 .gift .contents{font-size:1rem}
 #confezioni{padding-top:34px}
-.filters button{padding-inline:12px}
 .language svg{width:19px}
 }
 @media(max-width:382px){
 .language svg:first-child{display:none}
-.filters button{padding:10px 9px}
 
 .giftIntro h2{font-size:2.33rem}
 }
-#formati .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px clamp(18px,2.1vw,34px)}
 .wide-set .stage{aspect-ratio:1.55}
 .wide-set .box{width:var(--size)}
-.wide-set .flavours{font-size:1rem;margin:10px auto 0;color:#4d5846;max-width:92%;line-height:1.55;text-wrap:balance}
 .pack-frame,.landscape #photo-wrapper{position:relative;display:block;overflow:hidden;aspect-ratio:var(--ratio);border-radius:1%}
 .pack-frame img, .landscape #photo-wrapper #large{position:absolute;max-width:none;max-height:none;left:var(--x);top:var(--y);width:var(--s);height:auto;object-fit:initial}
 #photo-wrapper{display:block;width:100%}
@@ -329,11 +305,6 @@ dialog{max-height:94svh;width:min(93vw,480px)}
  .wide-set .stage{aspect-ratio:1.4}
 }
 @media(max-width:700px){
- .filters{display:grid;grid-template-columns:1fr 1.33fr;align-items:stretch;width:100%;gap:8px}
- .filters button{padding-inline:7px;font-size:.88rem}
- #formati .family-head{grid-template-columns:36px 1fr}
- #formati .symbol{grid-row:1}
- #formati .grid{grid-template-columns:1fr;gap:32px}
  .wide-set .stage{aspect-ratio:1.5}
  .wide-set .plus{width:37px;height:37px}
  .landscape:not(.zoom) .enlarge{padding:42px 12px 30px}
@@ -348,11 +319,11 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 .oil-links{display:flex;flex-wrap:wrap;gap:8px 18px}
 .oil-links a{display:inline-flex;align-items:center;font-size:.95rem;min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#848d60;color:#465739}
 .oil-links a:hover{color:#865225}
-/* Formati degli oli */
+/* Formati degli oli e confezioni */
 #oli{margin-top:clamp(36px,4.2vw,72px);overflow-anchor:none}
 #oli .strap{font-family:inherit;color:#58643d;margin:0 0 16px}
-#oli>details{border-top:1px solid var(--line)}
-#oli>details:last-child{border-bottom:1px solid var(--line)}
+#oli>details,#results>details{border-top:1px solid var(--line)}
+#oli>details:last-child,#results>details:last-child{border-bottom:1px solid var(--line)}
 .format-toggle{
   display:grid;grid-template-columns:clamp(56px,6.2vw,86px) 1fr auto auto;
   gap:clamp(12px,2.1vw,36px);padding:10px 8px 10px 0;
@@ -360,10 +331,10 @@ dialog{max-height:94svh;width:min(93vw,480px)}
   line-height:1.15;letter-spacing:-.036em;touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;transition:color .2s
 }
-.format-toggle img{height:clamp(58px,5.25vw,76px);width:auto;justify-self:center;mix-blend-mode:multiply}
-#lattine-100 .format-toggle img{height:clamp(38px,3.55vw,52px)}
-#lattine-250 .format-toggle img{height:clamp(51px,4.7vw,68px)}
-#marasca-100 .format-toggle img,#tonda-250 .format-toggle img{height:clamp(49px,4.4vw,63px)}
+.format-toggle>img{height:clamp(58px,5.25vw,76px);width:auto;justify-self:center;mix-blend-mode:multiply}
+#lattine-100 .format-toggle>img{height:clamp(38px,3.55vw,52px)}
+#lattine-250 .format-toggle>img{height:clamp(51px,4.7vw,68px)}
+#marasca-100 .format-toggle img,#tonda-250 .format-toggle>img{height:clamp(49px,4.4vw,63px)}
 .format-toggle em{color:var(--olive)}
 .format-count{font:400 clamp(.95rem,1.15vw,1.1rem)/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;color:#586249;white-space:nowrap}
 .format-sign{display:grid;place-items:center;width:36px;height:36px;border:1px solid #bec5b0;border-radius:50%;color:#465739;transition:background .22s,color .22s}
@@ -379,10 +350,10 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 }
 @media(max-width:700px){
   .format-toggle{grid-template-columns:38px 1fr auto auto;font-size:clamp(1.38rem,5.9vw,1.86rem);gap:clamp(8px,2.8vw,16px);padding:9px 0;min-height:68px}
-  .format-toggle img{height:50px}
-  #lattine-100 .format-toggle img{height:34px}
-  #lattine-250 .format-toggle img{height:45px}
-  #marasca-100 .format-toggle img,#tonda-250 .format-toggle img{height:42px}
+  .format-toggle>img{height:50px}
+  #lattine-100 .format-toggle>img{height:34px}
+  #lattine-250 .format-toggle>img{height:45px}
+  #marasca-100 .format-toggle img,#tonda-250 .format-toggle>img{height:42px}
   .format-count{font-size:.84rem}
   .format-sign{width:29px;height:29px}
   .format-sign:before,.format-sign:after{width:13px}
@@ -391,11 +362,36 @@ dialog{max-height:94svh;width:min(93vw,480px)}
   .format-toggle{grid-template-columns:32px 1fr auto auto;gap:7px;font-size:1.28rem}
   .format-count{font-size:.78rem}
 }
-#oli .oil-grid{padding:clamp(18px,2vw,34px) 0 clamp(28px,3vw,48px)}
-#oli .oil-grid article{scroll-margin-top:100px}
+#oli .oil-grid,.set-panel{padding:clamp(18px,2vw,34px) 0 clamp(28px,3vw,48px)}
+#oli .oil-grid article,.set-panel article{scroll-margin-top:100px}
 @media(prefers-reduced-motion:no-preference){
-  #oli details[open] .oil-grid{animation:oil-appear .24s ease-out}
-  @keyframes oil-appear{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+  #oli details[open] .oil-grid,#results details[open] .set-panel{animation:format-appear .24s ease-out}
+  @keyframes format-appear{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+}
+/* Confezioni */
+#results .format-toggle{background:#f4f3ec}
+#results .format-toggle .crop{width:clamp(36px,3.75vw,48px);justify-self:center;box-shadow:0 2px 4px #4737101f}
+#results .format-toggle .pack-frame{width:min(100%,82px)}
+#confe-4 .format-toggle .pack-frame{width:min(84%,62px)}
+.set-intro{font-size:clamp(1rem,1.3vw,1.18rem);color:#4d5846;margin:0 0 1.25em}
+.wide-set{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,94px)}
+.wide-set .product-title.sr{margin:0}
+.set-info{text-align:left}
+.set-info .pack-description{font:400 clamp(1.7rem,2.4vw,2.65rem)/1.14 var(--serif);letter-spacing:-.03em}
+.set-info .contents{margin:18px 0 0;max-width:28rem;font-size:clamp(1rem,1.22vw,1.17rem)}
+.set-info li{display:block;border-top:1px solid #d5d7c9;padding:clamp(5px,.55vw,9px) 0}
+.set-info li+li:before{content:none}
+@media(max-width:700px){
+  #results .format-toggle{grid-template-columns:clamp(48px,15vw,72px) 1fr 29px;grid-template-rows:auto auto;gap:3px clamp(10px,4vw,22px);min-height:77px;padding:12px 0}
+  #results .format-toggle .crop{grid-area:1/1/3/2}
+  #results .format-toggle .crop:not(.pack-frame){width:34px}
+  #results .format-toggle>span:nth-child(2){align-self:end}
+  #results .format-count{grid-area:2/2;align-self:start}
+  #results .format-sign{grid-area:1/3/3/4}
+  .wide-set{grid-template-columns:1fr;gap:18px}
+  .set-info .pack-description{font-size:1.55rem}
+  .set-info .contents{max-width:none;margin-top:12px}
+  .set-info li{padding:5px 0}
 }
 /* Tonda */
 .oil-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:26px clamp(10px,1vw,18px)}
@@ -1481,19 +1477,17 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <p class="strap mini"><span data-en="The La Rocca selection" data-de="Die La Rocca Auswahl">La selezione La Rocca</span></p>
 <h2 id="giftTitle"><span data-en="Sets" data-de="Sets">Confezioni</span></h2>
 </div>
-<div class="filters" role="group" aria-labelledby="giftTitle">
-<button data-filter="all" aria-pressed="true"><span data-en="All" data-de="Alle">Tutte</span></button>
-<button data-filter="trio" aria-pressed="false">Confe 3</button>
-<button data-filter="duo" aria-pressed="false">Specialità d’Autore</button>
-<button data-filter="formati" aria-pressed="false"><span data-en="Sets" data-de="Sets">Confezioni</span></button>
-</div></div>
-<div id="results" aria-live="polite">
-<section class="family" id="trio" aria-labelledby="confe3">
-<header class="family-head">
-<svg class="symbol" viewBox="0 0 52 44" aria-hidden="true"><use href="#oil" x="1"/><use href="#oil" x="19"/><use href="#oil" x="37"/></svg>
-<h3 id="confe3">Confe 3</h3>
-<p><span data-en="Three 100 ml bottles of oil" data-de="Drei Flaschen Öl à 100 ml">Tre bottiglie di olio da 100 ml ciascuna</span></p>
-</header>
+</div>
+<div id="results">
+<details class="family" id="trio" name="confezione">
+<summary class="format-toggle">
+<span class="crop"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/confe-3-tartufo-limone-porcino.webp"></span>
+<span id="confe3">Confe <em>3</em></span>
+<span class="format-count" data-en="3 options" data-de="3 Varianten">3 varianti</span>
+<span class="format-sign" aria-hidden="true"></span>
+</summary>
+<div class="set-panel">
+<p class="set-intro"><span data-en="Three 100 ml bottles of oil" data-de="Drei Flaschen Öl à 100 ml">Tre bottiglie di olio da 100 ml ciascuna</span></p>
 <div class="grid"><article id="confe-3-tartufo-limone-porcino" class="gift" style="--tint:#e4d7c1" data-line="Confe 3">
     <button class="open-gift" aria-haspopup="dialog">
       <span class="stage">
@@ -1527,13 +1521,109 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
     </button>
     <ul class="contents"><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span> <span class="measure">(100 ml)</span></li><li><span data-en="100% Italian extra virgin olive oil" data-de="100 % italienisches natives Olivenöl extra">Olio extra vergine di oliva 100% italiano</span> <span class="measure">(100 ml)</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span> <span class="measure">(100 ml)</span></li></ul>
   </article></div>
-</section>
-<section class="family" id="duo" aria-labelledby="special">
-<header class="family-head">
-<svg class="symbol" viewBox="0 0 52 44" aria-hidden="true"><use href="#mill" x="1"/><use href="#oil" x="19"/><use href="#mill" x="37"/></svg>
-<h3 id="special">Specialità d’Autore</h3>
-<p><span data-en="One 100 ml bottle of oil and two grinders" data-de="Eine Flasche Öl mit 100 ml und zwei Gewürzmühlen">Una bottiglia di olio da 100 ml e due macinini</span></p>
-</header>
+</div>
+</details>
+<details class="family" id="formati" name="confezione">
+<summary class="format-toggle">
+<span class="crop pack-frame" style="--ratio:1188/500;--s:129.2929%;--x:-14.6465%;--y:-2.6000%"><img alt="" width="1536" height="526" loading="lazy" decoding="async" src="foto/set-latta-3.webp"></span>
+<span>Set Latta <em>3</em></span>
+<span class="format-count">3 × 100 ml</span>
+<span class="format-sign" aria-hidden="true"></span>
+</summary>
+<div class="set-panel">
+<article id="set-latta-3" class="gift wide-set" style="--tint:#dfcbbf;--size:84%">
+    <button class="open-gift" aria-haspopup="dialog">
+      <span class="stage">
+        <span class="box"><span class="crop pack-frame" style="--ratio:1188/500;--s:129.2929%;--x:-14.6465%;--y:-2.6000%"><img alt="" width="1536" height="526" loading="lazy" decoding="async" src="foto/set-latta-3.webp"></span></span>
+        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+      </span>
+      <span class="product-title sr">Set Latta 3</span>
+    </button>
+    <div class="set-info">
+      <p class="pack-description"><span data-en="3 tins of 100 ml each" data-de="3 Dosen à 100 ml">3 lattine da 100 ml ciascuna</span></p>
+      <ul class="contents"><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span> <span class="measure">(100 ml)</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span> <span class="measure">(100 ml)</span></li><li><span data-en="Garlic and chilli oil" data-de="Knoblauch-Chili-Öl">Olio all’aglio e peperoncino</span> <span class="measure">(100 ml)</span></li></ul>
+    </div>
+  </article>
+</div>
+</details>
+<details class="family" id="confe-5" name="confezione">
+<summary class="format-toggle">
+<span class="crop pack-frame" style="--ratio:1390/664;--s:110.5036%;--x:-5.0360%;--y:-29.9699%"><img alt="" width="1536" height="1024" loading="lazy" decoding="async" src="foto/confe-5-x-10ml.webp"></span>
+<span>Confe <em>5</em></span>
+<span class="format-count">5 × 10 ml</span>
+<span class="format-sign" aria-hidden="true"></span>
+</summary>
+<div class="set-panel">
+<article id="confe-5-x-10ml" class="gift wide-set" style="--tint:#eee1bf;--size:84%">
+    <button class="open-gift" aria-haspopup="dialog">
+      <span class="stage">
+        <span class="box"><span class="crop pack-frame" style="--ratio:1390/664;--s:110.5036%;--x:-5.0360%;--y:-29.9699%"><img alt="" width="1536" height="1024" loading="lazy" decoding="async" src="foto/confe-5-x-10ml.webp"></span></span>
+        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+      </span>
+      <span class="product-title sr">Confe 5 x 10ml</span>
+    </button>
+    <div class="set-info">
+      <p class="pack-description"><span data-en="5 bottles of 10 ml" data-de="5 Flaschen à 10 ml">5 bottiglie da 10 ml</span></p>
+      <ul class="contents"><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span></li><li><span data-en="Basil oil" data-de="Basilikumöl">Olio al basilico</span></li><li><span data-en="Porcini mushroom oil" data-de="Steinpilzöl">Olio al fungo porcino</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span></li><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span></li></ul>
+    </div>
+  </article>
+</div>
+</details>
+<details class="family" id="confe-4" name="confezione">
+<summary class="format-toggle">
+<span class="crop pack-frame" style="--ratio:594/530;--s:182.8283%;--x:-41.4141%;--y:-86.6038%"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/confe-4-x-20ml.webp"></span>
+<span>Confe <em>4</em></span>
+<span class="format-count">4 × 20 ml</span>
+<span class="format-sign" aria-hidden="true"></span>
+</summary>
+<div class="set-panel">
+<article id="confe-4-x-20ml" class="gift wide-set" style="--tint:#d5deca;--size:54%">
+    <button class="open-gift" aria-haspopup="dialog">
+      <span class="stage">
+        <span class="box"><span class="crop pack-frame" style="--ratio:594/530;--s:182.8283%;--x:-41.4141%;--y:-86.6038%"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/confe-4-x-20ml.webp"></span></span>
+        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+      </span>
+      <span class="product-title sr">Confe 4 x 20ml</span>
+    </button>
+    <div class="set-info">
+      <p class="pack-description"><span data-en="4 bottles of 20 ml" data-de="4 Flaschen à 20 ml">4 bottiglie da 20 ml</span></p>
+      <ul class="contents"><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span></li><li><span data-en="Basil oil" data-de="Basilikumöl">Olio al basilico</span></li><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span></li></ul>
+    </div>
+  </article>
+</div>
+</details>
+<details class="family" id="confe-6" name="confezione">
+<summary class="format-toggle">
+<span class="crop pack-frame" style="--ratio:1016/628;--s:106.8898%;--x:-3.4449%;--y:-69.2675%"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/confe-6-x-20ml.webp"></span>
+<span>Confe <em>6</em></span>
+<span class="format-count">6 × 20 ml</span>
+<span class="format-sign" aria-hidden="true"></span>
+</summary>
+<div class="set-panel">
+<article id="confe-6-x-20ml" class="gift wide-set" style="--tint:#e2d4b8;--size:78%">
+    <button class="open-gift" aria-haspopup="dialog">
+      <span class="stage">
+        <span class="box"><span class="crop pack-frame" style="--ratio:1016/628;--s:106.8898%;--x:-3.4449%;--y:-69.2675%"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/confe-6-x-20ml.webp"></span></span>
+        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+      </span>
+      <span class="product-title sr">Confe 6 x 20ml</span>
+    </button>
+    <div class="set-info">
+      <p class="pack-description"><span data-en="6 bottles of 20 ml" data-de="6 Flaschen à 20 ml">6 bottiglie da 20 ml</span></p>
+      <ul class="contents"><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span></li><li><span data-en="Basil oil" data-de="Basilikumöl">Olio al basilico</span></li><li><span data-en="Garlic oil" data-de="Knoblauchöl">Olio all’aglio</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span></li><li><span data-en="Porcini mushroom oil" data-de="Steinpilzöl">Olio al fungo porcino</span></li><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span></li></ul>
+    </div>
+  </article>
+</div>
+</details>
+<details class="family" id="duo" name="confezione">
+<summary class="format-toggle">
+<span class="crop"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/tartufo-nero.webp"></span>
+<span id="special">Specialità <em>d’Autore</em></span>
+<span class="format-count" data-en="6 options" data-de="6 Varianten">6 varianti</span>
+<span class="format-sign" aria-hidden="true"></span>
+</summary>
+<div class="set-panel">
+<p class="set-intro"><span data-en="One 100 ml bottle of oil and two grinders" data-de="Eine Flasche Öl mit 100 ml und zwei Gewürzmühlen">Una bottiglia di olio da 100 ml e due macinini</span></p>
 <div class="grid"><article id="tartufo-nero" class="gift" style="--tint:#d8c6b3" data-line="Specialità d’Autore">
     <button class="open-gift" aria-haspopup="dialog">
       <span class="stage">
@@ -1594,61 +1684,8 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
     </button>
     <ul class="contents"><li><span data-en="Mediterranean salt" data-de="Mediterranes Salz">Sale mediterraneo</span></li><li><span data-en="100% Italian extra virgin olive oil" data-de="100 % italienisches natives Olivenöl extra">Olio extra vergine di oliva 100% italiano</span> <span class="measure">(100 ml)</span></li><li><span data-en="Black pepper" data-de="Schwarzer Pfeffer">Pepe nero</span></li></ul>
   </article></div>
-</section>
-<section class="family" id="formati" aria-labelledby="formatsHeading">
-<header class="family-head">
-<svg class="symbol" viewBox="0 0 52 44" aria-hidden="true"><use href="#oil" x="1"/><use href="#oil" x="18"/><rect x="36" y="12" width="15" height="28" rx="1"/><path d="M36 15h15M36 37h15M40 11V9h6v2"/></svg>
-<h3 id="formatsHeading"><span data-en="Sets" data-de="Sets">Confezioni</span></h3>
-</header>
-<div class="grid"><article id="confe-6-x-20ml" class="gift wide-set" style="--tint:#e2d4b8;--size:78%">
-    <button class="open-gift" aria-haspopup="dialog">
-      <span class="stage">
-        <span class="box"><span class="crop pack-frame" style="--ratio:1016/628;--s:106.8898%;--x:-3.4449%;--y:-69.2675%"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/confe-6-x-20ml.webp"></span></span>
-        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
-      </span>
-      <span class="product-title">Confe 6 x 20ml</span>
-      <span class="pack-description sr"><span data-en="6 bottles of 20 ml" data-de="6 Flaschen à 20 ml">6 bottiglie da 20 ml</span></span>
-    </button>
-    <p class="flavours"><span data-en="Chilli · Basil · Garlic · Lemon · Porcini mushroom · Black truffle" data-de="Chili · Basilikum · Knoblauch · Zitrone · Steinpilz · Schwarzer Trüffel">Peperoncino · Basilico · Aglio · Limone · Fungo porcino · Tartufo nero</span></p>
-    <ul class="contents" hidden><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span></li><li><span data-en="Basil oil" data-de="Basilikumöl">Olio al basilico</span></li><li><span data-en="Garlic oil" data-de="Knoblauchöl">Olio all’aglio</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span></li><li><span data-en="Porcini mushroom oil" data-de="Steinpilzöl">Olio al fungo porcino</span></li><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span></li></ul>
-  </article>
-<article id="confe-4-x-20ml" class="gift wide-set" style="--tint:#d5deca;--size:54%">
-    <button class="open-gift" aria-haspopup="dialog">
-      <span class="stage">
-        <span class="box"><span class="crop pack-frame" style="--ratio:594/530;--s:182.8283%;--x:-41.4141%;--y:-86.6038%"><img alt="" width="1086" height="1448" loading="lazy" decoding="async" src="foto/confe-4-x-20ml.webp"></span></span>
-        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
-      </span>
-      <span class="product-title">Confe 4 x 20ml</span>
-      <span class="pack-description sr"><span data-en="4 bottles of 20 ml" data-de="4 Flaschen à 20 ml">4 bottiglie da 20 ml</span></span>
-    </button>
-    <p class="flavours"><span data-en="Chilli · Lemon · Basil · Black truffle" data-de="Chili · Zitrone · Basilikum · Schwarzer Trüffel">Peperoncino · Limone · Basilico · Tartufo nero</span></p>
-    <ul class="contents" hidden><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span></li><li><span data-en="Basil oil" data-de="Basilikumöl">Olio al basilico</span></li><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span></li></ul>
-  </article>
-<article id="confe-5-x-10ml" class="gift wide-set" style="--tint:#eee1bf;--size:84%">
-    <button class="open-gift" aria-haspopup="dialog">
-      <span class="stage">
-        <span class="box"><span class="crop pack-frame" style="--ratio:1390/664;--s:110.5036%;--x:-5.0360%;--y:-29.9699%"><img alt="" width="1536" height="1024" loading="lazy" decoding="async" src="foto/confe-5-x-10ml.webp"></span></span>
-        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
-      </span>
-      <span class="product-title">Confe 5 x 10ml</span>
-      <span class="pack-description sr"><span data-en="5 bottles of 10 ml" data-de="5 Flaschen à 10 ml">5 bottiglie da 10 ml</span></span>
-    </button>
-    <p class="flavours"><span data-en="Chilli · Basil · Porcini mushroom · Lemon · Black truffle" data-de="Chili · Basilikum · Steinpilz · Zitrone · Schwarzer Trüffel">Peperoncino · Basilico · Fungo porcino · Limone · Tartufo nero</span></p>
-    <ul class="contents" hidden><li><span data-en="Chilli oil" data-de="Chiliöl">Olio al peperoncino</span></li><li><span data-en="Basil oil" data-de="Basilikumöl">Olio al basilico</span></li><li><span data-en="Porcini mushroom oil" data-de="Steinpilzöl">Olio al fungo porcino</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span></li><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span></li></ul>
-  </article>
-<article id="set-latta-3" class="gift wide-set" style="--tint:#dfcbbf;--size:84%">
-    <button class="open-gift" aria-haspopup="dialog">
-      <span class="stage">
-        <span class="box"><span class="crop pack-frame" style="--ratio:1188/500;--s:129.2929%;--x:-14.6465%;--y:-2.6000%"><img alt="" width="1536" height="526" loading="lazy" decoding="async" src="foto/set-latta-3.webp"></span></span>
-        <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
-      </span>
-      <span class="product-title">Set Latta 3</span>
-      <span class="pack-description volume"><span data-en="3 tins of 100 ml each" data-de="3 Dosen à 100 ml">3 lattine da 100 ml ciascuna</span></span>
-    </button>
-    <p class="flavours"><span data-en="Black truffle · Lemon · Garlic and chilli" data-de="Schwarzer Trüffel · Zitrone · Knoblauch und Chili">Tartufo nero · Limone · Aglio e peperoncino</span></p>
-    <ul class="contents" hidden><li><span data-en="Black truffle oil" data-de="Öl mit schwarzem Trüffel">Olio al tartufo nero</span> <span class="measure">(100 ml)</span></li><li><span data-en="Lemon oil" data-de="Zitronenöl">Olio al limone</span> <span class="measure">(100 ml)</span></li><li><span data-en="Garlic and chilli oil" data-de="Knoblauch-Chili-Öl">Olio all’aglio e peperoncino</span> <span class="measure">(100 ml)</span></li></ul>
-  </article></div>
-</section>
+</div>
+</details>
 </div>
 </div>
 </section>
@@ -1783,21 +1820,6 @@ function changeLang(code){
   if(detail.open)fill(current);
 }
 $('#lang').addEventListener('change',e=>changeLang(e.target.value));
-const filters=all('[data-filter]');
-function filter(type){
-  filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===type)));
-  all('.family').forEach(section=>{section.hidden=type!=='all' && type!==section.id});
-  active=all('.family:not([hidden]) .gift');
-  if(location.hash==='#formati'&&type!=='formati')history.replaceState(null,'','#confezioni');
-  requestAnimationFrame(()=>$('#confezioni').scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'}))
-}
-filters.forEach(b=>b.addEventListener('click',()=>filter(b.dataset.filter)));
-function linkToFormats(){
- if(location.hash==='#formati')filter('formati');
- else if(location.hash==='#confezioni' && $('#formati').hidden===false && $('#trio').hidden)filter('all');
-}
-addEventListener('hashchange',linkToFormats);
-if(location.hash==='#formati')addEventListener('load',linkToFormats,{once:true});
 function switchZoom(state){
  detail.classList.toggle('zoom',state);zoom.setAttribute('aria-pressed',String(state));
  detail.scrollTop=0;zoom.scrollLeft=0;zoom.scrollTop=0;
@@ -1924,7 +1946,7 @@ function fill(item){
 function moveBy(step){fill(active[(active.indexOf(current)+step+active.length)%active.length])}
 all('.open-gift,.open-oil').forEach(b=>b.addEventListener('click',()=>{
  const line=b.closest('.tonda, .tins, .marasca');
- active=line?Array.from(line.querySelectorAll('.oil-grid article')):all('.family:not([hidden]) .gift');
+ active=line?Array.from(line.querySelectorAll('.oil-grid article')):all('#results .gift');
  fill(b.closest('article'));detail.showModal();document.body.classList.add('locked')
 }));
 $('#prev').onclick=()=>moveBy(-1);
@@ -1941,27 +1963,28 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft')moveBy(-1)
 });
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), hero=$('.hero'),flask=$('.flask'),heroArea=$('.scene');
-// A direct link to a format or a particular oil opens just that collection.
-const oilFormats=all('#oli > details');
+// Keep the two catalogues independent, including when opening a direct link.
+function setupCatalogue(selector,base){
+const formats=all(selector+' > details');
 function linkedFormat(){
-  return document.getElementById(location.hash.slice(1))?.closest('#oli > details');
+  return document.getElementById(location.hash.slice(1))?.closest(selector+' > details');
 }
 function openFormatLink(){
   const target=linkedFormat();
   if(!target)return;
-  for(const format of oilFormats)format.open=format===target;
+  for(const format of formats)format.open=format===target;
   const anchor=document.getElementById(location.hash.slice(1));
   anchor.scrollIntoView({block:'start',behavior:'instant'});
 }
-for(const format of oilFormats){
+for(const format of formats){
   const summary=format.querySelector('summary');
   summary.addEventListener('click',()=>{
     const opening=!format.open;
     const bar=$('.top').offsetHeight;
     const wasStuck=!opening && format.getBoundingClientRect().top<bar;
     // Keep the same single-open behaviour in browsers without details[name].
-    if(opening)for(const other of oilFormats)if(other!==format)other.open=false;
-    if(linkedFormat())history.replaceState(history.state,'',opening?'#'+format.id:'#oli');
+    if(opening)for(const other of formats)if(other!==format)other.open=false;
+    if(linkedFormat())history.replaceState(history.state,'',opening?'#'+format.id:base);
     requestAnimationFrame(()=>{
       const pos=summary.getBoundingClientRect();
       if(wasStuck || format.getBoundingClientRect().top<bar){
@@ -1974,6 +1997,9 @@ for(const format of oilFormats){
 }
 addEventListener('hashchange',openFormatLink);
 openFormatLink();
+}
+setupCatalogue('#oli','#oli');
+setupCatalogue('#results','#confezioni');
 const sections=all('main>section[id]'),links=all('.nav a');
 let wait=false,lastId='';
 function refresh(){
