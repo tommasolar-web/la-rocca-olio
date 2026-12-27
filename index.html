@@ -322,8 +322,8 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 /* Formati degli oli e confezioni */
 #oli{margin-top:clamp(36px,4.2vw,72px);overflow-anchor:none}
 #oli .strap{font-family:inherit;color:#58643d;margin:0 0 16px}
-#oli>details,#results>details{border-top:1px solid var(--line)}
-#oli>details:last-child,#results>details:last-child{border-bottom:1px solid var(--line)}
+#oli>details,#macinini>details,#results>details{border-top:1px solid var(--line)}
+#oli>details:last-child,#macinini>details:last-child,#results>details:last-child{border-bottom:1px solid var(--line)}
 .format-toggle{
   display:grid;grid-template-columns:clamp(56px,6.2vw,86px) 1fr auto auto;
   gap:clamp(12px,2.1vw,36px);padding:10px 8px 10px 0;
@@ -362,10 +362,10 @@ dialog{max-height:94svh;width:min(93vw,480px)}
   .format-toggle{grid-template-columns:32px 1fr auto auto;gap:7px;font-size:1.28rem}
   .format-count{font-size:.78rem}
 }
-#oli .oil-grid,.set-panel{padding:clamp(18px,2vw,34px) 0 clamp(28px,3vw,48px)}
-#oli .oil-grid article,.set-panel article{scroll-margin-top:100px}
+.oil-grid,.set-panel{padding:clamp(18px,2vw,34px) 0 clamp(28px,3vw,48px)}
+.oil-grid article,.set-panel article{scroll-margin-top:100px}
 @media(prefers-reduced-motion:no-preference){
-  #oli details[open] .oil-grid,#results details[open] .set-panel{animation:format-appear .24s ease-out}
+  details[open] .oil-grid,#results details[open] .set-panel{animation:format-appear .24s ease-out}
   @keyframes format-appear{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 }
 /* Confezioni */
@@ -611,6 +611,25 @@ dialog{max-height:94svh;width:min(93vw,480px)}
  .delivery-stop{bottom:10px;right:10px}
 }
 @media(max-width:375px){.delivery-copy{padding:24px 16px 0}.delivery-copy h3{font-size:1.94rem}.delivery-copy .strap:before{width:22px}}
+/* Macinini */
+#sali-e-spezie{padding:clamp(42px,4.7vw,78px) 0 clamp(58px,6.5vw,100px);border-top:1px solid #e8e7de;overflow-anchor:none}
+#macinini .oil-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+#macinini .oil-stage{height:clamp(237px,21vw,328px)}
+#macinini .oil-stage img{height:91%;bottom:4.5%;mix-blend-mode:normal}
+#macinini .oil-stage:before{left:23%;right:21%;height:6%;bottom:3.8%}
+#macinini .product-title{hyphens:auto;text-wrap:balance}
+#detail.grinder-detail .info h2{hyphens:auto;overflow-wrap:anywhere}
+@media(max-width:1099px){
+ #macinini .oil-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #macinini .oil-stage{height:clamp(235px,36vw,324px)}
+}
+@media(max-width:620px){
+ #macinini .oil-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #macinini .oil-stage{height:clamp(187px,55vw,285px)}
+ #macinini .product-title{font-size:clamp(1.05rem,4.6vw,1.4rem)}
+ #macinini .format-toggle{font-size:clamp(1.15rem,5.5vw,1.78rem)}
+ #detail.grinder-detail:not(.zoom) #large{height:clamp(220px,43svh,390px)}
+}
 </style>
 </head>
 <body id="inizio">
@@ -885,7 +904,9 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <div class="oil-links"><a href="#lattine-100" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</a><a href="#lattine-250" data-en="250 ml tin" data-de="250 ml Dose">Lattina 250 ml</a><a href="#marasca-100">Marasca 100 ml</a><a href="#marasca-250">Marasca 250 ml</a><a href="#spray-100">Spray 100 ml</a><a href="#costolata-100">Costolata 100 ml</a><a href="#costolata-250">Costolata 250 ml</a><a href="#tonda-250">Tonda 250 ml</a><a href="#tonda-500">Tonda 500 ml</a></div>
 </details>
 <details class="collection-row"><summary><span data-en="Salts and spices" data-de="Salze und Gewürze">Sali e spezie</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
-<p><span data-en="Mediterranean salt, lemon, chilli and black truffle salts, black pepper, crushed chilli and garlic granules." data-de="Mediterranes Salz, Zitronen-, Chili- und Trüffelsalz, schwarzer Pfeffer, Chiliflocken und Knoblauchgranulat.">Sale mediterraneo, sali al limone, al peperoncino e al tartufo nero, pepe nero, peperoncino frantumato e aglio in granuli.</span></p></details>
+<p><span data-en="Mediterranean salt, Himalayan pink salt, lemon, chilli and black truffle salts, black pepper, Pepe Fantasy, crushed chilli and garlic granules." data-de="Mediterranes Salz, rosa Himalayasalz, Zitronen-, Chili- und Trüffelsalz, schwarzer Pfeffer, Pepe Fantasy, Chiliflocken und Knoblauchgranulat.">Sale mediterraneo, sale rosa dell’Himalaya, sali al limone, al peperoncino e al tartufo nero, pepe nero, Pepe Fantasy, peperoncino frantumato e aglio in granuli.</span></p>
+<div class="oil-links"><a href="#macinino-piccolo" data-en="Small grinder" data-de="Kleine Gewürzmühle">Macinino piccolo</a></div>
+</details>
 <details class="collection-row"><summary><span data-en="Italian specialities" data-de="Italienische Spezialitäten">Specialità alimentari</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
 <p><span data-en="Lemon and truffle blends for spaghetti, seasonings for bruschetta and caprese, and a garlic and chilli mix." data-de="Zitronen- und Trüffelmischungen für Spaghetti, Gewürze für Bruschetta und Caprese sowie eine Knoblauch-Chili-Mischung.">Spaghettata al limone e spaghettata tartufata, preparati per bruschetta e caprese, miscela di aglio e peperoncino.</span></p></details>
 <a class="collection-row go" href="#confezioni"><span data-en="Sets" data-de="Sets">Confezioni</span><svg aria-hidden="true"><use href="#giftmark"/></svg></a>
@@ -1994,6 +2015,86 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 </div>
 </div>
 </section>
+<section id="sali-e-spezie" aria-labelledby="spiceTitle">
+<div class="wrap">
+<div class="giftIntro">
+<p class="strap mini"><span data-en="The La Rocca selection" data-de="Die La Rocca Auswahl">La selezione La Rocca</span></p>
+<h2 id="spiceTitle"><span data-en="Salts and spices" data-de="Salze und Gewürze">Sali e spezie</span></h2>
+</div>
+<div id="macinini">
+<details id="macinino-piccolo" name="formato-macinino">
+<summary class="format-toggle">
+<img src="foto/macinino-piccolo-pepe-fantasy-piccola.webp" alt="" loading="lazy" decoding="async" width="224" height="742">
+<span><span data-en="Small" data-de="Kleine">Macinino</span> <em><span data-en="grinder" data-de="Gewürzmühle">piccolo</span></em></span>
+<span class="format-count" data-en="6 varieties" data-de="6 Sorten">6 gusti</span>
+<span class="format-sign" aria-hidden="true"></span>
+</summary>
+<div class="oil-grid">
+<article id="macinino-piccolo-sale-mediterraneo" style="--tint:#d3e3e7">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" loading="lazy" decoding="async" src="foto/macinino-piccolo-sale-mediterraneo-piccola.webp" data-full="foto/macinino-piccolo-sale-mediterraneo.webp" width="640" height="2120">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="grinder-type" data-en="Small grinder" data-de="Kleine Gewürzmühle">Macinino piccolo</span> · </span><span data-en="Mediterranean salt" data-de="Mediterranes Salz">Sale mediterraneo</span></span>
+</button>
+<ul hidden><li><span data-en="White salt crystals" data-de="Weiße Salzkristalle">Cristalli di sale bianco</span></li></ul>
+</article>
+<article id="macinino-piccolo-sale-rosa-dell-himalaya" style="--tint:#f1d9d3">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" loading="lazy" decoding="async" src="foto/macinino-piccolo-sale-rosa-dell-himalaya-piccola.webp" data-full="foto/macinino-piccolo-sale-rosa-dell-himalaya.webp" width="640" height="2120">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="grinder-type" data-en="Small grinder" data-de="Kleine Gewürzmühle">Macinino piccolo</span> · </span><span data-en="Himalayan pink salt" data-de="Rosa Himalayasalz">Sale rosa dell’Himalaya</span></span>
+</button>
+<ul hidden><li><span data-en="Pink salt crystals" data-de="Rosa Salzkristalle">Cristalli di sale rosa</span></li></ul>
+</article>
+<article id="macinino-piccolo-sale-al-limone" style="--tint:#f3e6b8">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" loading="lazy" decoding="async" src="foto/macinino-piccolo-sale-al-limone-piccola.webp" data-full="foto/macinino-piccolo-sale-al-limone.webp" width="640" height="2120">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="grinder-type" data-en="Small grinder" data-de="Kleine Gewürzmühle">Macinino piccolo</span> · </span><span data-en="Lemon salt" data-de="Zitronensalz">Sale al limone</span></span>
+</button>
+<ul hidden><li><span data-en="Salt flavoured with lemon" data-de="Salz mit Zitrone">Sale aromatizzato al limone</span></li></ul>
+</article>
+<article id="macinino-piccolo-sale-al-peperoncino" style="--tint:#f3d9cd">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" loading="lazy" decoding="async" src="foto/macinino-piccolo-sale-al-peperoncino-piccola.webp" data-full="foto/macinino-piccolo-sale-al-peperoncino.webp" width="640" height="2120">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="grinder-type" data-en="Small grinder" data-de="Kleine Gewürzmühle">Macinino piccolo</span> · </span><span data-en="Chilli salt" data-de="Chilisalz">Sale al peperoncino</span></span>
+</button>
+<ul hidden><li><span data-en="Salt flavoured with chilli" data-de="Salz mit Chili">Sale aromatizzato al peperoncino</span></li></ul>
+</article>
+<article id="macinino-piccolo-pepe-nero" style="--tint:#d2dee5">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" loading="lazy" decoding="async" src="foto/macinino-piccolo-pepe-nero-piccola.webp" data-full="foto/macinino-piccolo-pepe-nero.webp" width="640" height="2120">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="grinder-type" data-en="Small grinder" data-de="Kleine Gewürzmühle">Macinino piccolo</span> · </span><span data-en="Black pepper" data-de="Schwarzer Pfeffer">Pepe nero</span></span>
+</button>
+<ul hidden><li><span data-en="Whole black peppercorns" data-de="Ganze schwarze Pfefferkörner">Pepe nero in grani</span></li></ul>
+</article>
+<article id="macinino-piccolo-pepe-fantasy" style="--tint:#dee5bf">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img alt="" loading="lazy" decoding="async" src="foto/macinino-piccolo-pepe-fantasy-piccola.webp" data-full="foto/macinino-piccolo-pepe-fantasy.webp" width="640" height="2120">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr"><span class="grinder-type" data-en="Small grinder" data-de="Kleine Gewürzmühle">Macinino piccolo</span> · </span><span data-en="Pepe Fantasy" data-de="Pepe Fantasy">Pepe Fantasy</span></span>
+</button>
+<ul hidden><li><span data-en="Mixed whole peppercorns" data-de="Mischung aus ganzen Pfefferkörnern">Miscela di pepi in grani</span></li></ul>
+</article>
+</div>
+</details>
+</div>
+</div>
+</section>
 <section class="contact" id="contatti">
 <div class="wrap">
 <div>
@@ -2223,13 +2324,15 @@ function fill(item){
  const oil=item.closest('.tonda');
  const tin=item.closest('.tins');
  const mar=item.closest('.marasca');
+ const grinder=item.querySelector('.grinder-type');
+ detail.classList.toggle('grinder-detail',!!grinder);
  detail.classList.toggle('mar-detail',!!mar);
  detail.classList.toggle('mar-250-detail',mar?.id==='marasca-250');
  detail.classList.toggle('tin-detail',!!tin);
- detail.classList.toggle('oil-detail',!!oil||!!mar||!!item.closest('.spray, .costolata'));
+ detail.classList.toggle('oil-detail',!!oil||!!mar||!!grinder||!!item.closest('.spray, .costolata'));
  detail.classList.toggle('small-oil',oil?.id==='tonda-250');
  const frame=item.querySelector('.pack-frame');
- const line=tin ? item.querySelector('.tin-type').textContent : item.dataset.line || item.querySelector('.pack-description').textContent;
+ const line=grinder?.textContent || item.querySelector('.tin-type')?.textContent || item.dataset.line || item.querySelector('.pack-description').textContent;
  const name=(item.querySelector('.product-title > [data-en]')||item.querySelector('.product-title')).textContent;
  const full=frame ? name : line+' · '+name;
  $('#productLine').textContent=line;
@@ -2272,7 +2375,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft')moveBy(-1)
 });
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), hero=$('.hero'),flask=$('.flask'),heroArea=$('.scene');
-// Keep the two catalogues independent, including when opening a direct link.
+// Keep the catalogues independent, including when opening a direct link.
 function setupCatalogue(selector,base){
 const formats=all(selector+' > details');
 function linkedFormat(){
@@ -2309,6 +2412,7 @@ openFormatLink();
 }
 setupCatalogue('#oli','#oli');
 setupCatalogue('#results','#confezioni');
+setupCatalogue('#macinini','#sali-e-spezie');
 const sections=all('main>section[id]'),links=all('.nav a');
 let wait=false,lastId='';
 function refresh(){
@@ -2316,6 +2420,7 @@ function refresh(){
  const top=$('.top').offsetHeight;
  let id='';
  for(const section of sections)if(section.getBoundingClientRect().top<=top+65)id=section.id;
+ if(id==='sali-e-spezie')id='prodotti';
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)id='contatti';
  if(id!==lastId){lastId=id;links.forEach(l=>{if(l.hash==='#'+id)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')})}
  const pos=hero.getBoundingClientRect();
