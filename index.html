@@ -7,7 +7,7 @@
 <link rel="preload" as="image" type="image/webp" href="foto/copertina-toscana.webp" media="(min-width:701px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="foto/copertina-toscana-verticale.webp" media="(max-width:700px)" fetchpriority="high">
 <title>LA ROCCA OLIO | Sapori in tavola</title>
-<meta name="description" content="La Rocca Olio a Barberino Tavarnelle, in Toscana. Oli Tonda da 500 e 250 ml, Marasca da 250 e 100 ml, Spray da 100 ml, Costolata da 250 ml, Lattina da 250 e 100 ml, sali e spezie. Scopri le confezioni di oli in bottiglia e in latta e le Specialità d’Autore con due macinini.">
+<meta name="description" content="La Rocca Olio a Barberino Tavarnelle, in Toscana. Oli Tonda da 500 e 250 ml, Marasca da 250 e 100 ml, Spray da 100 ml, Costolata da 250 e 100 ml, Lattina da 250 e 100 ml, sali e spezie. Scopri le confezioni di oli in bottiglia e in latta e le Specialità d’Autore con due macinini.">
 <style>
 :root{--ink:#212c22;--olive:#626d3c;--paper:#faf9f4;--line:#d5d7c9;--bar:86px;--serif:'Iowan Old Style','Palatino Linotype','Times New Roman',serif;--pad:clamp(20px,6.6vw,112px)}
 *{box-sizing:border-box}
@@ -334,7 +334,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 .format-toggle>img{height:clamp(58px,5.25vw,76px);width:auto;justify-self:center;mix-blend-mode:multiply}
 #lattine-100 .format-toggle>img{height:clamp(38px,3.55vw,52px)}
 #lattine-250 .format-toggle>img{height:clamp(51px,4.7vw,68px)}
-#marasca-100 .format-toggle img,#tonda-250 .format-toggle>img{height:clamp(49px,4.4vw,63px)}
+#costolata-100 .format-toggle img,#marasca-100 .format-toggle img,#tonda-250 .format-toggle>img{height:clamp(49px,4.4vw,63px)}
 .format-toggle em{color:var(--olive)}
 .format-count{font:400 clamp(.95rem,1.15vw,1.1rem)/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;color:#586249;white-space:nowrap}
 .format-sign{display:grid;place-items:center;width:36px;height:36px;border:1px solid #bec5b0;border-radius:50%;color:#465739;transition:background .22s,color .22s}
@@ -353,7 +353,7 @@ dialog{max-height:94svh;width:min(93vw,480px)}
   .format-toggle>img{height:50px}
   #lattine-100 .format-toggle>img{height:34px}
   #lattine-250 .format-toggle>img{height:45px}
-  #marasca-100 .format-toggle img,#tonda-250 .format-toggle>img{height:42px}
+  #costolata-100 .format-toggle img,#marasca-100 .format-toggle img,#tonda-250 .format-toggle>img{height:42px}
   .format-count{font-size:.84rem}
   .format-sign{width:29px;height:29px}
   .format-sign:before,.format-sign:after{width:13px}
@@ -466,7 +466,11 @@ dialog{max-height:94svh;width:min(93vw,480px)}
  :is(.marasca,.spray,.costolata) .plus{width:22px;height:22px;right:4px;top:4px}
  :is(.marasca,.spray,.costolata) .plus svg{width:14px;height:14px}
 }
-/* Marasca e Costolata 250 ml. Confronto tra le due Marasca */
+/* Costolata 100 ml, in scala con la 250 ml */
+#costolata-100 .oil-stage{height:clamp(229px,20.06vw,320.9px)}
+@media(max-width:1159px){#costolata-100 .oil-stage{height:clamp(242.4px,36.7vw,365.3px)}}
+@media(max-width:620px){#costolata-100 .oil-stage{height:clamp(174px,54.63vw,296.2px)}}
+/* Marasca e Costolata, confronto dei formati */
 :is(#marasca-250,#costolata-250) .oil-stage{height:clamp(268px,23.5vw,376px)}
 :is(#marasca-250,#costolata-250) .oil-stage img{height:92%;bottom:4.15%}
 @media(max-width:1159px){:is(#marasca-250,#costolata-250) .oil-stage{height:clamp(284px,43vw,428px)}}
@@ -477,6 +481,8 @@ dialog{max-height:94svh;width:min(93vw,480px)}
 #marFormats img{position:absolute;width:auto;max-width:none;transform:translateX(-50%)}
 #marFormats img:first-child{left:25%;bottom:-2.49%;height:72.96%}
 #marFormats img:last-child{left:75%;bottom:-3.01%;height:105.57%}
+#marFormats.costolata-pair img:first-child{bottom:-2.72%;height:89.52%}
+#marFormats.costolata-pair img:last-child{bottom:-2.77%;height:104.91%}
 #marFormats figcaption{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:12px;color:#465739;font-size:.95rem;line-height:1.3}
 #detail.mar-250-detail .mar-mark{display:none}
 #detail.mar-250-detail .bottle-mark{display:block}
@@ -876,7 +882,7 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <div>
 <details class="collection-row"><summary><span data-en="Oils and flavoured dressings" data-de="Öle und Würzöle">Oli e condimenti aromatizzati</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
 <p><span data-en="Extra virgin olive oil and dressings with lemon, basil, chilli, garlic, garlic and chilli, black or white truffle, or porcini mushrooms." data-de="Natives Olivenöl extra und Würzöle mit Zitrone, Basilikum, Chili, Knoblauch, Knoblauch und Chili, schwarzem oder weißem Trüffel oder Steinpilzen.">Olio extra vergine di oliva e condimenti al limone, al basilico, al peperoncino, all’aglio, all’aglio e peperoncino, al tartufo nero, al tartufo bianco e al fungo porcino.</span></p>
-<div class="oil-links"><a href="#lattine-100" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</a><a href="#lattine-250" data-en="250 ml tin" data-de="250 ml Dose">Lattina 250 ml</a><a href="#marasca-100">Marasca 100 ml</a><a href="#marasca-250">Marasca 250 ml</a><a href="#spray-100">Spray 100 ml</a><a href="#costolata-250">Costolata 250 ml</a><a href="#tonda-250">Tonda 250 ml</a><a href="#tonda-500">Tonda 500 ml</a></div>
+<div class="oil-links"><a href="#lattine-100" data-en="100 ml tin" data-de="100 ml Dose">Lattina 100 ml</a><a href="#lattine-250" data-en="250 ml tin" data-de="250 ml Dose">Lattina 250 ml</a><a href="#marasca-100">Marasca 100 ml</a><a href="#marasca-250">Marasca 250 ml</a><a href="#spray-100">Spray 100 ml</a><a href="#costolata-100">Costolata 100 ml</a><a href="#costolata-250">Costolata 250 ml</a><a href="#tonda-250">Tonda 250 ml</a><a href="#tonda-500">Tonda 500 ml</a></div>
 </details>
 <details class="collection-row"><summary><span data-en="Salts and spices" data-de="Salze und Gewürze">Sali e spezie</span><svg aria-hidden="true"><use href="#plusmark"/></svg></summary>
 <p><span data-en="Mediterranean salt, lemon, chilli and black truffle salts, black pepper, crushed chilli and garlic granules." data-de="Mediterranes Salz, Zitronen-, Chili- und Trüffelsalz, schwarzer Pfeffer, Chiliflocken und Knoblauchgranulat.">Sale mediterraneo, sali al limone, al peperoncino e al tartufo nero, pepe nero, peperoncino frantumato e aglio in granuli.</span></p></details>
@@ -1382,6 +1388,106 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
 </span>
 <span class="product-title"><span class="sr">Spray 100 ml · </span><span data-en="Porcini mushroom" data-de="Steinpilz">Fungo porcino</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+</div>
+</details>
+<details class="costolata" id="costolata-100" name="formato-olio">
+<summary class="format-toggle">
+<img src="foto/costolata-100-extravergine-piccola.webp" alt="" loading="lazy" decoding="async">
+<span id="titolo-costolata-100">Costolata <em>100 ml</em></span>
+<span class="format-count" data-en="9 flavours" data-de="9 Sorten">9 gusti</span>
+<span class="format-sign" aria-hidden="true"></span>
+</summary>
+<div class="oil-grid">
+<article data-line="Costolata 100 ml" id="costolata-100-extravergine" style="--tint:#e1e2c7">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/costolata-100-extravergine-piccola.webp" data-full="foto/costolata-100-extravergine.webp" width="540" height="2172" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Costolata 100 ml · </span><span data-en="Extra virgin olive oil" data-de="Natives Olivenöl extra">Extravergine</span></span>
+</button>
+<ul hidden><li><span data-en="100% Italian extra virgin olive oil" data-de="100 % italienisches natives Olivenöl extra">Olio extra vergine di oliva 100% italiano</span></li></ul>
+</article>
+<article data-line="Costolata 100 ml" id="costolata-100-peperoncino" style="--tint:#f3d9cd">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/costolata-100-peperoncino-piccola.webp" data-full="foto/costolata-100-peperoncino.webp" width="540" height="2172" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Costolata 100 ml · </span><span data-en="Chilli" data-de="Chili">Peperoncino</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Costolata 100 ml" id="costolata-100-basilico" style="--tint:#dce5c5">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/costolata-100-basilico-piccola.webp" data-full="foto/costolata-100-basilico.webp" width="540" height="2172" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Costolata 100 ml · </span><span data-en="Basil" data-de="Basilikum">Basilico</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Costolata 100 ml" id="costolata-100-limone" style="--tint:#f6e8ba">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/costolata-100-limone-piccola.webp" data-full="foto/costolata-100-limone.webp" width="540" height="2172" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Costolata 100 ml · </span><span data-en="Lemon" data-de="Zitrone">Limone</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Costolata 100 ml" id="costolata-100-aglio" style="--tint:#eddcea">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/costolata-100-aglio-piccola.webp" data-full="foto/costolata-100-aglio.webp" width="540" height="2172" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Costolata 100 ml · </span><span data-en="Garlic" data-de="Knoblauch">Aglio</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Costolata 100 ml" id="costolata-100-aglio-e-peperoncino" style="--tint:#e2e7c9">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/costolata-100-aglio-e-peperoncino-piccola.webp" data-full="foto/costolata-100-aglio-e-peperoncino.webp" width="540" height="2172" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Costolata 100 ml · </span><span data-en="Garlic and chilli" data-de="Knoblauch und Chili">Aglio e peperoncino</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Costolata 100 ml" id="costolata-100-tartufo-nero" style="--tint:#e7d8c6">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/costolata-100-tartufo-nero-piccola.webp" data-full="foto/costolata-100-tartufo-nero.webp" width="540" height="2172" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Costolata 100 ml · </span><span data-en="Black truffle" data-de="Schwarzer Trüffel">Tartufo nero</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Costolata 100 ml" id="costolata-100-tartufo-bianco" style="--tint:#efe2cc">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/costolata-100-tartufo-bianco-piccola.webp" data-full="foto/costolata-100-tartufo-bianco.webp" width="540" height="2172" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Costolata 100 ml · </span><span data-en="White truffle" data-de="Weißer Trüffel">Tartufo bianco</span></span>
+</button>
+<ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
+</article>
+<article data-line="Costolata 100 ml" id="costolata-100-fungo-porcino" style="--tint:#d6e5f1">
+<button type="button" class="open-oil" aria-haspopup="dialog">
+<span class="oil-stage">
+<img loading="lazy" alt="" src="foto/costolata-100-fungo-porcino-piccola.webp" data-full="foto/costolata-100-fungo-porcino.webp" width="540" height="2172" decoding="async" fetchpriority="low">
+<span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plusmark"/></svg></span>
+</span>
+<span class="product-title"><span class="sr">Costolata 100 ml · </span><span data-en="Porcini mushroom" data-de="Steinpilz">Fungo porcino</span></span>
 </button>
 <ul hidden><li><span data-en="Extra virgin olive oil-based dressing" data-de="Würzöl auf Basis von nativem Olivenöl extra">Condimento a base di olio extravergine di oliva</span></li></ul>
 </article>
@@ -2032,9 +2138,11 @@ let pairSmall;
 function showPair(state){
  const isTin=!!current?.closest('.tins');
  const isMar=!!current?.closest('#marasca-100');
- const isMar250=!!current?.closest('#marasca-250');
- pair.hidden=!state||isTin||isMar||isMar250;
- marSizes.hidden=!state||!isMar250;
+ const isCostolata=!!current?.closest('.costolata');
+ const sameLine=isCostolata||!!current?.closest('#marasca-250');
+ pair.hidden=!state||isTin||isMar||sameLine;
+ marSizes.hidden=!state||!sameLine;
+ marSizes.classList.toggle('costolata-pair',isCostolata);
  tinPair.hidden=!state||!isTin;
  marPair.hidden=!state||!isMar;
  zoom.hidden=state;
@@ -2043,15 +2151,17 @@ function showPair(state){
  show.hidden=state||isMar;
  hide.hidden=!state;
  withTin.hidden=state||!isMar;
- if(isMar250){
-   const line=state?'Marasca 100 ml + 250 ml':current.dataset.line;
+ if(sameLine){
+   const family=isCostolata?'Costolata':'Marasca';
+   const line=state?family+' 100 ml + 250 ml':current.dataset.line;
    const name=$('#productName').textContent;
    $('#productLine').textContent=line;
    $('#ask').href='mailto:romano.larocca@gmail.com?subject='+encodeURIComponent('La Rocca | '+line+' · '+name);
    if(state){
-     const slug=current.id.slice('marasca-250-'.length);
-     $('#marSmall').src=$('#marasca-100-'+slug+' img').dataset.full;
-     $('#marLarge').src=current.querySelector('img').dataset.full;
+     const slug=current.id.slice(current.closest('details').id.length+1);
+     const prefix='#'+family.toLowerCase()+'-';
+     $('#marSmall').src=$(prefix+'100-'+slug+' img').dataset.full;
+     $('#marLarge').src=$(prefix+'250-'+slug+' img').dataset.full;
    }
    return;
  }
@@ -2139,7 +2249,7 @@ function fill(item){
  });
  $('#count').textContent=(active.indexOf(item)+1)+' / '+active.length;
  $('#ask').href='mailto:romano.larocca@gmail.com?subject='+encodeURIComponent('La Rocca | '+full);
- compare.hidden=!(oil||tin||mar);
+ compare.hidden=!(oil||tin||mar||item.closest('.costolata'));
  showPair(!compare.hidden && compare.getAttribute('aria-expanded')==='true');
 }
 function moveBy(step){fill(active[(active.indexOf(current)+step+active.length)%active.length])}
