@@ -1,0 +1,373 @@
+'use strict';
+const $ = selector => document.querySelector(selector);
+const root = $('#catalogo'), dialog = $('#viewer'), view = $('#modal-body');
+const sections = {oli:'Oli e condimenti',confezioni:'Confezioni',spezie:'Sali e spezie'};
+const phone = matchMedia('(max-width:750px)');
+const icons = id => '<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const byId = Object.fromEntries(catalogo.map(x=>[x.id,x]));
+const series = {
+  'lattine-100':['#efdbad',[3,1,2,0]],
+  'lattine-250':['#cdd9be',[2,0,7,3]],
+  'marasca-100':['#eed2bf',[4,1,3,2,0]],
+  'marasca-250':['#cddde0',[8,6,7,0,2]],
+  'spray-100':['#ecdfb5',[2,3,5,1,6]],
+  'costolata-100':['#d4d8bd',[3,2,4,5,7]],
+  'costolata-250':['#edcebc',[2,1,0,3,4]],
+  'tonda-250':['#e5dcc5',[7,6,3,2,4]],
+  'tonda-500':['#d6debf',[1,0,3,2,6]],
+  'trio':['#e6d6bb',[0]],formati:['#e4dfc9',[0]],'confe-5':['#ccdabe',[0]],
+  'confe-4':['#dad5c9',[0]],'confe-6':['#efd1bc',[0]],duo:['#d1dcbf',[3]],
+  'macinino-piccolo':['#d1dfe4',[1,0,4,3,2]],
+  'macinino-grande':['#eeddb8',[3,2,0,1,5]],lagrattina:['#d4ddbd',[0,5,1,2,4]]
+};
+let active=null, scrollTop=0;
+const lines = (s)=>s.replace(/ (\d+ ml|\d+|d’Autore|grande|piccolo)$/, ' <em>$1</em>');
+const isMetal = d=>d.id.startsWith('lattine');
+const isTonda = d=>d.id.startsWith('tonda');
+const isPack = d=>d.type==='confezioni';
+const wide = d=>isPack(d) && d.items[0].style;
+const rounded = d => d.id==='tonda-250';
+const escapeText = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const cachedSmall = new Map();
+let modelPromise;
+// Reuse the catalogue's 250 ml Tonda profile and its matching label coordinates.
+function smallPhoto(item) {
+  if(!item.print) return Promise.resolve(item.file);
+  if(cachedSmall.has(item.file)) return cachedSmall.get(item.file);
+  const load = async src=>{const img =new Image(); img.src=src; await img.decode(); return img};
+  modelPromise ||= load('foto/tonda-250.webp');
+  const result=Promise.all([modelPromise,load(item.file)]).then(([model,img])=>{
+    const surface=document.createElement('canvas'); surface.width=600; surface.height=1536;
+    const c=surface.getContext('2d');
+    c.fillStyle='#fff';c.fillRect(0,0,600,1536);
+    c.drawImage(model,0,98,793,610,16,75,568,437);
+    for(let y=512;y<766;y++){
+      const t=Math.min(1,(y-512)/108), w=568+98*t*t*(3-2*t);
+      c.drawImage(model,0,708+(y-512)*310/254,793,310/254,(600-w)/2,y,w,1);
+    }
+    const [left,seam,width,base]=item.print.split(' ').map(Number);
+    c.drawImage(img,left-10,seam,width+20,base-seam,50-5000/width,766,500+10000/width,720);
+    return new Promise(resolve=>surface.toBlob(b=>resolve(b?URL.createObjectURL(b):item.file),'image/png'));
+  }).catch(()=>item.file);
+  cachedSmall.set(item.file,result);
+  return result;
+}
+const fitting = new IntersectionObserver(entries=>{
+  for (const e of entries) if(e.isIntersecting){
+    fitting.unobserve(e.target);
+    const p=byId['tonda-250'].items[Number(e.target.dataset.small)];
+    smallPhoto(p).then(url=>{e.target.src=url});
+  }
+},{rootMargin:'250px'});
+function fit(el){el.querySelectorAll('img[data-small]').forEach(img=>fitting.observe(img))}
+function photo(line,i,size,full=false,priority=false){
+  const item=line.items[i];
+  const kind=isMetal(line)?'metal':isTonda(line)?'tonda':isPack(line)?'pack':'clear';
+  const ratio=isMetal(line)?'--ratio:'+(line.id==='lattine-100'?1.25:1.63)+';':'';
+  const model=item.print?' data-small="'+i+'"':'';
+  const img='<img draggable="false" alt="" src="'+(full?item.full:item.file)+'" '+(priority||full?'':'loading="lazy"')+model+'>';
+  return '<span class="item '+kind+(rounded(line)?' small':'')+'" style="--size:'+size+';'+ratio+(item.style||'')+'"><span class="cut">'+img+'</span></span>';
+}
+function size(line,mode,number) {
+  const band=mode==='fasce', compact=band&&phone.matches, solo=mode==='solo';
+  const pct=(h,w)=>'min('+h+'cqh,'+w+'cqw)';
+  if(isPack(line)){
+    const ratio=Number(line.items[0].style?.match(/ratio:(\d+)/)?.[1]||4)/Number(line.items[0].style?.match(/ratio:\d+\/(\d+)/)?.[1]||5);
+    return pct(wide(line)?68:78,(band?(compact?50:52):85)/ratio);
+  }
+  if(isMetal(line)){
+    const little=line.id==='lattine-100';
+    if(solo)return little?pct(66,92):pct(76,120);
+    // One shared width, and a common baseline, for both tin heights.
+    const ratio=little?1.25:1.63;
+    return band?pct(44.5*ratio,(compact?24:18)*ratio):pct(46*ratio,39*ratio);
+  }
+  if(isTonda(line)){
+    const adj=rounded(line)?.86:1;
+    if(solo)return pct(86*adj,164);
+    if(band)return pct(86*adj,compact?40:28);
+    return pct(86*adj,67);
+  }
+  const widths={'marasca-100':.333,'marasca-250':.25,'spray-100':.261,'costolata-100':.249,'costolata-250':.284,'macinino-piccolo':.302,'macinino-grande':.286,'lagrattina':.304};
+  const proportion={'marasca-100':.88,'costolata-100':.86,'macinino-piccolo':.85};
+  return pct(86*(proportion[line.id]||1), (band?(compact?15.8:10.45):solo?64:27.2)/widths[line.id]);
+}
+function stage(line,mode,index=0,full=false){
+  const [color,all]=series[line.id], solo=mode==='solo', band=mode==='fasce';
+  const n=solo||isPack(line)?1:isMetal(line)?(band&&!phone.matches?3:2):band&&!phone.matches&&!isTonda(line)?5:3;
+  const selection=solo?[index]:n===5?[all[3],all[0],all[1],all[2],all[4]]:all.slice(0,n);
+  const h=size(line,mode,n);
+  const tint=solo?line.items[index].color:color;
+  return '<span class="stage group-'+n+'" style="--tint:'+tint+'"><span class="arrangement">'+selection.map(i=>photo(line,i,h,full,solo||catalogo.indexOf(line)<3)).join('')+'</span></span>';
+}
+
+let locale='it';
+const original=JSON.parse(JSON.stringify(catalogo));
+const t=s=>locale==='it'?s:lingue[s]?.[locale==='en'?0:1]||s;
+const spans=Array.from(document.querySelectorAll('[data-en]')).map(el=>[el,el.textContent]);
+function language(code){
+  locale=code;
+  document.documentElement.lang=code;
+  $('#short').textContent=code.toUpperCase();
+  for(const [el,it] of spans)el.textContent=el.dataset[code]||it;
+  $('#prodotti').setAttribute('aria-label',t('Prodotti'));
+  $('.jump').setAttribute('aria-label',t('Catalogo'));
+  $('.close').setAttribute('aria-label',t('Chiudi'));
+  catalogo.forEach((line,i)=>{
+    const source=original[i];
+    for(const key of ['name','count','intro'])line[key]=t(source[key]);
+    line.items.forEach((item,j)=>{
+      item.name=t(source.items[j].name);
+      item.contains=source.items[j].contains.map(t);
+    });
+  });
+  draw();
+  refresh();
+}
+function card(line){
+  const label=t(line.items.length===1?'Dettagli':'Scopri');
+  return '<button class="line" id="'+line.id+'" data-line="'+line.id+'" aria-haspopup="dialog">'+stage(line,'fasce')+
+    '<span class="legend"><span class="legends"><span class="title">'+lines(line.name)+'</span><span class="count">'+line.count+'</span></span><span class="circle" aria-hidden="true" data-caption="'+label+'">'+icons('plus')+'</span></span></button>';
+}
+
+function compareButton(context){
+  return '<button class="compare-btn" data-compare="'+context+'">'+icons('compare')+t('Confronta i modelli')+'</button>';
+}
+function draw(){
+  root.querySelectorAll('[data-small]').forEach(el=>fitting.unobserve(el));
+  root.querySelectorAll(':scope>section').forEach(el=>el.remove());
+  const desc=descrizioni.map(d=>d[['it','en','de'].indexOf(locale)]);
+  for(const [type,name] of Object.entries(sections)){
+    const id=type==='spezie'?'sali-e-spezie':type;
+    const shortcut=type==='confezioni'?'':compareButton(type);
+    const info=shortcut?'<p class="blurb">'+desc[type==='oli'?0:1]+'</p>':'';
+    const extra=type==='spezie'?'<div class="other"><h3>'+t('Specialità alimentari')+'</h3><p>'+desc[2]+'</p></div>':'';
+    const cards=catalogo.filter(x=>x.type===type).map(card).join('');
+    root.insertAdjacentHTML('beforeend','<section id="'+id+'" aria-labelledby="'+id+'-title"><div class="intro"><div><p class="eyebrow">'+t('La selezione La Rocca')+'</p><h2 id="'+id+'-title">'+t(name)+'</h2></div><div class="tools">'+shortcut+'</div></div>'+info+'<div class="collection" data-type="'+type+'">'+cards+'</div>'+extra+'</section>');
+  }
+  fit(root);
+}
+phone.addEventListener('change',draw);
+let selected=0;
+function listing(line,restoreIndex) {
+  const items=line.items.map((item,i)=>'<button class="variant" data-index="'+i+'">'+stage(line,'solo',i)+'<span class="variant-name">'+item.name+'</span></button>').join('');
+  const explanation=line.intro?'<p class="description">'+line.intro+'</p>':'';
+  view.innerHTML='<div class="listing"><p class="eyebrow">'+line.count+'</p><div class="list-head"><h2 id="modal-title">'+lines(line.name)+'</h2>'+(isPack(line)?'':compareButton('listing'))+'</div>'+explanation+'<div class="variants">'+items+'</div></div>';
+  fit(view);
+  if(restoreIndex!=null){
+    dialog.scrollTop=scrollTop;
+    view.querySelectorAll('.variant')[restoreIndex].focus({preventScroll:true});
+  }else dialog.scrollTop=0;
+}
+function details(line,index) {
+  const item=line.items[index], many=line.items.length>1;
+  const name=many?item.name:line.name;
+  const caption=many?line.name:line.count;
+  const contents=isPack(line)?'<p>'+line.intro+'</p><ul>'+item.contains.map(t=>'<li>'+escapeText(t)+'</li>').join('')+'</ul>':'<p>'+item.contains.map(escapeText).join(' · ')+'</p>';
+
+  selected=index;
+  const subject=encodeURIComponent(t('Richiedi informazioni')+' · '+line.name+(many?' · '+item.name:''));
+  const back=many?'<button class="back" data-return="'+index+'">'+icons('griglia')+t(isPack(line)?'Tutte le varianti':'Tutti i gusti')+'</button>':'';
+  const pager=many?'<div class="pager"><button data-go="-1">‹ '+t('Precedente')+'</button><span>'+(index+1)+' / '+line.items.length+'</span><button data-go="1">'+t('Successiva')+' ›</button></div>':'';
+  const shot='<div class="shot">'+stage(line,'solo',index,true)+'<button class="magnify circle" aria-label="'+t('Ingrandisci')+'">'+icons('lens')+'</button></div>';
+  view.innerHTML='<div class="details">'+shot+'<div class="info"><p class="eyebrow">'+caption+'</p><h2 id="modal-title" tabindex="-1">'+name+'</h2>'+contents+
+    (isPack(line)?'':compareButton(index))+
+    '<a class="cta" href="mailto:romano.larocca@gmail.com?subject='+subject+'">'+icons('lettera')+t('Richiedi informazioni')+'</a>'+back+pager+'</div></div>';
+  fit(view);
+  dialog.scrollTop=0;
+  if(dialog.open)$('#modal-title').focus({preventScroll:true});
+}
+root.addEventListener('click',e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  if(button.hasAttribute('data-compare')){
+    const type=button.dataset.compare;
+    openComparison(byId[type==='oli'?'lattine-100':'macinino-piccolo'],type);
+    return;
+  }
+  active=byId[button.dataset.line];
+  if(!active)return;
+  if(active.items.length>1)listing(active);else details(active,0);
+  dialog.showModal();
+  dialog.scrollTop=0;
+});
+dialog.addEventListener('click',e=>{
+  if(e.target===dialog||e.target.closest('.close')){dialog.close();return}
+
+  const shot=e.target.closest('.shot');
+  if(shot){
+    const big=shot.classList.toggle('big');
+    shot.querySelector('button').setAttribute('aria-label',t(big?'Riduci':'Ingrandisci'));
+    dialog.scrollTop=0;
+    shot.scrollLeft=big?(shot.scrollWidth-shot.clientWidth)/2:0;
+    shot.scrollTop=big?(shot.scrollHeight-shot.clientHeight)/2:0;
+    return;
+  }
+  const go=e.target.closest('[data-go]');
+  if(go){step(Number(go.dataset.go));return}
+  const button=e.target.closest('button');
+  if(!button)return;
+  if(button.hasAttribute('data-compare')){
+    openComparison(active,button.dataset.compare);
+  }else if(button.hasAttribute('data-resume')){
+    resumeComparison();
+  }else if(button.hasAttribute('data-index')){
+    scrollTop=dialog.scrollTop;
+    details(active,Number(button.dataset.index));
+  }else if(button.hasAttribute('data-return'))listing(active,Number(button.dataset.return));
+});
+dialog.addEventListener('close',()=>{view.replaceChildren()});
+
+function step(delta){details(active,(selected+delta+active.items.length)%active.items.length)}
+dialog.addEventListener('keydown',e=>{
+  if(view.querySelector('.pager')&&!view.querySelector('.big')&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();
+    step(e.key==='ArrowLeft'?-1:1);
+  }
+});
+// Matched product families open as pairs. Any two models with a shared flavour can be selected.
+const pairs=[
+  ['lattine-100','lattine-250'],['marasca-100','marasca-250'],
+  ['costolata-100','costolata-250'],['tonda-250','tonda-500'],
+  ['macinino-piccolo','macinino-grande'],['marasca-100','spray-100'],
+  ['macinino-grande','lagrattina']
+];
+// Relative visible height, photo aspect ratio, visible fraction, unprinted lower margin.
+// Heights are illustrative and follow the existing paired photography.
+const profiles={
+  'lattine-100':[.364,1/1.25,1,0],
+  'lattine-250':[.364*1.63/1.25,1/1.63,1,0],
+  'marasca-100':[.681,1/3,.933,.034],
+  'marasca-250':[1,.25,.949,.028],
+  'spray-100':[.818,360/1380,.956,.021],
+  'costolata-100':[.85,540/2172,.949,.03],
+  'costolata-250':[1,624/2200,.953,.026],
+  'tonda-250':[.902,600/1536,.918,.034],
+  'tonda-500':[1.1,599/1536,.918,.034],
+  'macinino-piccolo':[.741,640/2120,.954,.023],
+  'macinino-grande':[1,640/2240,.947,.027],
+  'lagrattina':[1,680/2240,.947,.027]
+};
+let comparison;
+function picker(key,label,options,selected) {
+  const list=options.map(({value,name})=>'<option value="'+escapeText(value)+'"'+(value===selected?' selected':'')+'>'+escapeText(name)+'</option>').join('');
+  return '<label class="picker" data-key="'+key+'"><span>'+escapeText(options.find(o=>o.value===selected).name)+'</span>'+icons('down')+'<select aria-label="'+label+'" name="'+key+'">'+list+'</select></label>';
+}
+function openComparison(line,source){
+  const fromCard=/^\d+$/.test(source);
+  const initial=fromCard?Number(source):line.type==='oli'?3:0;
+  comparison={ids:[...pairs.find(p=>p.includes(line.id))],taste:line.items[initial].name,source,type:line.type,scroll:dialog.scrollTop};
+  const back=fromCard?t('Torna al prodotto'):source==='listing'?t('Tutti i gusti'):'';
+  view.innerHTML='<div class="comparison"><p class="eyebrow">'+t(sections[line.type])+'</p>'+
+    '<div class="compare-top"><h2 id="modal-title" tabindex="-1">' +t('Confronta i modelli')+'</h2><div class="taste-pick"></div></div>'+
+    '<div class="stage pair-stage" aria-live="polite" aria-atomic="true"></div><div class="pick-models"></div>'+
+    '<div class="pair-info">'+(back?'<button class="back" data-resume>'+icons('griglia')+back+'</button>':'')+
+    '<span>' +t('Proporzioni indicative')+'</span></div></div>';
+  renderComparison();
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+  $('#modal-title').focus({preventScroll:true});
+}
+function renderComparison(focus){
+  const {type,ids,taste}=comparison;
+  const models=ids.map(id=>byId[id]);
+  const flavours=models[0].items.filter(f=>models[1].items.some(other=>other.name===f.name));
+  const options=catalogo.filter(l=>l.type===type && l.items.some(f=>f.name===taste)).map(l=>({value:l.id,name:l.name}));
+  const scene=view.querySelector('.pair-stage');
+  const geometry=ids.map(id=>profiles[id]);
+  const tallest=Math.max(...geometry.map(g=>g[0]));
+  const widest=Math.max(...geometry.map(([h,ratio,visible])=>h*ratio/visible));
+  const current=flavours.find(f=>f.name===taste);
+  scene.style.setProperty('--tint',current.color);
+  scene.querySelectorAll('img[data-small]').forEach(img=>fitting.unobserve(img));
+  scene.innerHTML=models.map((line,i)=>{
+    const idx=line.items.findIndex(item=>item.name===taste);
+    const [h,,visible,inset]=geometry[i];
+    const scale=h/visible;
+    const size='min('+(scale/tallest*81)+'cqh,'+(scale/widest*39)+'cqw)';
+    return '<span class="pair-model" style="--inset:'+(inset*100)+'%">'+photo(line,idx,size,true)+'</span>';
+  }).join('')+'<span class="sr">'+escapeText(taste)+' · '+models.map(l=>l.name).join(' · ')+'</span>';
+  const picks=view.querySelector('.pick-models');
+  picks.innerHTML=ids.map((id,i)=>picker('model'+i,i?t('Modello a destra'):t('Modello a sinistra'),options,id)).join('');
+  view.querySelector('.taste-pick').innerHTML='<span>' +t('Gusto')+'</span>'+picker('flavour',t('Gusto'),flavours.map(item=>({value:item.name,name:item.name})),taste);
+  fit(scene);
+  if(focus)view.querySelector('select[name="'+focus+'"]').focus({preventScroll:true});
+}
+view.addEventListener('change',e=>{
+  const select=e.target.closest('.comparison select');
+  if(!select)return;
+  const {name,value}=select;
+  const {ids}=comparison;
+  if(name==='flavour')comparison.taste=value;
+  else{
+    const side=name==='model0'?0:1;
+    if(value===ids[1-side])ids.reverse();
+    else ids[side]=value;
+  }
+  renderComparison(name);
+});
+function resumeComparison(){
+  const {source,scroll}=comparison;
+  if(source==='listing')listing(active);
+  else details(active,Number(source));
+  dialog.scrollTop=scroll;
+  view.querySelector('.compare-btn')?.focus({preventScroll:true});
+}
+
+const nav=$('#nav'),toggle=$('#toggle'),hero=$('.hero'),flask=$('.flask'),heroArea=$('.scene');
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+function menu(open){
+  nav.classList.toggle('show',open);
+  toggle.setAttribute('aria-expanded',String(open));
+}
+document.addEventListener('click',e=>menu(toggle.contains(e.target)&&!nav.classList.contains('show')));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&nav.classList.contains('show')){menu(false);toggle.focus()}
+});
+function highlight(selector,top){
+  const links=Array.from(document.querySelectorAll(selector));
+  let current=links.filter(a=>document.getElementById(a.hash.slice(1)).getBoundingClientRect().top<=top).pop();
+  if(selector==='.nav a'&&innerHeight+scrollY>=document.documentElement.scrollHeight-2)current=links.at(-1);
+  for(const a of links){
+    if(current===a)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+}
+let wait=false;
+function refresh(){
+  wait=false;
+  const top=$('.top').offsetHeight;
+  highlight('.nav a',top+65);
+  highlight('.jump a',top+$('.jump').offsetHeight+65);
+ const pos=hero.getBoundingClientRect();
+ const delta=reduced.matches?0:Math.min(Math.max(0,(top-pos.top)/pos.height),1);
+ flask.style.setProperty('--shift',(delta*21)+'px');
+ flask.style.setProperty('--turn',(-delta*11)+'deg');
+ flask.style.setProperty('--scale',1+delta*.052);
+}
+function onScroll(){if(!wait){wait=true;requestAnimationFrame(refresh)}}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);addEventListener('load',onScroll);
+heroArea.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||reduced.matches)return;
+ let rect=heroArea.getBoundingClientRect();
+ flask.style.setProperty('--spin',(((e.clientX-rect.left)/rect.width-.5)*24)+'deg')
+});
+heroArea.addEventListener('pointerleave',()=>flask.style.removeProperty('--spin'));
+
+$('#lang').addEventListener('change',e=>language(e.target.value));
+language($('#lang').value);
+function followAnchor(initial=false){
+  const slug=location.hash.slice(1);
+  if(!slug)return;
+  const id=({spezie:'sali-e-spezie',macinini:'sali-e-spezie',results:'confezioni',fasce:'prodotti',griglia:'prodotti'})[slug]||aliases[slug]?.[0]||slug;
+  const line=byId[id]||catalogo.find(l=>l.items.some(item=>item.id===id));
+  if(line&&line.items){
+    active=line;
+    document.getElementById(line.id).scrollIntoView({behavior:'instant',block:'center'});
+    const pos=line.items.findIndex(item=>item.id===id);
+    if(pos>=0||line.items.length===1)details(line,Math.max(0,pos));else listing(line);
+    if(!dialog.open)dialog.showModal();
+  }else if(initial||id!==slug)document.getElementById(id)?.scrollIntoView({behavior:'instant'});
+}
+window.addEventListener('hashchange',()=>followAnchor());
+followAnchor(true);
