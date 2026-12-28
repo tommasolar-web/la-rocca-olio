@@ -534,3 +534,38 @@ address{font-style:normal}
  .jump{gap:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+
+/* Catalogo in PDF */
+#scarica-catalogo{position:relative;isolation:isolate;background:linear-gradient(110deg,#f1f0df,#e3e7cd);border-top:1px solid var(--line);overflow:clip}
+#scarica-catalogo::before{content:"";position:absolute;inset:0;z-index:-1;background:url(ombra.svg) top right/auto 115% no-repeat;opacity:.13;mix-blend-mode:multiply;pointer-events:none}
+.catalog-layout{display:grid;grid-template-columns:minmax(0,1fr) 45%;align-items:center;gap:7%;padding-block:clamp(60px,6.5vw,112px)}
+.catalog-text{position:relative}
+#catalogo-title>span{display:none}
+html[lang=it] #catalogo-title>[lang=it],html[lang=en] #catalogo-title>[lang=en],html[lang=de] #catalogo-title>[lang=de]{display:inline}
+#catalogo-title{font-size:clamp(2.5rem,4.55vw,4.4rem)}
+.catalog-intro{margin:20px 0 24px;max-width:43ch;font-size:clamp(1rem,1.2vw,1.16rem);line-height:1.58;text-wrap:pretty}
+.catalog-info{color:#4e5a3a;font-size:.96rem;margin-bottom:16px}
+.catalog-actions{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
+.catalog-actions .btn{font-size:1rem;min-height:52px;font-weight:700}
+.catalog-actions button:disabled{cursor:progress;background:#465333}
+#pdf-open{font-size:1rem;text-decoration:underline;text-underline-offset:5px;padding-block:10px}
+#pdf-message{font-size:.9rem;line-height:1.32;color:#394831;position:absolute;top:calc(100% + 10px);left:0;right:0}
+#pdf-error{color:#8a210e}
+.catalog-cover{position:relative;width:95%;justify-self:center;isolation:isolate;transform:rotate(-3deg);box-shadow:0 24px 33px -9px #2d331b40,0 3px 6px #2d331b2b}
+.catalog-cover::before,.catalog-cover::after{content:"";position:absolute;inset:0;z-index:-1;background:#fbfaf5;border:1px solid #cbcbb8;transform-origin:12% 93%;transform:rotate(5deg)}
+.catalog-cover::after{transform:rotate(2.5deg)}
+.catalog-cover img{width:100%;height:auto;display:block;box-shadow:0 2px 6px #3028102b}
+@media(min-width:701px) and (max-width:900px){
+ .top .brand{max-width:31vw;gap:9px}
+ .top .wrap,.top .actions,.top .nav{gap:12px}
+ .top .actions .btn{padding-inline:13px}
+}
+@media(max-width:760px){
+ .catalog-layout{grid-template-columns:100%;gap:35px;padding:47px 0 80px;text-align:center}
+ .catalog-text{grid-row:2}
+ .catalog-actions,.catalog-text .eyebrow{justify-content:center}
+ .catalog-cover{width:min(87%,390px)}
+ .catalog-intro{margin:15px auto 20px}
+ #catalogo-title{font-size:clamp(2.05rem,9vw,3.1rem)}
+ .catalog-info{font-size:.91rem}
+}

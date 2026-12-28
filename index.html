@@ -10,9 +10,10 @@
 <meta name="description" content="La Rocca Olio a Barberino Tavarnelle, in Toscana. Oli Tonda da 500 e 250 ml, Marasca da 250 e 100 ml, Spray da 100 ml, Costolata da 250 e 100 ml, Lattina da 250 e 100 ml, sali e spezie. Scopri le confezioni di oli in bottiglia e in latta e le Specialità d’Autore con due macinini.">
 <link rel="preload" href="caratteri/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="caratteri/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="vetrina.css?v=fasce3">
+<link rel="stylesheet" href="vetrina.css?v=catalogo21">
 <script defer src="dati.js?v=fasce3"></script>
 <script defer src="vetrina.js?v=fasce3"></script>
+<script defer src="catalogo/pdf.js?v=624925fc"></script>
 </head>
 <body id="inizio">
 <a class="skip" href="#confezioni"><span data-en="Sets" data-de="Sets">Confezioni</span></a>
@@ -45,6 +46,7 @@
 <nav class="nav" id="nav" aria-label="Menu">
 <a href="#azienda"><span data-en="About us" data-de="Über uns">L’azienda</span></a>
 <a href="#prodotti"><span data-en="Products" data-de="Produkte">Prodotti</span></a>
+<a href="#scarica-catalogo"><span data-en="Catalogue" data-de="Katalog">Catalogo</span></a>
 <a href="#contatti" class="onlyMobile"><span data-en="Contact us" data-de="Kontakt">Contatti</span></a>
 </nav>
 <div class="actions">
@@ -291,6 +293,40 @@ l115 -7 3 -27 c3 -25 5 -26 28 -16 23 11 24 15 18 57 -4 25 -7 60 -7 78 2 68
 <a href="#sali-e-spezie"><span data-en="Salts and spices" data-de="Salze und Gewürze">Sali e spezie</span></a>
 </nav>
 </div>
+</section>
+<section id="scarica-catalogo" aria-labelledby="catalogo-title">
+  <div class="wrap catalog-layout">
+    <div class="catalog-text">
+      <p class="eyebrow">La Rocca Olio</p>
+      <h2 id="catalogo-title">
+        <span lang="it">Catalogo <em>prodotti</em></span>
+        <span lang="en">Product <em>catalogue</em></span>
+        <span lang="de">Produkt<em>katalog</em></span>
+      </h2>
+      <p class="catalog-intro" data-en="Explore our oils, gift sets, salts and spices, with all available flavours and sizes." data-de="Entdecken Sie unsere Öle, Sets, Salze und Gewürze mit allen Geschmacksrichtungen und Größen.">Scopri i nostri oli, le confezioni, i sali e le spezie con tutti i gusti e i formati disponibili.</p>
+      <p class="catalog-info" id="pdf-info" data-en="PDF · 21 pages · 20 MB · In Italian" data-de="PDF · 21 Seiten · 20 MB · Auf Italienisch">PDF · 21 pagine · 20 MB · Italiano</p>
+      <div class="catalog-actions">
+        <button type="button" class="btn" id="pdf-get" aria-describedby="pdf-info" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8.5 12H15M8.5 16h5"/></svg>
+          <span data-en="Download catalogue" data-de="Katalog herunterladen">Scarica il catalogo</span>
+        </button>
+        <a id="pdf-save" class="btn" download="La-Rocca-Catalogo.pdf" aria-describedby="pdf-info" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8.5 12H15M8.5 16h5"/></svg>
+          <span data-en="Download catalogue" data-de="Katalog herunterladen">Scarica il catalogo</span>
+        </a>
+        <a id="pdf-open" target="_blank" rel="noopener" hidden data-en="Open PDF" data-de="PDF öffnen">Apri il PDF</a>
+        <noscript>Per scaricare il PDF, attiva JavaScript o scrivi a <a href="mailto:info@laroccaolio.it">info@laroccaolio.it</a>.</noscript>
+      </div>
+      <div id="pdf-message" role="status" aria-atomic="true">
+        <span hidden id="pdf-wait"><span data-en="Preparing PDF" data-de="PDF wird geladen">Preparazione PDF</span> <span id="pdf-progress"></span></span>
+        <span hidden id="pdf-error" data-en="Download interrupted. Please try again." data-de="Download unterbrochen. Bitte versuchen Sie es erneut.">Download interrotto. Riprova tra poco.</span>
+        <span hidden id="pdf-ready" data-en="PDF ready. If the download didn’t start, tap again." data-de="PDF bereit. Falls der Download nicht startet, tippen Sie erneut.">PDF pronto. Se il download non parte, tocca di nuovo il pulsante.</span>
+      </div>
+    </div>
+    <div class="catalog-cover" aria-hidden="true">
+      <img src="foto/catalogo-copertina.jpg" alt="" width="1220" height="863" loading="lazy" decoding="async">
+    </div>
+  </div>
 </section>
 <section id="contatti" aria-labelledby="contact-title">
 <div class="wrap contact-layout">
