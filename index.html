@@ -39,6 +39,15 @@ body:has(#legal-cookie:target) #lr-notice:not([data-reopened]){display:none!impo
 .legal-copy .lr-reopen:focus-visible{outline:2px solid #606b3c;outline-offset:3px}
 #legal-cookie{scroll-margin-top:100px}
 </style>
+<style>
+.lr-pour{padding:clamp(32px,5vw,76px) 0;background:#f9f7ef}
+.lr-pour h2{text-align:center;margin:0 0 clamp(16px,2vw,28px);font:400 clamp(2rem,4.2vw,4rem)/1.07 Fraunces,Georgia,serif;color:#233622}
+.lr-pour-frame{max-width:1080px;margin:auto;border-radius:clamp(12px,2vw,24px);overflow:hidden;background:#eddfc3}
+.lr-pour video{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+@media(max-width:600px){.lr-pour-frame{max-width:420px}.lr-pour video:not([data-format="wide"]){aspect-ratio:9/14}}
+.lr-pour video[data-format="mobile"]{aspect-ratio:9/14;max-width:720px;margin:auto}
+</style>
+<script defer src="versamento.js?v=1"></script>
 </head>
 <body id="inizio"><span id="banner-chiuso" class="banner-target" aria-hidden="true"></span><span id="banner-aperto" class="banner-target" aria-hidden="true"></span>
 <a class="skip" href="#confezioni"><span data-en="Sets" data-de="Sets">Confezioni</span></a>
@@ -97,6 +106,15 @@ body:has(#legal-cookie:target) #lr-notice:not([data-reopened]){display:none!impo
 </div>
 <div class="scene">
 <button type="button" class="float" disabled><span class="flask"><img src="foto/extravergine.webp" width="548" height="1404" alt="La Rocca · Olio extra vergine di oliva 100% italiano" fetchpriority="high"></span></button>
+</div>
+</div>
+</section>
+<section id="assaggio" aria-labelledby="assaggio-title" class="lr-pour">
+<div class="wrap">
+<h2 id="assaggio-title"><span data-en="A drizzle of" data-de="Ein Schuss">Un filo di</span> <em><span data-en="Tuscany." data-de="Toskana.">Toscana.</span></em></h2>
+<div class="lr-pour-frame">
+<video id="lr-pour-video" muted playsinline webkit-playsinline preload="none" controls aria-labelledby="assaggio-title" disablepictureinpicture poster="foto/versamento-wide.webp"></video>
+<noscript><p><a href="foto/versamento-wide.mp4">Guarda l’animazione / Watch the animation / Animation ansehen</a></p></noscript>
 </div>
 </div>
 </section>
