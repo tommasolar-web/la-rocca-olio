@@ -8,6 +8,8 @@ const byId = Object.fromEntries(catalogo.map(x=>[x.id,x]));
 const series = {
   'lattine-100':['#efdbad',[3,1,2,0]],
   'lattine-250':['#cdd9be',[2,0,7,3]],
+  'lattine-500':['#e7ddbd',[0]],
+  'lattine-1000':['#d4dfbd',[0]],
   'marasca-100':['#eed2bf',[4,1,3,2,0]],
   'marasca-250':['#cddde0',[8,6,7,0,2]],
   'spray-100':['#ecdfb5',[2,3,5,1,6]],
@@ -21,8 +23,9 @@ const series = {
   'macinino-grande':['#eeddb8',[3,2,0,1,5]],lagrattina:['#d4ddbd',[0,5,1,2,4]]
 };
 let active=null, scrollTop=0;
-const lines = (s)=>s.replace(/ (\d+ ml|\d+|d’Autore|grande|piccolo)$/, ' <em>$1</em>');
+const lines = (s)=>s.replace(/ (\d+ ml|\d+ litro|\d+|d’Autore|grande|piccolo)$/, ' <em>$1</em>');
 const isMetal = d=>d.id.startsWith('lattine');
+const largeTin = d=>d.id==='lattine-500'||d.id==='lattine-1000';
 const isTonda = d=>d.id.startsWith('tonda');
 const isPack = d=>d.type==='confezioni';
 const wide = d=>isPack(d) && d.items[0].style;
@@ -62,7 +65,7 @@ const fitting = new IntersectionObserver(entries=>{
 function fit(el){el.querySelectorAll('img[data-small]').forEach(img=>fitting.observe(img))}
 function photo(line,i,size,full=false,priority=false){
   const item=line.items[i];
-  const kind=isMetal(line)?'metal':isTonda(line)?'tonda':isPack(line)?'pack':'clear';
+  const kind=isMetal(line)&&!largeTin(line)?'metal':isTonda(line)?'tonda':isPack(line)?'pack':'clear';
   const ratio=isMetal(line)?'--ratio:'+(line.id==='lattine-100'?1.25:1.63)+';':'';
   const model=item.print?' data-small="'+i+'"':'';
   const img='<img draggable="false" alt="" src="'+(full?item.full:item.file)+'" '+(priority||full?'':'loading="lazy"')+model+'>';
@@ -74,6 +77,10 @@ function size(line,mode,number) {
   if(isPack(line)){
     const ratio=Number(line.items[0].style?.match(/ratio:(\d+)/)?.[1]||4)/Number(line.items[0].style?.match(/ratio:\d+\/(\d+)/)?.[1]||5);
     return pct(wide(line)?68:78,(band?(compact?50:52):85)/ratio);
+  }
+  if(largeTin(line)){
+    const tall=line.id==='lattine-1000';
+    return solo?pct(tall?86:78,100):pct(tall?80:70,62);
   }
   if(isMetal(line)){
     const little=line.id==='lattine-100';
@@ -94,7 +101,7 @@ function size(line,mode,number) {
 }
 function stage(line,mode,index=0,full=false){
   const [color,all]=series[line.id], solo=mode==='solo', band=mode==='fasce';
-  const n=solo||isPack(line)?1:isMetal(line)?(band&&!phone.matches?3:2):band&&!phone.matches&&!isTonda(line)?5:3;
+  const n=solo||isPack(line)||line.items.length===1?1:isMetal(line)?(band&&!phone.matches?3:2):band&&!phone.matches&&!isTonda(line)?5:3;
   const selection=solo?[index]:n===5?[all[3],all[0],all[1],all[2],all[4]]:all.slice(0,n);
   const h=size(line,mode,n);
   const tint=solo?line.items[index].color:color;
@@ -227,7 +234,7 @@ dialog.addEventListener('keydown',e=>{
 });
 // Matched product families open as pairs. Any two models with a shared flavour can be selected.
 const pairs=[
-  ['lattine-100','lattine-250'],['marasca-100','marasca-250'],
+  ['lattine-100','lattine-250'],['lattine-500','lattine-1000'],['marasca-100','marasca-250'],
   ['costolata-100','costolata-250'],['tonda-250','tonda-500'],
   ['macinino-piccolo','macinino-grande'],['marasca-100','spray-100'],
   ['macinino-grande','lagrattina']
@@ -237,6 +244,8 @@ const pairs=[
 const profiles={
   'lattine-100':[.364,1/1.25,1,0],
   'lattine-250':[.364*1.63/1.25,1/1.63,1,0],
+  'lattine-500':[.65,320/566,1,0],
+  'lattine-1000':[.65*647/566,368/647,1,0],
   'marasca-100':[.681,1/3,.933,.034],
   'marasca-250':[1,.25,.949,.028],
   'spray-100':[.818,360/1380,.956,.021],
@@ -255,7 +264,7 @@ function picker(key,label,options,selected) {
 }
 function openComparison(line,source){
   const fromCard=/^\d+$/.test(source);
-  const initial=fromCard?Number(source):line.type==='oli'?3:0;
+  const initial=Math.min(line.items.length-1,fromCard?Number(source):line.type==='oli'?3:0);
   comparison={ids:[...pairs.find(p=>p.includes(line.id))],taste:line.items[initial].name,source,type:line.type,scroll:dialog.scrollTop};
   const back=fromCard?t('Torna al prodotto'):source==='listing'?t('Tutti i gusti'):'';
   view.innerHTML='<div class="comparison"><p class="eyebrow">'+t(sections[line.type])+'</p>'+

@@ -216,6 +216,44 @@ const catalogo = [
   ]
  },
  {
+  "id": "lattine-500",
+  "type": "oli",
+  "name": "Lattina 500 ml",
+  "count": "100% italiano",
+  "intro": "",
+  "items": [
+   {
+    "name": "Extravergine",
+    "file": "foto/latta-500-extravergine-piccola.webp",
+    "full": "foto/latta-500-extravergine.webp",
+    "color": "#e1e2c7",
+    "contains": [
+     "Olio extra vergine di oliva 100% italiano"
+    ],
+    "id": "latta-500-extravergine"
+   }
+  ]
+ },
+ {
+  "id": "lattine-1000",
+  "type": "oli",
+  "name": "Lattina 1 litro",
+  "count": "100% italiano",
+  "intro": "",
+  "items": [
+   {
+    "name": "Extravergine",
+    "file": "foto/latta-1000-extravergine-piccola.webp",
+    "full": "foto/latta-1000-extravergine.webp",
+    "color": "#e1e2c7",
+    "contains": [
+     "Olio extra vergine di oliva 100% italiano"
+    ],
+    "id": "latta-1000-extravergine"
+   }
+  ]
+ },
+ {
   "id": "marasca-100",
   "type": "oli",
   "name": "Marasca 100 ml",
@@ -1308,6 +1346,9 @@ const catalogo = [
  }
 ];
 const lingue = {
+ "Lattina 500 ml": ["500 ml tin", "Dose 500 ml"],
+ "Lattina 1 litro": ["1 litre tin", "Dose 1 Liter"],
+ "100% italiano": ["100% Italian", "100 % italienisch"],
  "Lattina 100 ml": [
   "100 ml tin",
   "Dose 100 ml"
