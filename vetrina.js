@@ -131,6 +131,12 @@ function language(code){
   draw();
   refresh();
 }
+function largeTinsCard(){
+  const small=byId["lattine-500"], big=byId["lattine-1000"];
+  const title=locale==="it"?"Lattina <em>500 ml e 1 litro</em>":escapeText(t("Lattina 500 ml e 1 litro"));
+  const pictures=photo(small,0,"min(70cqh,40cqw)")+photo(big,0,"min(80cqh,46cqw)");
+  return '<button class="line" id="lattine-500" data-line="lattine-grandi" aria-haspopup="dialog"><span class="stage group-2" style="--tint:#e7ddbd"><span class="arrangement">'+pictures+'</span></span><span class="legend"><span class="legends"><span class="title">'+title+'</span><span class="count">'+t("100% italiano")+'</span></span><span class="circle" aria-hidden="true" data-caption="'+t("Scopri")+'">'+icons("plus")+'</span></span></button>';
+}
 function card(line){
   const label=t(line.items.length===1?'Dettagli':'Scopri');
   return '<button class="line" id="'+line.id+'" data-line="'+line.id+'" aria-haspopup="dialog">'+stage(line,'fasce')+
@@ -149,13 +155,23 @@ function draw(){
     const shortcut=type==='confezioni'?'':compareButton(type);
     const info=shortcut?'<p class="blurb">'+desc[type==='oli'?0:1]+'</p>':'';
     const extra=type==='spezie'?'<div class="other"><h3>'+t('Specialità alimentari')+'</h3><p>'+desc[2]+'</p></div>':'';
-    const cards=catalogo.filter(x=>x.type===type).map(card).join('');
+    const cards=catalogo.filter(x=>x.type===type&&x.id!=='lattine-1000').map(x=>x.id==='lattine-500'?largeTinsCard():card(x)).join('');
     root.insertAdjacentHTML('beforeend','<section id="'+id+'" aria-labelledby="'+id+'-title"><div class="intro"><div><p class="eyebrow">'+t('La selezione La Rocca')+'</p><h2 id="'+id+'-title">'+t(name)+'</h2></div><div class="tools">'+shortcut+'</div></div>'+info+'<div class="collection" data-type="'+type+'">'+cards+'</div>'+extra+'</section>');
   }
   fit(root);
 }
 phone.addEventListener('change',draw);
 let selected=0;
+function largeTinsListing(){
+  active=byId['lattine-500'];
+  const items=['lattine-500','lattine-1000'].map(id=>{
+    const line=byId[id];
+    return '<button class="variant" data-tin-format="'+id+'">'+stage(line,'solo',0,true)+'<span class="variant-name">'+escapeText(line.name)+'</span></button>';
+  }).join('');
+  view.innerHTML='<div class="listing large-tins-list"><p class="eyebrow">'+t('100% italiano')+'</p><div class="list-head"><h2 id="modal-title" tabindex="-1">'+t('Lattina 500 ml e 1 litro')+'</h2>'+compareButton('large-tins')+'</div><p class="description">'+t('Olio extra vergine di oliva 100% italiano')+'</p><div class="variants">'+items+'</div></div>';
+  fit(view); dialog.scrollTop=0;
+  if(dialog.open)$('#modal-title').focus({preventScroll:true});
+}
 function listing(line,restoreIndex) {
   const items=line.items.map((item,i)=>'<button class="variant" data-index="'+i+'">'+stage(line,'solo',i)+'<span class="variant-name">'+item.name+'</span></button>').join('');
   const explanation=line.intro?'<p class="description">'+line.intro+'</p>':'';
@@ -174,7 +190,7 @@ function details(line,index) {
 
   selected=index;
   const subject=encodeURIComponent(t('Richiedi informazioni')+' · '+line.name+(many?' · '+item.name:''));
-  const back=many?'<button class="back" data-return="'+index+'">'+icons('griglia')+t(isPack(line)?'Tutte le varianti':'Tutti i gusti')+'</button>':'';
+  const back=largeTin(line)?'<button class="back" data-large-tins>'+icons('griglia')+t('Tutti i formati')+'</button>':many?'<button class="back" data-return="'+index+'">'+icons('griglia')+t(isPack(line)?'Tutte le varianti':'Tutti i gusti')+'</button>':'';
   const pager=many?'<div class="pager"><button data-go="-1">‹ '+t('Precedente')+'</button><span>'+(index+1)+' / '+line.items.length+'</span><button data-go="1">'+t('Successiva')+' ›</button></div>':'';
   const shot='<div class="shot">'+stage(line,'solo',index,true)+'<button class="magnify circle" aria-label="'+t('Ingrandisci')+'">'+icons('lens')+'</button></div>';
   view.innerHTML='<div class="details">'+shot+'<div class="info"><p class="eyebrow">'+caption+'</p><h2 id="modal-title" tabindex="-1">'+name+'</h2>'+contents+
@@ -192,6 +208,7 @@ root.addEventListener('click',e=>{
     openComparison(byId[type==='oli'?'lattine-100':'macinino-piccolo'],type);
     return;
   }
+  if(button.dataset.line==='lattine-grandi'){largeTinsListing();dialog.showModal();return;}
   active=byId[button.dataset.line];
   if(!active)return;
   if(active.items.length>1)listing(active);else details(active,0);
@@ -214,7 +231,11 @@ dialog.addEventListener('click',e=>{
   if(go){step(Number(go.dataset.go));return}
   const button=e.target.closest('button');
   if(!button)return;
-  if(button.hasAttribute('data-compare')){
+  if(button.hasAttribute('data-tin-format')){
+    active=byId[button.dataset.tinFormat]; details(active,0);
+  }else if(button.hasAttribute('data-large-tins')){
+    largeTinsListing();
+  }else if(button.hasAttribute('data-compare')){
     openComparison(active,button.dataset.compare);
   }else if(button.hasAttribute('data-resume')){
     resumeComparison();
@@ -266,7 +287,7 @@ function openComparison(line,source){
   const fromCard=/^\d+$/.test(source);
   const initial=Math.min(line.items.length-1,fromCard?Number(source):line.type==='oli'?3:0);
   comparison={ids:[...pairs.find(p=>p.includes(line.id))],taste:line.items[initial].name,source,type:line.type,scroll:dialog.scrollTop};
-  const back=fromCard?t('Torna al prodotto'):source==='listing'?t('Tutti i gusti'):'';
+  const back=fromCard?t('Torna al prodotto'):source==='large-tins'?t('Tutti i formati'):source==='listing'?t('Tutti i gusti'):'';
   view.innerHTML='<div class="comparison"><p class="eyebrow">'+t(sections[line.type])+'</p>'+
     '<div class="compare-top"><h2 id="modal-title" tabindex="-1">' +t('Confronta i modelli')+'</h2><div class="taste-pick"></div></div>'+
     '<div class="stage pair-stage" aria-live="polite" aria-atomic="true"></div><div class="pick-models"></div>'+
@@ -317,7 +338,8 @@ view.addEventListener('change',e=>{
 });
 function resumeComparison(){
   const {source,scroll}=comparison;
-  if(source==='listing')listing(active);
+  if(source==='large-tins')largeTinsListing();
+  else if(source==='listing')listing(active);
   else details(active,Number(source));
   dialog.scrollTop=scroll;
   view.querySelector('.compare-btn')?.focus({preventScroll:true});
@@ -372,7 +394,8 @@ function followAnchor(initial=false){
   const line=byId[id]||catalogo.find(l=>l.items.some(item=>item.id===id));
   if(line&&line.items){
     active=line;
-    document.getElementById(line.id).scrollIntoView({behavior:'instant',block:'center'});
+    document.getElementById(largeTin(line)?'lattine-500':line.id)?.scrollIntoView({behavior:'instant',block:'center'});
+    if(line.id==='lattine-500'&&id===line.id){largeTinsListing();if(!dialog.open)dialog.showModal();return;}
     const pos=line.items.findIndex(item=>item.id===id);
     if(pos>=0||line.items.length===1)details(line,Math.max(0,pos));else listing(line);
     if(!dialog.open)dialog.showModal();

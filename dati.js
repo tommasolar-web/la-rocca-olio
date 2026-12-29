@@ -1346,6 +1346,9 @@ const catalogo = [
  }
 ];
 const lingue = {
+ "Lattina 500 ml e 1 litro": ["500 ml and 1 litre tins", "Dosen 500 ml und 1 Liter"],
+ "500 ml e 1 litro": ["500 ml and 1 litre", "500 ml und 1 Liter"],
+ "Tutti i formati": ["All sizes", "Alle Größen"],
  "Lattina 500 ml": ["500 ml tin", "Dose 500 ml"],
  "Lattina 1 litro": ["1 litre tin", "Dose 1 Liter"],
  "100% italiano": ["100% Italian", "100 % italienisch"],

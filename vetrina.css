@@ -575,3 +575,9 @@ html[lang=it] #catalogo-title>[lang=it],html[lang=en] #catalogo-title>[lang=en],
  #catalogo-title{font-size:clamp(2rem,9vw,2.8rem)}
  .catalog-cover{width:85%}
 }
+
+/* The two extra-virgin tin formats share a single catalogue band. */
+.line[data-line="lattine-grandi"] .arrangement{gap:3cqh}
+.line[data-line="lattine-grandi"] .title em{white-space:normal}
+.large-tins-list .variants{grid-template-columns:repeat(2,minmax(0,1fr));max-width:650px}
+@media(max-width:750px){.bands .line[data-line="lattine-grandi"] .title{font-size:clamp(1.25rem,5vw,2rem)}.line[data-line="lattine-grandi"] .arrangement{gap:1.5cqh}}
