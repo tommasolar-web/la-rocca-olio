@@ -80,7 +80,8 @@ function size(line,mode,number) {
   }
   if(largeTin(line)){
     const tall=line.id==='lattine-1000';
-    return solo?pct(tall?86:78,100):pct(tall?80:70,62);
+    // The 500 ml tin is displayed at 75% of the 1 L tin height.
+    return solo?(tall?pct(86,100):pct(64.5,75)):pct(tall?80:70,62);
   }
   if(isMetal(line)){
     const little=line.id==='lattine-100';
