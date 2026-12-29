@@ -112,6 +112,7 @@ function bottleRenderer(canvas, photos) {
   const action={it:'Gira la bottiglia',en:'Turn the bottle',de:'Flasche drehen'};
   first.setAttribute('aria-hidden','true');
   let side=0, busy=false, frame=0, timer=0, visible=false, started=false;
+  let locked=false, phase=0, captured=0, target=0, lastScrub=-1;
   function describe() {
     const lang=document.documentElement.lang;
     const text=oils[side][lang]+'. '+action[lang]+' · '+oils[(side+1)%oils.length][lang];
@@ -122,33 +123,56 @@ function bottleRenderer(canvas, photos) {
     clearTimeout(timer);
     cancelAnimationFrame(frame);
     busy=false;
+    phase=0;
     side=0;
     render(0,0);
     describe();
   }
   function turn() {
     clearTimeout(timer);
-    if(busy) return;
+    if(busy || locked) return;
     busy=true;
     const start=performance.now();
     function draw(now) {
       const u=motion.matches ? 1 : Math.min(1,Math.max(0,(now-start)/1620));
-      render(u*u*(3-2*u),side);
+      phase=u*u*(3-2*u);
+      render(phase,side);
       if(u<1) {frame=requestAnimationFrame(draw); return;}
       busy=false;
       side=(side+1)%oils.length;
+      phase=0;
       describe();
       if(side && !motion.matches) timer=setTimeout(turn,3250);
     }
     frame=requestAnimationFrame(draw);
   }
   function onView() {
+    if(locked)return;
     if(!visible || document.hidden) {stop(); return;}
     if(!started && !motion.matches) {
       started=true;
       timer=setTimeout(turn,2200);
     }
   }
+  // Keep the normal turn unchanged; only hand off its current phase during scrolling.
+  trigger.addEventListener('lr-pour-motion', event=>{
+    const {type,progress}=event.detail;
+    if(type==='begin'){
+      clearTimeout(timer);cancelAnimationFrame(frame);busy=false;
+      captured=side+phase;target=3*Math.ceil((captured-.000001)/3);
+      lastScrub=-1;locked=true;
+    }else if(type==='progress'&&locked){
+      if(progress===lastScrub)return;lastScrub=progress;
+      const yaw=captured+(target-captured)*progress;
+      const whole=Math.floor(yaw+1e-8);
+      side=((whole%3)+3)%3;phase=Math.max(0,yaw-whole);
+      render(phase,side);
+      if(progress===1)describe();
+    }else if(type==='end'&&locked){
+      locked=false;stop();started=true;
+      if(visible&&!motion.matches)timer=setTimeout(turn,2200);
+    }
+  });
   describe();
   trigger.addEventListener('click',()=>{started=true;turn()});
   document.querySelector('#lang').addEventListener('change',describe);
@@ -160,3 +184,4 @@ function bottleRenderer(canvas, photos) {
   },{threshold:0});
   observer.observe(trigger);
 })();
+
