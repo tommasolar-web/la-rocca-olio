@@ -1,14 +1,39 @@
 (async function(){
  'use strict';
  const track=document.getElementById('assaggio'),hero=track?.querySelector('.hero'),canvas=document.getElementById('lr-oil-canvas');
- const words=hero?.querySelector('.heroCopy'),trigger=hero?.querySelector('.float'),fallback=document.getElementById('lr-oil-fallback');
+ const words=hero?.querySelector('.heroCopy'),trigger=hero?.querySelector('.float'),fallback=document.getElementById('lr-oil-alternative'),retry=document.getElementById('lr-oil-retry');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- if(!hero||!trigger||!canvas||!window.Mescita||!window.ResizeObserver||reduced.matches)return;
+ if(!hero||!trigger||!canvas||!fallback||!retry)return;
+ let optedIn=false;
+ const labels={it:['Avvia l’animazione','Riprova l’animazione'],en:['Play the animation','Retry animation'],de:['Animation starten','Animation erneut starten']};
+ let retryMode=false;
+ function label(){retry.textContent=(labels[document.documentElement.lang]||labels.it)[retryMode?1:0];}
+ document.getElementById('lang')?.addEventListener('change',()=>setTimeout(label,0));
+ function offer(failed=false){retryMode=failed;label();retry.hidden=false;fallback.hidden=false;}
+ let began=false;
+ retry.addEventListener('click',()=>{if(retryMode){location.reload();return;}optedIn=true;track.classList.add('lr-motion-opt-in');retry.hidden=true;activate();});
+ function activate(){
+ if(began)return;
+ if(!window.Mescita||!window.ResizeObserver){offer(true);return;}
+ began=true;
+ run();
+ }
+ if(reduced.matches)offer();else activate();
+ async function run(){
  const ctx=canvas.getContext('2d');
- if(!ctx)return;
+ if(!ctx){offer(true);return;}
  const {s,create}=window.Mescita,clamp=n=>Math.max(0,Math.min(1,n));
  const make=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
- const photo=name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src='foto/'+name+'.webp';});
+ const photo=async name=>{
+  const url='foto/'+name+'.webp';
+  for(let attempt=0;attempt<2;attempt++){
+   try{return await new Promise((resolve,reject)=>{
+    const im=new Image();let timer=setTimeout(()=>done(new Error('Timeout '+name)),12000);
+    function done(error){clearTimeout(timer);im.onload=im.onerror=null;if(error)reject(error);else resolve(im);}
+    im.onload=()=>done();im.onerror=()=>done(new Error('Immagine '+name));im.src=url+(attempt?'?lr-retry=1':'');
+   });}catch(e){if(attempt)throw e;}
+  }
+ };
  let paint,pack,w=0,h=0,dpr=1,home=0,travel=1,start,raf=0,locked=false,last=-1,failed=false,resizeObserver;
  function command(type,progress=0){trigger.dispatchEvent(new CustomEvent('lr-pour-motion',{detail:{type,progress}}));}
  function clear(){
@@ -21,7 +46,7 @@
  }
  function fail(e){
   if(failed)return;failed=true;cancelAnimationFrame(raf);resizeObserver?.disconnect();clear();
-  track.classList.remove('lr-active');track.style.removeProperty('height');hero.style.removeProperty('--lr-pin');fallback.hidden=false;
+  track.classList.remove('lr-active');track.style.removeProperty('height');hero.style.removeProperty('--lr-pin');offer(true);
   console.warn('La Rocca: immagine alternativa del versamento',e);
  }
  function measure(){
@@ -71,12 +96,11 @@
  }
  function wake(){if(!failed&&!raf)raf=requestAnimationFrame(draw);}
  try{
-  const first=await photo('extravergine');
-  const landscapes=await Promise.all([photo('tavola'),photo('tavola-v')]);
+  const [first,...landscapes]=await Promise.all([photo('extravergine'),photo('tavola'),photo('tavola-v')]);
   paint=create([first,first,first],landscapes,make,hero);
   pack=hero.querySelector('.packshot');
   if(!pack)throw Error('Packshot non disponibile');
-  track.classList.add('lr-active');fallback.hidden=true;
+  track.classList.add('lr-active');fallback.hidden=true;retry.hidden=true;
   measure();
   if(failed)return;
   resizeObserver=new ResizeObserver(measure);resizeObserver.observe(hero);resizeObserver.observe(document.querySelector('.top'));
@@ -84,7 +108,8 @@
   addEventListener('resize',measure,{passive:true});
   addEventListener('pageshow',measure);
   document.addEventListener('visibilitychange',wake);
-  reduced.addEventListener?.('change',()=>{if(reduced.matches)fail('Movimento ridotto');});
+  reduced.addEventListener?.('change',()=>{if(reduced.matches&&!optedIn)fail('Movimento ridotto');});
   document.fonts?.ready.then(measure);
  }catch(e){fail(e);}
+ }
 })();

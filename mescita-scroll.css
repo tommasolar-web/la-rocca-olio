@@ -16,4 +16,9 @@
 .lr-scroll .packshot .cork{will-change:transform,opacity}
 #lr-oil-fallback{display:block;width:100%;background:#f7e7c7}
 #lr-oil-fallback img{width:100%;max-height:90vh;object-fit:cover;display:block}
-@media(prefers-reduced-motion:reduce){.lr-scroll.lr-active .hero{position:relative;top:auto}}
+@media(prefers-reduced-motion:reduce){.lr-scroll.lr-active:not(.lr-motion-opt-in) .hero{position:relative;top:auto}}
+
+/* The author display rule must not override the native hidden attribute. */
+#lr-oil-alternative[hidden],#lr-oil-fallback[hidden],#lr-oil-retry[hidden]{display:none!important}
+#lr-oil-alternative{position:relative;background:#f7e7c7}
+#lr-oil-retry{display:block;margin:0 auto;padding:14px 22px;border:1px solid #20361d;background:#20361d;color:#fffbed;border-radius:8px;font:inherit;cursor:pointer;transform:translateY(-18px)}

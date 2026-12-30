@@ -103,7 +103,18 @@ function bottleRenderer(canvas, photos) {
   canvas.setAttribute('aria-hidden','true');
   let render;
   try {
-    await Promise.all(oils.map(oil=>oil.image.decode()));
+    await Promise.all(oils.map(async ({image})=>{
+      // Safari can reject decode() even when an image is subsequently usable.
+      const ready=()=>new Promise((resolve,reject)=>{
+        if(image.complete&&image.naturalWidth){resolve();return;}
+        if(image.complete){reject(new Error('Image unavailable'));return;}
+        const timer=setTimeout(()=>finish(new Error('Image timeout')),12000);
+        function finish(error){clearTimeout(timer);image.removeEventListener('load',loaded);image.removeEventListener('error',failed);error?reject(error):resolve();}
+        function loaded(){finish();}function failed(){finish(new Error('Image unavailable'));}
+        image.addEventListener('load',loaded,{once:true});image.addEventListener('error',failed,{once:true});
+      });
+      try{await ready();}catch{const src=image.src;image.src=src+(src.includes('?')?'&':'?')+'lr-retry=1';await ready();}
+    }));
     render=bottleRenderer(canvas,oils.map(oil=>oil.image));
     render(0,0);
   } catch { return; } // The original image remains in place if a photo is unavailable.
