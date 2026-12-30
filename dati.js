@@ -918,6 +918,78 @@ const catalogo = [
   ]
  },
  {
+  "id": "confe-4",
+  "type": "confezioni",
+  "name": "Confe 4",
+  "count": "4 × 20 ml",
+  "intro": "4 bottiglie da 20 ml",
+  "items": [
+   {
+    "name": "Confe 4",
+    "file": "foto/confe-4-x-20ml.webp",
+    "full": "foto/confe-4-x-20ml.webp",
+    "color": "#d5deca",
+    "contains": [
+     "Olio al peperoncino",
+     "Olio al limone",
+     "Olio al basilico",
+     "Olio al tartufo nero"
+    ],
+    "style": "--ratio:594/530;--s:182.8283%;--x:-41.4141%;--y:-86.6038%",
+    "id": "confe-4-x-20ml"
+   }
+  ]
+ },
+ {
+  "id": "confe-5",
+  "type": "confezioni",
+  "name": "Confe 5",
+  "count": "5 × 10 ml",
+  "intro": "5 bottiglie da 10 ml",
+  "items": [
+   {
+    "name": "Confe 5",
+    "file": "foto/confe-5-x-10ml.webp",
+    "full": "foto/confe-5-x-10ml.webp",
+    "color": "#eee1bf",
+    "contains": [
+     "Olio al peperoncino",
+     "Olio al basilico",
+     "Olio al fungo porcino",
+     "Olio al limone",
+     "Olio al tartufo nero"
+    ],
+    "style": "--ratio:1390/664;--s:110.5036%;--x:-5.0360%;--y:-29.9699%",
+    "id": "confe-5-x-10ml"
+   }
+  ]
+ },
+ {
+  "id": "confe-6",
+  "type": "confezioni",
+  "name": "Confe 6",
+  "count": "6 × 20 ml",
+  "intro": "6 bottiglie da 20 ml",
+  "items": [
+   {
+    "name": "Confe 6",
+    "file": "foto/confe-6-x-20ml.webp",
+    "full": "foto/confe-6-x-20ml.webp",
+    "color": "#e2d4b8",
+    "contains": [
+     "Olio al peperoncino",
+     "Olio al basilico",
+     "Olio all’aglio",
+     "Olio al limone",
+     "Olio al fungo porcino",
+     "Olio al tartufo nero"
+    ],
+    "style": "--ratio:1016/628;--s:106.8898%;--x:-3.4449%;--y:-69.2675%",
+    "id": "confe-6-x-20ml"
+   }
+  ]
+ },
+ {
   "id": "trio",
   "type": "confezioni",
   "name": "Confe 3",
@@ -985,78 +1057,6 @@ const catalogo = [
   ]
  },
  {
-  "id": "confe-5",
-  "type": "confezioni",
-  "name": "Confe 5",
-  "count": "5 × 10 ml",
-  "intro": "5 bottiglie da 10 ml",
-  "items": [
-   {
-    "name": "Confe 5",
-    "file": "foto/confe-5-x-10ml.webp",
-    "full": "foto/confe-5-x-10ml.webp",
-    "color": "#eee1bf",
-    "contains": [
-     "Olio al peperoncino",
-     "Olio al basilico",
-     "Olio al fungo porcino",
-     "Olio al limone",
-     "Olio al tartufo nero"
-    ],
-    "style": "--ratio:1390/664;--s:110.5036%;--x:-5.0360%;--y:-29.9699%",
-    "id": "confe-5-x-10ml"
-   }
-  ]
- },
- {
-  "id": "confe-4",
-  "type": "confezioni",
-  "name": "Confe 4",
-  "count": "4 × 20 ml",
-  "intro": "4 bottiglie da 20 ml",
-  "items": [
-   {
-    "name": "Confe 4",
-    "file": "foto/confe-4-x-20ml.webp",
-    "full": "foto/confe-4-x-20ml.webp",
-    "color": "#d5deca",
-    "contains": [
-     "Olio al peperoncino",
-     "Olio al limone",
-     "Olio al basilico",
-     "Olio al tartufo nero"
-    ],
-    "style": "--ratio:594/530;--s:182.8283%;--x:-41.4141%;--y:-86.6038%",
-    "id": "confe-4-x-20ml"
-   }
-  ]
- },
- {
-  "id": "confe-6",
-  "type": "confezioni",
-  "name": "Confe 6",
-  "count": "6 × 20 ml",
-  "intro": "6 bottiglie da 20 ml",
-  "items": [
-   {
-    "name": "Confe 6",
-    "file": "foto/confe-6-x-20ml.webp",
-    "full": "foto/confe-6-x-20ml.webp",
-    "color": "#e2d4b8",
-    "contains": [
-     "Olio al peperoncino",
-     "Olio al basilico",
-     "Olio all’aglio",
-     "Olio al limone",
-     "Olio al fungo porcino",
-     "Olio al tartufo nero"
-    ],
-    "style": "--ratio:1016/628;--s:106.8898%;--x:-3.4449%;--y:-69.2675%",
-    "id": "confe-6-x-20ml"
-   }
-  ]
- },
- {
   "id": "duo",
   "type": "confezioni",
   "name": "Specialità d’Autore",
@@ -1064,7 +1064,7 @@ const catalogo = [
   "intro": "Una bottiglia di olio da 100 ml e due macinini",
   "items": [
    {
-    "name": "Tartufo nero",
+    "name": "Passione Tartufo",
     "file": "foto/tartufo-nero.webp",
     "full": "foto/tartufo-nero.webp",
     "color": "#d8c6b3",
@@ -1076,7 +1076,7 @@ const catalogo = [
     "id": "tartufo-nero"
    },
    {
-    "name": "Peperoncino",
+    "name": "Passione Piccante",
     "file": "foto/peperoncino.webp",
     "full": "foto/peperoncino.webp",
     "color": "#e9c6b8",
@@ -1088,7 +1088,7 @@ const catalogo = [
     "id": "peperoncino"
    },
    {
-    "name": "Pizza",
+    "name": "Passione Mediterraneo",
     "file": "foto/pizza.webp",
     "full": "foto/pizza.webp",
     "color": "#e6d1bc",
@@ -1100,7 +1100,7 @@ const catalogo = [
     "id": "pizza"
    },
    {
-    "name": "Limone",
+    "name": "Passione Limone",
     "file": "foto/limone.webp",
     "full": "foto/limone.webp",
     "color": "#eee0ae",
@@ -1112,7 +1112,7 @@ const catalogo = [
     "id": "limone"
    },
    {
-    "name": "Aglio e peperoncino",
+    "name": "Passione Italiana",
     "file": "foto/aglio-e-peperoncino.webp",
     "full": "foto/aglio-e-peperoncino.webp",
     "color": "#d6dec8",
@@ -1124,7 +1124,7 @@ const catalogo = [
     "id": "aglio-e-peperoncino"
    },
    {
-    "name": "Mediterraneo",
+    "name": "Passione Classico",
     "file": "foto/mediterraneo.webp",
     "full": "foto/mediterraneo.webp",
     "color": "#cbdadf",
