@@ -1,0 +1,24 @@
+/* Keep the original hero layout and bottle; the scroll track extends it only
+   when the landscape and the oil renderer are ready. */
+.lr-scroll{position:relative;overflow-anchor:none;background:#f7e7c7}
+.lr-scroll.lr-active .hero{position:sticky;top:var(--lr-pin,var(--bar));min-height:calc(100svh - var(--bar));touch-action:pan-y pinch-zoom;overflow:hidden}
+.lr-scroll.lr-active .heroCopy{will-change:opacity,transform}
+.lr-scroll.lr-active .scene:after{opacity:calc(.69 * var(--lr-shadow,1))}
+.lr-scroll.lr-active .hero .float{will-change:opacity}
+.lr-scroll #lr-oil-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;display:none}
+.lr-scroll.lr-active #lr-oil-canvas{display:block}
+.lr-scroll .packshot,.lr-scroll .warm-layer,.lr-scroll .table-layer,.lr-scroll .soft-shadow{position:absolute;left:0;top:0;pointer-events:none;user-select:none;margin:0;transform-origin:0 0;opacity:0;z-index:3}
+.lr-scroll .warm-layer{width:100%;height:100%;background:#f7e7c7}
+.lr-scroll .table-layer{width:1000px;height:1000px;background-size:100% 100%;background-repeat:no-repeat;will-change:transform}
+.lr-scroll .soft-shadow{width:100px;height:100px;margin:-50px 0 0 -50px;transform-origin:50% 50%;background:radial-gradient(closest-side,#40230c97,#62330800)}
+.lr-scroll .packshot{width:548px;height:1404px;transform-origin:272px 69px;will-change:transform;z-index:4}
+.lr-scroll .packshot canvas{display:block;position:absolute;inset:0;width:548px;height:1404px;transform-origin:272px 69px}
+.lr-scroll .packshot .cork{will-change:transform,opacity}
+#lr-oil-fallback{display:block;width:100%;background:#f7e7c7}
+#lr-oil-fallback img{width:100%;max-height:90vh;object-fit:cover;display:block}
+/* The pour is a user-driven scroll sequence, including with reduced motion. */
+
+/* The author display rule must not override the native hidden attribute. */
+#lr-oil-alternative[hidden],#lr-oil-fallback[hidden],#lr-oil-retry[hidden]{display:none!important}
+#lr-oil-alternative{position:relative;background:#f7e7c7}
+#lr-oil-retry{display:block;margin:0 auto;padding:14px 22px;border:1px solid #20361d;background:#20361d;color:#fffbed;border-radius:8px;font:inherit;cursor:pointer;transform:translateY(-18px)}
